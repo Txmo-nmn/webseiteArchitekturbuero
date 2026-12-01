@@ -19,7 +19,9 @@
         }
 
         .kleiner {
+            height: 150px;
             width: 150px;
+            object-fit: cover;
         }
 
         td, th, h2, h1 {
@@ -37,10 +39,19 @@
             margin-left: 15px;
             margin-right: 15px;
         }
+
+        #mainframe{
+            display: grid;
+
+        }
         /*Grid Ebene 2*/
+
         #worker{
             display: grid;
-            grid-template-columns: 50% 30% 30% ;
+            grid-template-columns: 30% 30% 30% ;
+            border: 1px solid green;
+            width: 600px;
+            height: 300px;
             grid-template-rows: auto;
             grid-template-areas:
                     " bild innergrid1 innergrid2";
@@ -51,31 +62,28 @@
         .innergrid1{
             grid-area: innergrid1;
             margin: 2px;
-            border: 1px solid magenta;
+            border: 1px solid orange;
             display: grid;
-            grid-template-columns: 20% 40% ;
+            grid-template-columns: 40% 60% ;
             grid-template-rows: auto;
             grid-template-areas:
-                    " labelName name"
+                    "labelName name"
                     "labelStil stil "
                     "labelSpezialiesirung  spezialiesirung"
                     "labelErfahrung erfahrung" ;
-            width: 30%;
-            float: left;
+
         }
         .innergrid2{
             grid-area: innergrid2;
             margin: 2px;
             border: 1px solid magenta;
             display: grid;
-            grid-template-columns: 20% 40% ;
+            grid-template-columns: 40% 60%;
             grid-template-rows: auto;
             grid-template-areas:
-                    " labelVerfuegbarkeit verfuegbarkeit"
+                    "labelVerfuegbarkeit verfuegbarkeit"
                     "labelNummer nummer "
                     "labelEmail  email";
-            width: 30%;
-            float: left;
         }
         /*--------------------------------------------------------------------------------------*/
         .item-name {
@@ -101,6 +109,28 @@
         }
         .item-bild{
             grid-area: bild;
+            height: 300px;
+        }
+        .label-Name{
+            grid-area: labelName;
+        }
+        .label-Stil{
+            grid-area: labelStil;
+        }
+        .label-Erfahrung{
+            grid-area: labelErfahrung;
+        }
+        .label-Verfuegbarkeit{
+            grid-area: labelVerfuegbarkeit;
+        }
+        .label-Nummer{
+            grid-area: labelNummer;
+        }
+        .label-Email{
+            grid-area: labelEmail;
+        }
+        .label-Spezialiesirung{
+            grid-area: labelSpezialiesirung;
         }
     </style>
 
@@ -406,12 +436,19 @@ function buttonausloggen() {
         for (var i = 0; i < datenArray.length; i++) {
             var myHTML = `<div id="worker">
 <div class="innergrid1">
+<div class="label-Name">Name:</div>
+<div class="label-Erfahrung">Erfahrung:</div>
+<div class="label-Stil">Stil:</div>
+<div class="label-Spezialisierung">Spezialisierung:</div>
 <div class="item-name">${datenArray[i].name}</div>
  <div class="item-spezialiesirung">${datenArray[i].spezialisierung}</div>
   <div class="item-erfahrung">${datenArray[i].erfahrung}</div>
    <div class="item-stil">${datenArray[i].stil}</div>
 </div>
 <div class="innergrid2">
+<div class="label-Verfuegbarkeit">Verfuegbarkeit:</div>
+<div class="label-Nummer">Nummer:</div>
+<div class="label-Email">E-Mail:</div>
  <div class="item-verfuegbarkeit">${datenArray[i].verfuegbarkeit}</div>
  <div class="item-nummer">${datenArray[i].telnummer}</div>
                             <div class="item-email">${datenArray[i].email}</div>
