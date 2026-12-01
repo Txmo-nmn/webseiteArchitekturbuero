@@ -37,6 +37,71 @@
             margin-left: 15px;
             margin-right: 15px;
         }
+        /*Grid Ebene 2*/
+        #worker{
+            display: grid;
+            grid-template-columns: 50% 30% 30% ;
+            grid-template-rows: auto;
+            grid-template-areas:
+                    " bild innergrid1 innergrid2";
+            float:left;
+
+        }
+
+        .innergrid1{
+            grid-area: innergrid1;
+            margin: 2px;
+            border: 1px solid magenta;
+            display: grid;
+            grid-template-columns: 20% 40% ;
+            grid-template-rows: auto;
+            grid-template-areas:
+                    " labelName name"
+                    "labelStil stil "
+                    "labelSpezialiesirung  spezialiesirung"
+                    "labelErfahrung erfahrung" ;
+            width: 30%;
+            float: left;
+        }
+        .innergrid2{
+            grid-area: innergrid2;
+            margin: 2px;
+            border: 1px solid magenta;
+            display: grid;
+            grid-template-columns: 20% 40% ;
+            grid-template-rows: auto;
+            grid-template-areas:
+                    " labelVerfuegbarkeit verfuegbarkeit"
+                    "labelNummer nummer "
+                    "labelEmail  email";
+            width: 30%;
+            float: left;
+        }
+        /*--------------------------------------------------------------------------------------*/
+        .item-name {
+            grid-area: name;
+        }
+        .item-stil{
+            grid-area: stil;
+        }
+        .item-spezialiesirung{
+            grid-area: spezialiesirung;
+        }
+        .item-erfahrung{
+            grid-area: erfahrung;
+        }
+        .item-verfuegbarkeit{
+            grid-area: verfuegbarkeit;
+        }
+        .item-nummer{
+            grid-area: nummer;
+        }
+        .item-email{
+            grid-area: email;
+        }
+        .item-bild{
+            grid-area: bild;
+        }
     </style>
 
 
@@ -177,36 +242,13 @@
     </form>
 </div>
 
-<!-- DATENMASKE-->
-
-
+ <!--DATENMASKE-->
 <div id="datenMaske" class="maske">
-    <h2>Folgende Mitarbeiter stehen zur Auswahl</h2>
-    <table>
-        <tr>
-            <th>Name</th>
-            <th>Verfügbarkeit</th>
-            <th>Stil</th>
-            <th>Spezialisierung</th>
-            <th>Erfahrung</th>
-            <th>Telefonnummer</th>
-            <th>Geschäfts-Email</th>
-            <th>Bild</th>
-            <th id="zweiKnöpfe">Knöpfe</th>
-        </tr>
-        </thead>
-        <tbody id="datenMaskeZeilen">
+<button id="anlegeButton" onclick="wechselnMaske('eingabeMaske','anlegen')"> Anlegen</button>
+<div id="datenMaskeZeilen">
 
-        </tbody>
-
-    </table>
-    <button id="anlegeButton" onclick="wechselnMaske('eingabeMaske','anlegen')"> Anlegen</button>
 </div>
-
-<!-- DATENMASKE
-
-<div id="datenMaskeZeilen"></div>
--->
+</div>
 <script>
     function wechselnMaske(sichtbareMaske, mode) {
         console.log("wechselnMaske mit " + sichtbareMaske);
@@ -319,7 +361,7 @@ function buttonausloggen() {
         this.bild = bild;
 
     }
-
+    
     var datenArray = new Array();
 
     datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20 Jahre", "0176373893", " mark.miller@architekt.de", "pics/mark.jpeg");
@@ -328,7 +370,7 @@ function buttonausloggen() {
 
     console.table(datenArray);
 
-    function lesenAusArray() {
+    function lesenAusArray2() {
         console.log("lesenAusArray");
 
         $("#datenMaskeZeilen").empty();
@@ -355,23 +397,27 @@ function buttonausloggen() {
 
         }
     }
-    function lesenAusArray2() {
+    function lesenAusArray() {
         console.log("lesenAusArray");
 
         $("#datenMaskeZeilen").empty();
 
 
         for (var i = 0; i < datenArray.length; i++) {
-            var myHTML = `<div>
+            var myHTML = `<div id="worker">
+<div class="innergrid1">
+<div class="item-name">${datenArray[i].name}</div>
+ <div class="item-spezialiesirung">${datenArray[i].spezialisierung}</div>
+  <div class="item-erfahrung">${datenArray[i].erfahrung}</div>
+   <div class="item-stil">${datenArray[i].stil}</div>
+</div>
+<div class="innergrid2">
+ <div class="item-verfuegbarkeit">${datenArray[i].verfuegbarkeit}</div>
+ <div class="item-nummer">${datenArray[i].telnummer}</div>
+                            <div class="item-email">${datenArray[i].email}</div>
+</div>
 
-                            <div>${datenArray[i].name}</div>
-                            <div>${datenArray[i].verfuegbarkeit}</div>
-                            <div>${datenArray[i].stil}</div>
-                            <div>${datenArray[i].spezialisierung}</div>
-                            <div>${datenArray[i].erfahrung}</div>
-                            <div>${datenArray[i].telnummer}</div>
-                            <div>${datenArray[i].email}</div>
-                            <div> <img class="kleiner" src=" ${datenArray[i].bild}"></div>
+                            <div class="item-bild"> <img class="kleiner" src=" ${datenArray[i].bild}"></div>
                             <div>
                 <button class="knopf" onclick="loeschenImArray(${i})"> Löschen</button>
                 <button class="knopf" onclick="wechselnMaske('eingabeMaske', ${i})"> Ändern</button>
