@@ -42,7 +42,25 @@
 
         #mainframe{
             display: grid;
+            border: 2px solid deeppink;
+            grid-template-columns: 15% 70% 15%;
+            grid-template-rows: auto;
+            grid-template-areas: "header header header"
+                                "sidebar main ."
+                                "footer footer footer"
 
+        }
+        .item-header{
+            grid-area: header;
+        }
+        .item-sidebar{
+            grid-area: sidebar;
+        }
+        .item-main{
+            grid-area: main;
+        }
+        .item-footer{
+            grid-area: footer;
         }
         /*Grid Ebene 2*/
 
@@ -151,7 +169,8 @@
 
 </head>
 <body>
-
+<div id="mainframe">
+<header class="item-header">
 <h1>Das Wechseln der Masken (Abgabe 1 Architekt Simon Jegl/Noah Ringle)</h1>
 
 <hr>
@@ -170,7 +189,7 @@
 </button>
 
 <hr>
-
+</header>
 <!-- LOGINMASKE-->
 
 
@@ -286,12 +305,14 @@
     </form>
 </div>
 
+
 <!--DATENMASKE-->
 <div id="datenMaske" class="maske">
     <button id="anlegeButton" onclick="wechselnMaske('eingabeMaske','anlegen')"> Anlegen</button>
     <div id="datenMaskeZeilen">
 
     </div>
+</div>
 </div>
 <script>
     function wechselnMaske(sichtbareMaske, mode) {
