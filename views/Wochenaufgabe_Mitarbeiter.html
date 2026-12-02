@@ -17,12 +17,19 @@
             background: #858585;
             border: solid 10px #c5c5c5;
         }
+        .footer{
+            height: 50px;
+            background: yellow;
+            width: 100%;
+
+        }
 
         .kleiner {
             height: 200px;
             width: 180px;
             object-fit: cover;
         }
+
 
         td, th, h2, h1 {
             font-family: Helvetica, sans-serif;
@@ -39,7 +46,8 @@
             margin-left: 15px;
             margin-right: 15px;
         }
-
+        /*--------------------------------------------------------------------------------------*/
+        /*Datenmaske Grid Ebene 1*/
         #mainframe{
             display: grid;
             border: 2px solid deeppink;
@@ -50,20 +58,8 @@
                                 "footer footer footer"
 
         }
-        .item-header{
-            grid-area: header;
-        }
-        .item-sidebar{
-            grid-area: sidebar;
-        }
-        .item-main{
-            grid-area: main;
-        }
-        .item-footer{
-            grid-area: footer;
-        }
-        /*Grid Ebene 2*/
-
+        /*--------------------------------------------------------------------------------------*/
+        /*Datenmaske Grid Ebene 2*/
         #worker{
             display: grid;
             grid-template-columns: 30% 35% 35% ;
@@ -76,7 +72,8 @@
             float:left;
 
         }
-
+        /*--------------------------------------------------------------------------------------*/
+        /*Datenmaske Grid Ebene 3*/
         .innergrid1{
             grid-area: innergrid1;
             margin: 2px;
@@ -115,6 +112,7 @@
             float:left;
         }
         /*--------------------------------------------------------------------------------------*/
+        /*Datenmaske Grid Klasen */
         .item-name {
             grid-area: name;
         }
@@ -164,12 +162,29 @@
         .label-Spezialisierung{
             grid-area: labelSpezialiesirung;
         }
+        .item-header{
+            grid-area: header;
+            background-color: brown;
+        }
+        .item-sidebar{
+            grid-area: sidebar;
+            background-color: red;
+        }
+        .item-main{
+            grid-area: main;
+            padding-bottom: 50px
+        }
+        .item-footer{
+            grid-area: footer;
+        }
     </style>
 
 
 </head>
 <body>
+<!-- HAUPTGRID DAS DIE GESAMTE WEBSITE UMGIBT -->
 <div id="mainframe">
+    <!--HEADER (IST MIT JEDER MASKE GLEICH) -->
 <header class="item-header">
 <h1>Das Wechseln der Masken (Abgabe 1 Architekt Simon Jegl/Noah Ringle)</h1>
 
@@ -190,8 +205,19 @@
 
 <hr>
 </header>
-<!-- LOGINMASKE-->
+    <!--FOOTER (IST MIT JEDER MASKE GLEICH -->
+    <footer class="item-footer">
+        <div class="footer">
+            DAS IST DER FOOTER
+        </div>
 
+    </footer>
+
+    <!--SIDEBAR-->
+    <div class="item-sidebar">
+
+    </div>
+<!-- LOGINMASKE-->
 
 <div id="loginMaske" class="maske">
     <h2>Logge Dich ein!</h2>
@@ -225,7 +251,6 @@
 
 
 <!-- EINGABEMASKE-->
-
 
 <div id="eingabeMaske" class="maske">
     <h2>Gebe neue Mitarbeiter ein!</h2>
@@ -306,14 +331,16 @@
 </div>
 
 
-<!--DATENMASKE-->
-<div id="datenMaske" class="maske">
+<!--DATENMASKE MIT DEM MAINBEREICH -->
+
+<div id="datenMaske" class="maske item-main">
     <button id="anlegeButton" onclick="wechselnMaske('eingabeMaske','anlegen')"> Anlegen</button>
-    <div id="datenMaskeZeilen">
+    <div id="datenMaskeZeilen" >
 
     </div>
 </div>
 </div>
+
 <script>
     function wechselnMaske(sichtbareMaske, mode) {
         console.log("wechselnMaske mit " + sichtbareMaske);
