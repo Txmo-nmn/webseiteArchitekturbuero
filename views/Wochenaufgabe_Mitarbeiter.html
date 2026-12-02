@@ -19,8 +19,8 @@
         }
 
         .kleiner {
-            height: 150px;
-            width: 150px;
+            height: 200px;
+            width: 180px;
             object-fit: cover;
         }
 
@@ -48,7 +48,7 @@
 
         #worker{
             display: grid;
-            grid-template-columns: 30% 30% 30% ;
+            grid-template-columns: 30% 35% 35% ;
             border: 1px solid green;
             width: 600px;
             height: 300px;
@@ -64,13 +64,19 @@
             margin: 2px;
             border: 1px solid orange;
             display: grid;
-            grid-template-columns: 40% 60% ;
+            width: 200px;
+            grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
-                    "labelName name"
-                    "labelStil stil "
-                    "labelSpezialiesirung  spezialiesirung"
-                    "labelErfahrung erfahrung" ;
+                    "labelName"
+                    "name"
+                    "labelStil"
+                    "stil "
+                    "labelSpezialiesirung"
+                    "spezialiesirung"
+                    "labelErfahrung"
+                    "erfahrung" ;
+            float:left;
 
         }
         .innergrid2{
@@ -78,12 +84,17 @@
             margin: 2px;
             border: 1px solid magenta;
             display: grid;
-            grid-template-columns: 40% 60%;
+            width: 200px;
+            grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
-                    "labelVerfuegbarkeit verfuegbarkeit"
-                    "labelNummer nummer "
-                    "labelEmail  email";
+                    "labelVerfuegbarkeit"
+                    "verfuegbarkeit"
+                    "labelNummer"
+                    "nummer "
+                    "labelEmail"
+                    "email";
+            float:left;
         }
         /*--------------------------------------------------------------------------------------*/
         .item-name {
@@ -129,7 +140,7 @@
         .label-Email{
             grid-area: labelEmail;
         }
-        .label-Spezialiesirung{
+        .label-Spezialisierung{
             grid-area: labelSpezialiesirung;
         }
     </style>
@@ -454,11 +465,11 @@ function buttonausloggen() {
                             <div class="item-email">${datenArray[i].email}</div>
 </div>
 
-                            <div class="item-bild"> <img class="kleiner" src=" ${datenArray[i].bild}"></div>
+                            <div class="item-bild"> <img class="kleiner" src=" ${datenArray[i].bild}">
                             <div>
                 <button class="knopf" onclick="loeschenImArray(${i})"> Löschen</button>
                 <button class="knopf" onclick="wechselnMaske('eingabeMaske', ${i})"> Ändern</button>
-            </div>
+            </div></div>
  </div>`
             $('#datenMaskeZeilen').append(myHTML);
 
