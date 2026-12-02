@@ -109,6 +109,9 @@
         .item-erfahrung{
             grid-area: erfahrung;
         }
+        .item-erfahrung::after{
+            content: " Jahre";
+        }
         .item-verfuegbarkeit{
             grid-area: verfuegbarkeit;
         }
@@ -243,7 +246,7 @@
             </tr>
             <tr>
                 <td>
-                    <label>Erfahrung</label>
+                    <label>Erfahrung in Jahren</label>
                 </td>
                 <td>
                     <input id="erfahrungInput" class="rund" type="text" placeholder="Erfahrung eingeben"/>
@@ -283,12 +286,12 @@
     </form>
 </div>
 
- <!--DATENMASKE-->
+<!--DATENMASKE-->
 <div id="datenMaske" class="maske">
-<button id="anlegeButton" onclick="wechselnMaske('eingabeMaske','anlegen')"> Anlegen</button>
-<div id="datenMaskeZeilen">
+    <button id="anlegeButton" onclick="wechselnMaske('eingabeMaske','anlegen')"> Anlegen</button>
+    <div id="datenMaskeZeilen">
 
-</div>
+    </div>
 </div>
 <script>
     function wechselnMaske(sichtbareMaske, mode) {
@@ -322,7 +325,7 @@
                 $("#eingabeForm").attr("action", "javascript:aendernImArray(" +
                     mode +
                     ")");
-               $("#eingabeMaske h2").html(`Ändere den Mitarbeiter ${name}`)
+                $("#eingabeMaske h2").html(`Ändere den Mitarbeiter ${name}`)
             }
         }
         $("#" + sichtbareMaske).show();
@@ -371,16 +374,16 @@
 
     }
     //DIESE FUNKTION RUFT ALLE GENNANTEN FUNKTIONEN AUF WENN MAN AUF AUSLOGGEN KLICKT
-function buttonausloggen() {
+    function buttonausloggen() {
         wechselnMaske('datenMaske');nichtsichtbar('anlegeButton');
-    wechselnKnopfaus();sichtbar('einlogButton');nichtsichtbar('auslogButton');nichtsichtbar('zweiKnöpfe');
+        wechselnKnopfaus();sichtbar('einlogButton');nichtsichtbar('auslogButton');nichtsichtbar('zweiKnöpfe');
     }
 
     //DIESE FUNKTION RUFT ALLE GENNANTEN FUNKTIONEN AUF WENN MAN AUF EINLOGGEN KLICKT
     function buttoneinloggen() {
         wechselnMaske('datenMaske');sichtbar('anlegeButton');sichtbar('auslogButton');nichtsichtbar('einlogButton');wechselnKnopfan();sichtbar('zweiKnöpfe');
     }
-//KONSTRUKTOR
+    //KONSTRUKTOR
     function Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild) {
         console.log(` Auruf des Konstruktors Mitarbeiter mit
              ${name},
@@ -402,12 +405,12 @@ function buttonausloggen() {
         this.bild = bild;
 
     }
-    
+
     var datenArray = new Array();
 
-    datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20 Jahre", "0176373893", " mark.miller@architekt.de", "pics/mark.jpeg");
-    datenArray[1] = new Mitarbeiter("Michael Jäger", "nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2 Jahre", "054673733", " michael.jaeger@architekt.de", "pics/michael.jpeg");
-    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10 Jahre", " 01790383 ", "  maria.magdalena@architekt.de", "pics/Maraia.jpg");
+    datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", " mark.miller@architekt.de", "pics/mark.jpeg");
+    datenArray[1] = new Mitarbeiter("Michael Jäger", "nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", " michael.jaeger@architekt.de", "pics/michael.jpeg");
+    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", " 01790383 ", "  maria.magdalena@architekt.de", "pics/Maraia.jpg");
 
     console.table(datenArray);
 
@@ -476,7 +479,7 @@ function buttonausloggen() {
 
         }
     }
-//DIESE FUNKTION LEGT EIN NEUES OBJEKT IM ARRAY AN LETZER STELLE AN
+    //DIESE FUNKTION LEGT EIN NEUES OBJEKT IM ARRAY AN LETZER STELLE AN
     function anlegenImArray() {
         console.log(`Aufruf der Funktion anlegenImArray mit   ${name},
                         ${verfuegbarkeit},
@@ -499,14 +502,14 @@ function buttonausloggen() {
         var bild = $('#bildInput').val();
 
         var neuerMitarbeiter = new Mitarbeiter(name,verfuegbarkeit,stil, spezialisierung, erfahrung, telnummer,email,bild);
-datenArray.push(neuerMitarbeiter);
-console.table(datenArray);
-lesenAusArray();
-wechselnMaske('datenMaske');
+        datenArray.push(neuerMitarbeiter);
+        console.table(datenArray);
+        lesenAusArray();
+        wechselnMaske('datenMaske');
 
 
     }
-//DIESE FUNKTION ÄNDERT AN DER JEWEILS AUSGEWÄHLTEN STELLE IM ARRAY EIN OBJKET
+    //DIESE FUNKTION ÄNDERT AN DER JEWEILS AUSGEWÄHLTEN STELLE IM ARRAY EIN OBJKET
     function aendernImArray(stelle) {
         console.log(`Aufruf der Funktion aendernMitarbeiter an der ${stelle}`);
 
@@ -520,12 +523,12 @@ wechselnMaske('datenMaske');
         var bild = $('#bildInput').val();
 
         var neuerMitarbeiter = new Mitarbeiter(name,verfuegbarkeit,stil, spezialisierung, erfahrung, telnummer,email,bild);
-datenArray[stelle] = neuerMitarbeiter;
-lesenAusArray();
-wechselnMaske('datenMaske');
+        datenArray[stelle] = neuerMitarbeiter;
+        lesenAusArray();
+        wechselnMaske('datenMaske');
     }
 
-//DIESE FUNKTION LOESCHT AN DER JEWEILS AUSGEWÄHLTEN STELLE IM ARRAY EIN OBJEKT NACH ÜBERPRÜFUNG
+    //DIESE FUNKTION LOESCHT AN DER JEWEILS AUSGEWÄHLTEN STELLE IM ARRAY EIN OBJEKT NACH ÜBERPRÜFUNG
     function loeschenImArray(index) {
         console.log("loeschenImArray mit " + index);
         var entscheidung = confirm(`Wollen sie wirkklich den Mitarbeiter ${datenArray[index].name} löschen?`);
