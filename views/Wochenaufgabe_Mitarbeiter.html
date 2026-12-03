@@ -1,86 +1,75 @@
 <!DOCTYPE html>
 <!-- ***************************************************************
-*    Diese Datei gehört zum  WebEng-Kurs an der HNU
-*    Copyright (c) by Simon Jegl und Noah Ringle
-*    Frei benutzbar von WebEng-Studierenden
+-    Diese Datei gehört zum  WebEng-Kurs an der HNU
+-    Copyright (c) by Simon Jegl und Noah Ringle
+-    Frei benutzbar von WebEng-Studierenden
 ******************************************************************** -->
 <html>
 <head>
     <meta charset="utf-8">
     <script type="text/javascript"
-            src="client-js/jquery-3.7.1.min.js"></script>    <title>Mitarbeiter</title>
-
+            src="client-js/jquery-3.7.1.min.js"></script>
+    <title>Mitarbeiter</title>
 
     <style>
-
         .maske {
             background: #858585;
             border: solid 10px #c5c5c5;
         }
-        .footer{
+        .footer {
             height: 50px;
             background: yellow;
             width: 100%;
-
         }
-
         .kleiner {
             height: 200px;
             width: 180px;
             object-fit: cover;
         }
         .kleiner2 {
-           width: 100%;
-
-
-
+            width: 100%;
         }
-
         h2, h1 {
             font-family: Helvetica, sans-serif;
             padding-left: 15px;
             padding-right: 15px;
             text-align: left;
         }
-
-
         #einlogButton, #auslogButton {
             margin-left: 15px;
             margin-right: 15px;
         }
-        #eingabeForm{
-            /*Damit auch die Kinder vom Forms miteinbezogen werden */
+        #eingabeForm {
+            /* Damit auch die Kinder vom Forms miteinbezogen werden */
             display: contents;
         }
+        /* Datenmaske */
         /*--------------------------------------------------------------------------------------*/
-        /*Datenmaske Grid Ebene 1*/
-        #mainframe{
+        /* Datenmaske Grid Ebene 1 */
+        #mainframe {
             display: grid;
             border: 2px solid deeppink;
             grid-template-columns: 15% 70% 15%;
             grid-template-rows: auto;
-            grid-template-areas: "header header header"
-                                "sidebar main ."
-                                "footer footer footer"
-
+            grid-template-areas:
+                "sidebar main .";
         }
         /*--------------------------------------------------------------------------------------*/
-        /*Datenmaske Grid Ebene 2*/
-        #worker{
+        /* Datenmaske Grid Ebene 2 */
+        .worker {
             display: grid;
-            grid-template-columns: 30% 35% 35% ;
+            grid-template-columns: 30% 35% 35%;
             border: 1px solid green;
             width: 600px;
             height: 300px;
             grid-template-rows: auto;
             grid-template-areas:
-                    " bild innergrid1 innergrid2";
-            float:left;
-
+                "bild innergrid1 innergrid2";
+            float: left;
         }
         /*--------------------------------------------------------------------------------------*/
-        /*Datenmaske Grid Ebene 3*/
-        .innergrid1{
+        /* Datenmaske Grid Ebene 3 */
+        .innergrid1 {
             grid-area: innergrid1;
             margin: 2px;
             border: 1px solid orange;
@@ -89,18 +78,17 @@
             grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
-                    "labelName"
-                    "name"
-                    "labelStil"
-                    "stil "
-                    "labelSpezialiesirung"
-                    "spezialiesirung"
-                    "labelErfahrung"
-                    "erfahrung" ;
-            float:left;
-
+                "labelName"
+                "name"
+                "labelStil"
+                "stil"
+                "labelSpezialiesirung"
+                "spezialiesirung"
+                "labelErfahrung"
+                "erfahrung";
+            float: left;
         }
-        .innergrid2{
+        .innergrid2 {
             grid-area: innergrid2;
             margin: 2px;
             border: 1px solid magenta;
@@ -109,106 +97,122 @@
             grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
-                    "labelVerfuegbarkeit"
-                    "verfuegbarkeit"
-                    "labelNummer"
-                    "nummer "
-                    "labelEmail"
-                    "email";
-            float:left;
+                "labelVerfuegbarkeit"
+                "verfuegbarkeit"
+                "labelNummer"
+                "nummer"
+                "labelEmail"
+                "email";
+            float: left;
         }
         /*--------------------------------------------------------------------------------------*/
-        /*Datenmaske Grid Klasen */
+        /* Datenmaske Grid Klassen */
         .item-name {
             grid-area: name;
         }
-        .item-stil{
+        .item-stil {
             grid-area: stil;
         }
-        .item-spezialiesirung{
+        .item-spezialiesirung {
             grid-area: spezialiesirung;
         }
-        .item-erfahrung{
+        .item-erfahrung {
             grid-area: erfahrung;
         }
-        .item-erfahrung::after{
+        .item-erfahrung::after {
             content: " Jahre";
         }
-        .item-verfuegbarkeit{
+        .item-verfuegbarkeit {
             grid-area: verfuegbarkeit;
         }
-        .item-nummer{
+        .item-nummer {
             grid-area: nummer;
         }
-        .item-email{
+        .item-email {
             grid-area: email;
         }
-        .item-bild{
+        .item-bild {
             grid-area: bild;
             height: 300px;
         }
-        .label-Name{
+        .label-Name {
             grid-area: labelName;
             font-weight: bold;
         }
-        .label-Stil{
+        .label-Stil {
             grid-area: labelStil;
             font-weight: bold;
         }
-        .label-Erfahrung{
+        .label-Erfahrung {
             grid-area: labelErfahrung;
             font-weight: bold;
         }
-        .label-Verfuegbarkeit{
+        .label-Verfuegbarkeit {
             grid-area: labelVerfuegbarkeit;
             font-weight: bold;
         }
-        .label-Nummer{
+        .label-Nummer {
             grid-area: labelNummer;
             font-weight: bold;
         }
-        .label-Email{
+        .label-Email {
             grid-area: labelEmail;
             font-weight: bold;
         }
-        .label-Spezialisierung{
+        .label-Spezialisierung {
             grid-area: labelSpezialiesirung;
             font-weight: bold;
         }
-        .item-header{
+        .item-header {
             grid-area: header;
             background-color: brown;
         }
-        .item-sidebar{
+        .item-sidebar {
             grid-area: sidebar;
             background-color: red;
         }
-        .item-main{
+        .item-main {
             grid-area: main;
             padding-bottom: 50px;
             border: 1px solid orange;
         }
-        .item-footer{
+        .item-main1 {
+            grid-area: main1;
+            padding-bottom: 50px;
+            border: 1px solid orange;
+        }
+        .item-footer {
             grid-area: footer;
         }
+        /* Eingabemaske */
         /*--------------------------------------------------------------------------------------*/
-        /*Eingabemaske Grid Ebene2*/
-        #gridEingabemaske{
+        /* Eingabemaske Grid Ebene 1 */
+        #mainEingabeframe {
             display: grid;
-            grid-template-columns: 50%  50%;
+            border: 2px solid deeppink;
+            grid-template-columns: 15% 70% 15%;
+            grid-template-rows: auto;
+            grid-template-areas:
+                "sidebar main1 .";
+        }
+        /*--------------------------------------------------------------------------------------*/
+        /* Eingabemaske Grid Ebene 2 */
+        .gridEingabemaske {
+            display: grid;
+            grid-template-columns: 50% 50%;
             border: 1px solid green;
             width: 600px;
             height: auto;
             grid-template-rows: auto;
             grid-template-areas:
-            "headline headline"
-            "innergrid3 innergrid4"
-            "buttonSpeichern buttonSpeichern";
-            float:left;
+                "headline headline"
+                "innergrid3 innergrid4"
+                "buttonSpeichern buttonSpeichern";
+            float: left;
         }
         /*--------------------------------------------------------------------------------------*/
-        /*Eingabemaske Grid Ebene3*/
-        .innergrid3{
+        /* Eingabemaske Grid Ebene 3 */
+        .innergrid3 {
             grid-area: innergrid3;
             margin: 2px;
             border: 1px solid purple;
@@ -217,18 +221,17 @@
             grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
-                    "labelName1"
-                    "inputName"
-                    "labelStil1"
-                    "inputStil"
-                    "labelSpezialiesirung1"
-                    "inputSpezialiesirung"
-                    "labelErfahrung1"
-                    "inputErfahrung";
-            float:left;
-
+                "labelName1"
+                "inputName"
+                "labelStil1"
+                "inputStil"
+                "labelSpezialiesirung1"
+                "inputSpezialiesirung"
+                "labelErfahrung1"
+                "inputErfahrung";
+            float: left;
         }
-        .innergrid4{
+        .innergrid4 {
             grid-area: innergrid4;
             margin: 2px;
             border: 1px solid blue;
@@ -237,241 +240,226 @@
             grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
-                    "labelVerfuegbarkeit1"
-                    "input-Verfuegbarkeit"
-                    "labelNummer1"
-                    "inputNummer"
-                    "labelEmail1"
-                    "inputEmail"
-                    "labelBild1"
-                    "inputBild";
-            float:left;
+                "labelVerfuegbarkeit1"
+                "input-Verfuegbarkeit"
+                "labelNummer1"
+                "inputNummer"
+                "labelEmail1"
+                "inputEmail"
+                "labelBild1"
+                "inputBild";
+            float: left;
         }
         /*--------------------------------------------------------------------------------------*/
-        /*Eingabemaske Grid Klasen */
-.item-headline{
-    grid-area: headline;
-}
-.input-name{
-    grid-area: inputName;
-}
-.input-Stil{
-    grid-area: inputStil;
-}
-.input-spezialiesirung{
-    grid-area: inputSpezialiesirung;
-}
-.input-erfahrung{
-    grid-area: inputErfahrung;
-}
-.input-verfuegbarkeit{
-    grid-area: input-Verfuegbarkeit;
-}
-.input-nummer{
-    grid-area: inputNummer;
-}
-.input-email{
-    grid-area: inputEmail;
-}
-.input-bild{
-    grid-area: inputBild;
-}
-        .label-Name1{
+        /* Eingabemaske Grid Klassen */
+        .item-headline {
+            grid-area: headline;
+        }
+        .input-name {
+            grid-area: inputName;
+        }
+        .input-Stil {
+            grid-area: inputStil;
+        }
+        .input-spezialiesirung {
+            grid-area: inputSpezialiesirung;
+        }
+        .input-erfahrung {
+            grid-area: inputErfahrung;
+        }
+        .input-verfuegbarkeit {
+            grid-area: input-Verfuegbarkeit;
+        }
+        .input-nummer {
+            grid-area: inputNummer;
+        }
+        .input-email {
+            grid-area: inputEmail;
+        }
+        .input-bild {
+            grid-area: inputBild;
+        }
+        .label-Name1 {
             grid-area: labelName1;
             font-weight: bold;
         }
-        .label-Stil1{
+        .label-Stil1 {
             grid-area: labelStil1;
             font-weight: bold;
         }
-        .label-Erfahrung1{
+        .label-Erfahrung1 {
             grid-area: labelErfahrung1;
             font-weight: bold;
         }
-        .label-Verfuegbarkeit1{
+        .label-Verfuegbarkeit1 {
             grid-area: labelVerfuegbarkeit1;
             font-weight: bold;
         }
-        .label-Nummer1{
+        .label-Nummer1 {
             grid-area: labelNummer1;
             font-weight: bold;
         }
-        .label-Email1{
+        .label-Email1 {
             grid-area: labelEmail1;
             font-weight: bold;
         }
-        .label-Spezialisierung1{
+        .label-Spezialisierung1 {
             grid-area: labelSpezialiesirung1;
             font-weight: bold;
         }
-.label-Bild1{
-    grid-area: labelBild1;
-    font-weight: bold;
-}
-.button-Speichern{
-    grid-area: buttonSpeichern;
-}
+        .label-Bild1 {
+            grid-area: labelBild1;
+            font-weight: bold;
+        }
+        .button-Speichern {
+            grid-area: buttonSpeichern;
+        }
     </style>
-
-
 </head>
+
+
+
+
+
 <body>
-<!-- HAUPTGRID DAS DIE GESAMTE WEBSITE UMGIBT -->
-<div id="mainframe">
-    <!--HEADER (IST MIT JEDER MASKE GLEICH) -->
+<!-- HEADER (IST MIT JEDER MASKE GLEICH) -->
 <header class="item-header">
-<h1>Das Wechseln der Masken (Abgabe 1 Architekt Simon Jegl/Noah Ringle)</h1>
-
-<hr>
-
-<!-- EINLOGBUTTON-->
-
-<h2>Mitarbeiter</h2>
-<button id="einlogButton" onclick="wechselnMaske('loginMaske')">
-    EinLoggen
-</button>
-
-<!-- AUSLOGBUTTON-->
-
-<button id="auslogButton" onclick="buttonausloggen()">
-    Ausloggen
-</button>
-
-<hr>
+    <h1>Das Wechseln der Masken (Abgabe 1 Architekt Simon Jegl/Noah Ringle)</h1>
+    <hr>
+    <h2>Mitarbeiter</h2>
+    <button id="einlogButton" onclick="wechselnMaske('loginMaske')">
+        EinLoggen
+    </button>
+    <button id="auslogButton" onclick="buttonausloggen()">
+        Ausloggen
+    </button>
+    <hr>
 </header>
-    <!--FOOTER (IST MIT JEDER MASKE GLEICH -->
-    <footer class="item-footer">
-        <div class="footer">
-            DAS IST DER FOOTER
-        </div>
 
-    </footer>
+<!-- HAUPTGRID FÜR DATENMASKE UND LOGIN -->
+<div id="mainframe">
 
-    <!--SIDEBAR-->
+    <!-- SIDEBAR -->
     <div class="item-sidebar">
-<div>
-
-    <h2>Hier steht motivierender Inhalt</h2>
-<p>Willkommen hier auf dieser Wundervollen Webseite von Noah und Simon. Hoffentlich haben Sie viel Spaß bei der Benutzung.</p>
-    <img class="kleiner2" src="pics/motivierendes-Bild.jpg"> -->
-    <img class="kleiner2" src="pics/minion1.jpg">
-    <img class="kleiner2" src="pics/minions2.jpg">
-    <img class="kleiner2" src="pics/minions3.jpg">
-    <img class="kleiner2" src="pics/minions4.jpg">
-    <img class="kleiner2" src="pics/minions5.jpg">
-    <img class="kleiner2" src="pics/minions6.jpg">
-
-
-
-</div>
-    </div>
-<!-- LOGINMASKE-->
-
-<div id="loginMaske" class="maske">
-    <h2>Logge Dich ein!</h2>
-    <table id="tabelle">
-        <tr>
-            <td>
-                <label>Name</label>
-            </td>
-            <td>
-                <input class="rund" type="text" value="Gib Deinen Namen ein"/>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <label>Passwort</label>
-            </td>
-            <td>
-                <input class="rund" type="password" value="Gib Dein Passwort ein"/>
-            </td>
-        </tr>
-        <tr>
-            <td></td>
-            <td>
-                <button onclick="buttoneinloggen()">
-                    Einloggen
-                </button>
-            </td>
-        </tr>
-    </table>
-</div>
-
-
-<!-- EINGABEMASKE-->
-
-<div id="eingabeMaske" class="maske">
-    <div id="gridEingabemaske">
-    <h2 class="item-headline" >Gebe neue Mitarbeiter ein!</h2>
-    <form id="eingabeForm" action="javascript:anlegenImArray();">
-
-        <!-- ERSTES INNERGRID -->
-        <div class="innergrid3">
-            <label class="label-Name1" for="nameInput">Name</label>
-            <input id="nameInput" class="rund input-name" type="text" placeholder="Name eingeben"/>
-
-            <label class="label-Stil1" for="stilInput">Stil</label>
-            <input id="stilInput" class="rund input-Stil" type="text" placeholder="Stil eingeben"/>
-
-            <label class="label-Spezialisierung1" for="spezialisierungInput">Spezialisierung</label>
-            <input id="spezialisierungInput" class="rund input-spezialiesirung" type="text" placeholder="Spezialisierung eingeben"/>
-
-            <label class="label-Erfahrung1" for="erfahrungInput">Erfahrung in Jahren</label>
-            <input id="erfahrungInput" class="rund input-erfahrung" type="text" placeholder="Erfahrung eingeben"/>
-        </div>
-
-        <!-- ZWEITES INNERGRID -->
-        <div class="innergrid4">
-            <label class="label-Verfuegbarkeit1" for="verfuegbarkeitInput">Verfügbarkeit</label>
-            <input id="verfuegbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>
-
-            <label class="label-Nummer1" for="telefonnummerInput">Telefonnummer</label>
-            <input id="telefonnummerInput" class="rund input-nummer" type="text" placeholder="Telefonnummer eingeben"/>
-
-            <label class="label-Email1" for="emailInput">Email</label>
-            <input id="emailInput" class="rund input-email" type="text" placeholder="Email eingeben"/>
-
-            <label class="label-Bild1" for="bildInput">Bild</label>
-            <input id="bildInput" class="rund input-bild" type="text" placeholder="Bildsource eingeben"/>
+        <div class="sidebar-content">
 
         </div>
-        <input class="button-Speichern" type="submit" value="Speichern">
-
-    </form>
-</div>
-</div>
-
-<!--DATENMASKE MIT DEM MAINBEREICH -->
-
-<div id="datenMaske" class="maske item-main">
-    <button id="anlegeButton" onclick="wechselnMaske('eingabeMaske','anlegen')"> Anlegen</button>
-    <div id="datenMaskeZeilen" >
-
     </div>
+
+    <!-- LOGINMASKE -->
+    <div id="loginMaske" class="maske item-main">
+        <h2>Logge Dich ein!</h2>
+        <div id="tabelle">
+            <div>
+                <div><label>Name</label></div>
+                <div><input class="rund" type="text" value="Gib Deinen Namen ein"/></div>
+            </div>
+            <div>
+                <div><label>Passwort</label></div>
+                <div><input class="rund" type="password" value="Gib Dein Passwort ein"/></div>
+            </div>
+            <div>
+                <div></div>
+                <div>
+                    <button onclick="buttoneinloggen()">
+                        Einloggen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATENMASKE MIT DEM MAINBEREICH -->
+    <div id="datenMaske" class="maske item-main">
+        <button id="anlegeButton" onclick="wechselnMaske('eingabeMaske','anlegen')">Anlegen</button>
+        <div id="datenMaskeZeilen"></div>
+    </div>
+
 </div>
+
+<!-- EINGABEMASKE MIT GLEICHEM GRID-LAYOUT WIE #mainframe -->
+<div id="mainEingabeframe">
+
+    <!-- SIDEBAR -->
+    <div class="item-sidebar">
+        <div class="sidebar-content">
+
+        </div>
+    </div>
+
+    <!-- EINGABEMASKE -->
+    <div id="eingabeMaske" class="maske item-main1">
+        <div class="gridEingabemaske">
+            <h2 class="item-headline">Gebe neue Mitarbeiter ein!</h2>
+            <form id="eingabeForm" action="javascript:anlegenImArray();">
+
+                <!-- ERSTES INNERGRID -->
+                <div class="innergrid3">
+                    <label class="label-Name1" for="nameInput">Name</label>
+                    <input id="nameInput" class="rund input-name" type="text" placeholder="Name eingeben"/>
+
+                    <label class="label-Stil1" for="stilInput">Stil</label>
+                    <input id="stilInput" class="rund input-Stil" type="text" placeholder="Stil eingeben"/>
+
+                    <label class="label-Spezialisierung1" for="spezialisierungInput">Spezialisierung</label>
+                    <input id="spezialisierungInput" class="rund input-spezialiesirung" type="text" placeholder="Spezialisierung eingeben"/>
+
+                    <label class="label-Erfahrung1" for="erfahrungInput">Erfahrung in Jahren</label>
+                    <input id="erfahrungInput" class="rund input-erfahrung" type="text" placeholder="Erfahrung eingeben"/>
+                </div>
+
+                <!-- ZWEITES INNERGRID -->
+                <div class="innergrid4">
+                    <label class="label-Verfuegbarkeit1" for="verfuegbarkeitInput">Verfügbarkeit</label>
+                    <input id="verfuegbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>
+
+                    <label class="label-Nummer1" for="telefonnummerInput">Telefonnummer</label>
+                    <input id="telefonnummerInput" class="rund input-nummer" type="text" placeholder="Telefonnummer eingeben"/>
+
+                    <label class="label-Email1" for="emailInput">Email</label>
+                    <input id="emailInput" class="rund input-email" type="text" placeholder="Email eingeben"/>
+
+                    <label class="label-Bild1" for="bildInput">Bild</label>
+                    <input id="bildInput" class="rund input-bild" type="text" placeholder="Bildsource eingeben"/>
+                </div>
+
+                <input class="button-Speichern" type="submit" value="Speichern">
+            </form>
+        </div>
+    </div>
+
 </div>
+
+<!-- FOOTER (IST MIT JEDER MASKE GLEICH) -->
+<footer class="item-footer">
+    <div class="footer">
+        DAS IST DER FOOTER
+    </div>
+</footer>
 
 <script>
     function wechselnMaske(sichtbareMaske, mode) {
         console.log("wechselnMaske mit " + sichtbareMaske);
         $(".maske").hide();
+        $("#mainframe").hide();
+        $("#mainEingabeframe").hide();
         $("#eingabeMaske input[type='text']").val("");
+
         if (mode !== undefined) {
             if (mode === "anlegen") {
-                //Anlegen
                 $("#eingabeMaske input[type='text']").val("");
                 $("#eingabeForm").attr("action", "javascript:anlegenImArray()");
-                $("#eingabeMaske h2").html("Lege einen neuen Mitarbeiter an")
+                $("#eingabeMaske h2").html("Lege einen neuen Mitarbeiter an");
             } else {
-                //Aendern
                 var name = datenArray[mode].name;
                 var verfuegbarkeit = datenArray[mode].verfuegbarkeit;
                 var stil = datenArray[mode].stil;
                 var spezialisierung = datenArray[mode].spezialisierung;
                 var erfahrung = datenArray[mode].erfahrung;
-                var telefonnummer=datenArray[mode].telnummer;
-                var email=datenArray[mode].email;
-                var bild=datenArray[mode].bild;
+                var telefonnummer = datenArray[mode].telnummer;
+                var email = datenArray[mode].email;
+                var bild = datenArray[mode].bild;
+
                 $("#nameInput").val(name);
                 $("#verfuegbarkeitInput").val(verfuegbarkeit);
                 $("#stilInput").val(stil);
@@ -480,48 +468,39 @@
                 $("#telefonnummerInput").val(telefonnummer);
                 $("#emailInput").val(email);
                 $("#bildInput").val(bild);
-                $("#eingabeForm").attr("action", "javascript:aendernImArray(" +
-                    mode +
-                    ")");
-                $("#eingabeMaske h2").html(`Ändere den Mitarbeiter ${name}`)
+                $("#eingabeForm").attr("action", "javascript:aendernImArray(" + mode + ")");
+                $("#eingabeMaske h2").html(`Ändere den Mitarbeiter ${name}`);
             }
+        }
+
+        if (sichtbareMaske === "eingabeMaske") {
+            $("#mainEingabeframe").show();
+        } else {
+            $("#mainframe").show();
         }
         $("#" + sichtbareMaske).show();
     }
 
-    //AUSBLENDEN EINES ELEMENTS(AKTUELL BUTTON) ÜBER DIE ZUGEHÖRIGE ID
     function nichtsichtbar(idinput) {
-        console.log(` Auruf der Funktion nichtsichtbar mit der ID
-             ${idinput}`)
-
+        console.log(`Aufruf der Funktion nichtsichtbar mit der ID ${idinput}`);
         $('#' + idinput).css('display', 'none');
-
-
     }
 
-    //EINBLENDEN EINES ELEMENTS(AKTUELL BUTTON) ÜBER DIE ZUGEHÖRIGE ID
     function sichtbar(idinput) {
-        console.log(` Auruf der Funktion sichtbar mit der ID ${idinput}`)
+        console.log(`Aufruf der Funktion sichtbar mit der ID ${idinput}`);
         $('#' + idinput).css('display', 'block');
     }
 
-    //AUSBLENDEN ALLER ELEMENTE (KNÖPFE) MIT DER KLASSE "KNOPF"
     function wechselnKnopfaus() {
-        console.log(` Auruf der Funktion wechselKnopfaus`)
-
+        console.log(`Aufruf der Funktion wechselKnopfaus`);
         $('.knopf').css('display', 'none');
     }
 
-    //EINBLENDEN ALLER ELEMENTE (KNÖPFE) MIT DER KLASSE "KNOPF"
     function wechselnKnopfan() {
-        console.log(` Auruf der Funktion wechselKnopfan`)
-
+        console.log(`Aufruf der Funktion wechselKnopfan`);
         $('.knopf').css('display', 'block');
-
-
     }
 
-    //DIESE FUNKTION RUFT AM ANFANG ALLE FUNKTIONEN MIT DEN ZUGEHÖRIGEN ÜBERGABEWERTEN AUF DASS ALLES AM ANFNAG PASST
     function start() {
         lesenAusArray();
         wechselnKnopfaus();
@@ -529,21 +508,29 @@
         wechselnMaske("datenMaske");
         nichtsichtbar("anlegeButton");
         nichtsichtbar("auslogButton");
-
+        erstelleSidebar();
     }
-    //DIESE FUNKTION RUFT ALLE GENNANTEN FUNKTIONEN AUF WENN MAN AUF AUSLOGGEN KLICKT
+
     function buttonausloggen() {
-        wechselnMaske('datenMaske');nichtsichtbar('anlegeButton');
-        wechselnKnopfaus();sichtbar('einlogButton');nichtsichtbar('auslogButton');nichtsichtbar('zweiKnöpfe');
+        wechselnMaske('datenMaske');
+        nichtsichtbar('anlegeButton');
+        wechselnKnopfaus();
+        sichtbar('einlogButton');
+        nichtsichtbar('auslogButton');
+        nichtsichtbar('zweiKnöpfe');
     }
 
-    //DIESE FUNKTION RUFT ALLE GENNANTEN FUNKTIONEN AUF WENN MAN AUF EINLOGGEN KLICKT
     function buttoneinloggen() {
-        wechselnMaske('datenMaske');sichtbar('anlegeButton');sichtbar('auslogButton');nichtsichtbar('einlogButton');wechselnKnopfan();sichtbar('zweiKnöpfe');
+        wechselnMaske('datenMaske');
+        sichtbar('anlegeButton');
+        sichtbar('auslogButton');
+        nichtsichtbar('einlogButton');
+        wechselnKnopfan();
+        sichtbar('zweiKnöpfe');
     }
-    //KONSTRUKTOR
+
     function Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild) {
-        console.log(` Auruf des Konstruktors Mitarbeiter mit
+        console.log(`Aufruf des Konstruktors Mitarbeiter mit
              ${name},
              ${verfuegbarkeit},
              ${stil},
@@ -561,7 +548,6 @@
         this.telnummer = telnummer;
         this.email = email;
         this.bild = bild;
-
     }
 
     var datenArray = new Array();
@@ -571,85 +557,65 @@
     datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", " 01790383 ", "  maria.magdalena@architekt.de", "pics/Maraia.jpg");
 
     console.table(datenArray);
-
-    function lesenAusArray2() {
-        console.log("lesenAusArray");
-
-        $("#datenMaskeZeilen").empty();
-
-
-        for (var i = 0; i < datenArray.length; i++) {
-            var myHTML = `<tr>
-
-                            <td>${datenArray[i].name}</td>
-                            <td>${datenArray[i].verfuegbarkeit}</td>
-                            <td>${datenArray[i].stil}</td>
-                            <td>${datenArray[i].spezialisierung}</td>
-                            <td>${datenArray[i].erfahrung}</td>
-                            <td>${datenArray[i].telnummer}</td>
-                            <td>${datenArray[i].email}</td>
-                            <td> <img class="kleiner" src=" ${datenArray[i].bild}"></td>
-                            <td>
-                <button class="knopf" onclick="loeschenImArray(${i})"> Löschen</button>
-               <button class="knopf" onclick="wechselnMaske('eingabeMaske', ${i})"> Ändern</button>
-            </td>
- </tr>`
-            $('#datenMaskeZeilen').append(myHTML);
-
-
-        }
-    }
+function erstelleSidebar(){
+    console.log(`Aufruf der Funktion erstelleSidebar`);
+    var mySidebar =`<h2>Hier steht motivierender Inhalt</h2>
+            <p>Willkommen hier auf dieser Wundervollen Webseite von Noah und Simon. Hoffentlich haben Sie viel Spaß bei der Benutzung.</p>
+            <img class="kleiner2" src="pics/motivierendes-Bild.jpg">
+            <img class="kleiner2" src="pics/minion1.jpg">
+            <img class="kleiner2" src="pics/minions2.jpg">
+            <img class="kleiner2" src="pics/minions3.jpg">
+            <img class="kleiner2" src="pics/minions4.jpg">
+            <img class="kleiner2" src="pics/minions5.jpg">
+            <img class="kleiner2" src="pics/minions6.jpg">`
+    $('.sidebar-content').append(mySidebar);
+}
     function lesenAusArray() {
         console.log("lesenAusArray");
-
         $("#datenMaskeZeilen").empty();
 
-
         for (var i = 0; i < datenArray.length; i++) {
-            var myHTML = `<div id="worker">
-<div class="innergrid1">
-<div class="label-Name">Name:</div>
-<div class="label-Erfahrung">Erfahrung:</div>
-<div class="label-Stil">Stil:</div>
-<div class="label-Spezialisierung">Spezialisierung:</div>
-<div class="item-name">${datenArray[i].name}</div>
- <div class="item-spezialiesirung">${datenArray[i].spezialisierung}</div>
-  <div class="item-erfahrung">${datenArray[i].erfahrung}</div>
-   <div class="item-stil">${datenArray[i].stil}</div>
-</div>
-<div class="innergrid2">
-<div class="label-Verfuegbarkeit">Verfuegbarkeit:</div>
-<div class="label-Nummer">Nummer:</div>
-<div class="label-Email">E-Mail:</div>
- <div class="item-verfuegbarkeit">${datenArray[i].verfuegbarkeit}</div>
- <div class="item-nummer">${datenArray[i].telnummer}</div>
-                            <div class="item-email">${datenArray[i].email}</div>
-</div>
-
-                            <div class="item-bild"> <img class="kleiner" src=" ${datenArray[i].bild}">
-                            <div>
-                <button class="knopf" onclick="loeschenImArray(${i})"> Löschen</button>
-                <button class="knopf" onclick="wechselnMaske('eingabeMaske', ${i})"> Ändern</button>
-            </div></div>
- </div>`
+            var myHTML = `<div class="worker">
+                <div class="innergrid1">
+                    <div class="label-Name">Name:</div>
+                    <div class="label-Erfahrung">Erfahrung:</div>
+                    <div class="label-Stil">Stil:</div>
+                    <div class="label-Spezialisierung">Spezialisierung:</div>
+                    <div class="item-name">${datenArray[i].name}</div>
+                    <div class="item-spezialiesirung">${datenArray[i].spezialisierung}</div>
+                    <div class="item-erfahrung">${datenArray[i].erfahrung}</div>
+                    <div class="item-stil">${datenArray[i].stil}</div>
+                </div>
+                <div class="innergrid2">
+                    <div class="label-Verfuegbarkeit">Verfuegbarkeit:</div>
+                    <div class="label-Nummer">Nummer:</div>
+                    <div class="label-Email">E-Mail:</div>
+                    <div class="item-verfuegbarkeit">${datenArray[i].verfuegbarkeit}</div>
+                    <div class="item-nummer">${datenArray[i].telnummer}</div>
+                    <div class="item-email">${datenArray[i].email}</div>
+                </div>
+                <div class="item-bild">
+                    <img class="kleiner" src=" ${datenArray[i].bild}">
+                    <div>
+                        <button class="knopf" onclick="loeschenImArray(${i})">Löschen</button>
+                        <button class="knopf" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
+                    </div>
+                </div>
+            </div>`;
             $('#datenMaskeZeilen').append(myHTML);
-
-
         }
     }
-    //DIESE FUNKTION LEGT EIN NEUES OBJEKT IM ARRAY AN LETZER STELLE AN
+
     function anlegenImArray() {
-        console.log(`Aufruf der Funktion anlegenImArray mit   ${name},
-                        ${verfuegbarkeit},
-                        ${stil},
-                        ${spezialisierung},
-                        ${erfahrung},
-                        ${telnummer}
-                        ${email},
-                        ${bild}`);
-
-
-
+        console.log(`Aufruf der Funktion anlegenImArray mit
+    ${name},
+    ${verfuegbarkeit},
+    ${stil},
+    ${spezialisierung},
+    ${erfahrung},
+    ${telnummer}
+    ${email},
+    ${bild}`);
         var name = $('#nameInput').val();
         var verfuegbarkeit = $('#verfuegbarkeitInput').val();
         var stil = $('#stilInput').val();
@@ -659,15 +625,13 @@
         var email = $('#emailInput').val();
         var bild = $('#bildInput').val();
 
-        var neuerMitarbeiter = new Mitarbeiter(name,verfuegbarkeit,stil, spezialisierung, erfahrung, telnummer,email,bild);
+        var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
         datenArray.push(neuerMitarbeiter);
         console.table(datenArray);
         lesenAusArray();
         wechselnMaske('datenMaske');
-
-
     }
-    //DIESE FUNKTION ÄNDERT AN DER JEWEILS AUSGEWÄHLTEN STELLE IM ARRAY EIN OBJKET
+
     function aendernImArray(stelle) {
         console.log(`Aufruf der Funktion aendernMitarbeiter an der ${stelle}`);
 
@@ -680,38 +644,25 @@
         var email = $('#emailInput').val();
         var bild = $('#bildInput').val();
 
-        var neuerMitarbeiter = new Mitarbeiter(name,verfuegbarkeit,stil, spezialisierung, erfahrung, telnummer,email,bild);
+        var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
         datenArray[stelle] = neuerMitarbeiter;
         lesenAusArray();
         wechselnMaske('datenMaske');
     }
 
-    //DIESE FUNKTION LOESCHT AN DER JEWEILS AUSGEWÄHLTEN STELLE IM ARRAY EIN OBJEKT NACH ÜBERPRÜFUNG
     function loeschenImArray(index) {
         console.log("loeschenImArray mit " + index);
         var entscheidung = confirm(`Wollen sie wirkklich den Mitarbeiter ${datenArray[index].name} löschen?`);
         console.log("USER wollte loeschen mit " + entscheidung);
         if (entscheidung) {
-//loeschen
             console.log(`Der Mitarbeiter ${datenArray[index].name} wurde gelöscht?`);
             datenArray.splice(index, 1);
             console.table(datenArray);
-
-        } else {
-//nichts machen
         }
-        //Aktualisieren der Datenmaske
         lesenAusArray();
     }
 
-
-    //AUFRUF DER FUNKTION START()
     start();
 </script>
 </body>
 </html>
-
-
-
-
-
