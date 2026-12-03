@@ -29,22 +29,28 @@
             width: 180px;
             object-fit: cover;
         }
+        .kleiner2 {
+           width: 100%;
 
 
-        td, th, h2, h1 {
+
+        }
+
+        h2, h1 {
             font-family: Helvetica, sans-serif;
             padding-left: 15px;
             padding-right: 15px;
             text-align: left;
         }
 
-        th {
-            font-family: Arial;
-        }
 
         #einlogButton, #auslogButton {
             margin-left: 15px;
             margin-right: 15px;
+        }
+        #eingabeForm{
+            /*Damit auch die Kinder vom Forms miteinbezogen werden */
+            display: contents;
         }
         /*--------------------------------------------------------------------------------------*/
         /*Datenmaske Grid Ebene 1*/
@@ -143,24 +149,31 @@
         }
         .label-Name{
             grid-area: labelName;
+            font-weight: bold;
         }
         .label-Stil{
             grid-area: labelStil;
+            font-weight: bold;
         }
         .label-Erfahrung{
             grid-area: labelErfahrung;
+            font-weight: bold;
         }
         .label-Verfuegbarkeit{
             grid-area: labelVerfuegbarkeit;
+            font-weight: bold;
         }
         .label-Nummer{
             grid-area: labelNummer;
+            font-weight: bold;
         }
         .label-Email{
             grid-area: labelEmail;
+            font-weight: bold;
         }
         .label-Spezialisierung{
             grid-area: labelSpezialiesirung;
+            font-weight: bold;
         }
         .item-header{
             grid-area: header;
@@ -172,11 +185,132 @@
         }
         .item-main{
             grid-area: main;
-            padding-bottom: 50px
+            padding-bottom: 50px;
+            border: 1px solid orange;
         }
         .item-footer{
             grid-area: footer;
         }
+        /*--------------------------------------------------------------------------------------*/
+        /*Eingabemaske Grid Ebene2*/
+        #gridEingabemaske{
+            display: grid;
+            grid-template-columns: 50%  50%;
+            border: 1px solid green;
+            width: 600px;
+            height: auto;
+            grid-template-rows: auto;
+            grid-template-areas:
+            "headline headline"
+            "innergrid3 innergrid4"
+            "buttonSpeichern buttonSpeichern";
+            float:left;
+        }
+        /*--------------------------------------------------------------------------------------*/
+        /*Eingabemaske Grid Ebene3*/
+        .innergrid3{
+            grid-area: innergrid3;
+            margin: 2px;
+            border: 1px solid purple;
+            display: grid;
+            width: auto;
+            grid-template-columns: auto;
+            grid-template-rows: auto;
+            grid-template-areas:
+                    "labelName1"
+                    "inputName"
+                    "labelStil1"
+                    "inputStil"
+                    "labelSpezialiesirung1"
+                    "inputSpezialiesirung"
+                    "labelErfahrung1"
+                    "inputErfahrung";
+            float:left;
+
+        }
+        .innergrid4{
+            grid-area: innergrid4;
+            margin: 2px;
+            border: 1px solid blue;
+            display: grid;
+            width: auto;
+            grid-template-columns: auto;
+            grid-template-rows: auto;
+            grid-template-areas:
+                    "labelVerfuegbarkeit1"
+                    "input-Verfuegbarkeit"
+                    "labelNummer1"
+                    "inputNummer"
+                    "labelEmail1"
+                    "inputEmail"
+                    "labelBild1"
+                    "inputBild";
+            float:left;
+        }
+        /*--------------------------------------------------------------------------------------*/
+        /*Eingabemaske Grid Klasen */
+.item-headline{
+    grid-area: headline;
+}
+.input-name{
+    grid-area: inputName;
+}
+.input-Stil{
+    grid-area: inputStil;
+}
+.input-spezialiesirung{
+    grid-area: inputSpezialiesirung;
+}
+.input-erfahrung{
+    grid-area: inputErfahrung;
+}
+.input-verfuegbarkeit{
+    grid-area: input-Verfuegbarkeit;
+}
+.input-nummer{
+    grid-area: inputNummer;
+}
+.input-email{
+    grid-area: inputEmail;
+}
+.input-bild{
+    grid-area: inputBild;
+}
+        .label-Name1{
+            grid-area: labelName1;
+            font-weight: bold;
+        }
+        .label-Stil1{
+            grid-area: labelStil1;
+            font-weight: bold;
+        }
+        .label-Erfahrung1{
+            grid-area: labelErfahrung1;
+            font-weight: bold;
+        }
+        .label-Verfuegbarkeit1{
+            grid-area: labelVerfuegbarkeit1;
+            font-weight: bold;
+        }
+        .label-Nummer1{
+            grid-area: labelNummer1;
+            font-weight: bold;
+        }
+        .label-Email1{
+            grid-area: labelEmail1;
+            font-weight: bold;
+        }
+        .label-Spezialisierung1{
+            grid-area: labelSpezialiesirung1;
+            font-weight: bold;
+        }
+.label-Bild1{
+    grid-area: labelBild1;
+    font-weight: bold;
+}
+.button-Speichern{
+    grid-area: buttonSpeichern;
+}
     </style>
 
 
@@ -215,7 +349,21 @@
 
     <!--SIDEBAR-->
     <div class="item-sidebar">
+<div>
 
+    <h2>Hier steht motivierender Inhalt</h2>
+<p>Willkommen hier auf dieser Wundervollen Webseite von Noah und Simon. Hoffentlich haben Sie viel Spaß bei der Benutzung.</p>
+    <img class="kleiner2" src="pics/motivierendes-Bild.jpg"> -->
+    <img class="kleiner2" src="pics/minion1.jpg">
+    <img class="kleiner2" src="pics/minions2.jpg">
+    <img class="kleiner2" src="pics/minions3.jpg">
+    <img class="kleiner2" src="pics/minions4.jpg">
+    <img class="kleiner2" src="pics/minions5.jpg">
+    <img class="kleiner2" src="pics/minions6.jpg">
+
+
+
+</div>
     </div>
 <!-- LOGINMASKE-->
 
@@ -253,83 +401,45 @@
 <!-- EINGABEMASKE-->
 
 <div id="eingabeMaske" class="maske">
-    <h2>Gebe neue Mitarbeiter ein!</h2>
+    <div id="gridEingabemaske">
+    <h2 class="item-headline" >Gebe neue Mitarbeiter ein!</h2>
     <form id="eingabeForm" action="javascript:anlegenImArray();">
-        <table id="tabelle2">
-            <tr>
-                <td>
-                    <label>Name</label>
-                </td>
-                <td>
-                    <input id="nameInput" class="rund" type="text" placeholder="Name eingeben"/>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label>Verfügbarkeit</label>
-                </td>
-                <td>
-                    <input id="verfuegbarkeitInput" class="rund" type="text" placeholder="Verfügbarkeit eingeben"/>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label>Stil</label>
-                </td>
-                <td>
-                    <input id="stilInput" class="rund" type="text" placeholder="Stil eingeben"/>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label>Spezialisierung</label>
-                </td>
-                <td>
-                    <input id="spezialisierungInput" class="rund" type="text" placeholder="Spezialisierung eingeben"/>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label>Erfahrung in Jahren</label>
-                </td>
-                <td>
-                    <input id="erfahrungInput" class="rund" type="text" placeholder="Erfahrung eingeben"/>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label>Telefonnummer</label>
-                </td>
-                <td>
-                    <input id="telefonnummerInput" class="rund" type="text" placeholder="Telefonnummer eingeben"/>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label>Email</label>
-                </td>
-                <td>
-                    <input id="emailInput" class="rund" type="text" placeholder="Email eingeben"/>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label>Bild</label>
-                </td>
-                <td>
-                    <input id="bildInput" class="rund" type="text" placeholder="Bildsource eingeben"/>
-                </td>
-            <tr>
-                <td></td>
-                <td>
 
-                    <input type="submit" value="Speichern">
-                </td>
-            </tr>
-        </table>
+        <!-- ERSTES INNERGRID -->
+        <div class="innergrid3">
+            <label class="label-Name1" for="nameInput">Name</label>
+            <input id="nameInput" class="rund input-name" type="text" placeholder="Name eingeben"/>
+
+            <label class="label-Stil1" for="stilInput">Stil</label>
+            <input id="stilInput" class="rund input-Stil" type="text" placeholder="Stil eingeben"/>
+
+            <label class="label-Spezialisierung1" for="spezialisierungInput">Spezialisierung</label>
+            <input id="spezialisierungInput" class="rund input-spezialiesirung" type="text" placeholder="Spezialisierung eingeben"/>
+
+            <label class="label-Erfahrung1" for="erfahrungInput">Erfahrung in Jahren</label>
+            <input id="erfahrungInput" class="rund input-erfahrung" type="text" placeholder="Erfahrung eingeben"/>
+        </div>
+
+        <!-- ZWEITES INNERGRID -->
+        <div class="innergrid4">
+            <label class="label-Verfuegbarkeit1" for="verfuegbarkeitInput">Verfügbarkeit</label>
+            <input id="verfuegbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>
+
+            <label class="label-Nummer1" for="telefonnummerInput">Telefonnummer</label>
+            <input id="telefonnummerInput" class="rund input-nummer" type="text" placeholder="Telefonnummer eingeben"/>
+
+            <label class="label-Email1" for="emailInput">Email</label>
+            <input id="emailInput" class="rund input-email" type="text" placeholder="Email eingeben"/>
+
+            <label class="label-Bild1" for="bildInput">Bild</label>
+            <input id="bildInput" class="rund input-bild" type="text" placeholder="Bildsource eingeben"/>
+
+        </div>
+        <input class="button-Speichern" type="submit" value="Speichern">
+
     </form>
 </div>
-
+</div>
 
 <!--DATENMASKE MIT DEM MAINBEREICH -->
 
