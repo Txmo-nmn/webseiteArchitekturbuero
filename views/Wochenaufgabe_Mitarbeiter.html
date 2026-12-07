@@ -7,11 +7,25 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <script type="text/javascript"
-            src="client-js/jquery-3.7.1.min.js"></script>
+    <!-- Einbindung von jquery -->
+    <script type="text/javascript" src="client-js/jquery-3.7.1.min.js"></script>
+
     <title>Mitarbeiter</title>
 
     <style>
+        /*LOGIN*/
+        /* Grundeinstellung der berechtigungsabhängigen Tags ist unsichtbar */
+        .user, .verwalter, .aushilfe {
+            display: none;
+        }
+
+        /* Wenn bei berechtigungsabhängigen Tags das entsprechende Attribut wahr ist, dann wird es sichtbar */
+        .user[userVisible=true], .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
+            display: block;
+
+        }
+
+
         .maske {
             background: #858585;
             border: solid 10px #c5c5c5;
@@ -322,20 +336,17 @@
 
 
 <body>
+<!-- ******************************************************************************************************************************-->
 <!-- HEADER (IST MIT JEDER MASKE GLEICH) -->
 <header class="item-header">
     <h1>Das Wechseln der Masken (Abgabe 1 Architekt Simon Jegl/Noah Ringle)</h1>
     <hr>
     <h2>Mitarbeiter</h2>
-    <button id="einlogButton" onclick="wechselnMaske('loginMaske')">
-        EinLoggen
-    </button>
-    <button id="auslogButton" onclick="buttonausloggen()">
-        Ausloggen
-    </button>
+
+    <button id="logKnopf">Ich werde der Loggen-Knopf</button>
     <hr>
 </header>
-
+<!-- ******************************************************************************************************************************-->
 <!-- HAUPTGRID FÜR DATENMASKE UND LOGIN -->
 <div id="mainframe">
 
@@ -349,7 +360,20 @@
     <!-- LOGINMASKE -->
     <div id="loginMaske" class="maske item-main">
         <h2>Logge Dich ein!</h2>
-        <div id="tabelle">
+
+
+            <div id="einloggenAls">
+                <h3>In welcher Rolle?</h3>
+                <label for="user">Mitarbeiter:in</label>
+                <input id="user" type="checkbox" name="rollenWahl" value="user"/>
+
+                <label for="verwalter">Verwalter</label>
+                <input id="verwalter" type="checkbox" name="rollenWahl" value="verwalter"/>
+
+                <label for="aushilfe">Aushilfe</label>
+                <input id="aushilfe" type="checkbox" name="rollenWahl" value="aushilfe"/>
+            </div>
+
             <div>
                 <div><label>Name</label></div>
                 <div><input class="rund" type="text" value="Gib Deinen Namen ein"/></div>
@@ -361,22 +385,22 @@
             <div>
                 <div></div>
                 <div>
-                    <button onclick="buttoneinloggen()">
+                    <button onclick="einloggen()">
                         Einloggen
                     </button>
                 </div>
             </div>
         </div>
-    </div>
+
 
     <!-- DATENMASKE MIT DEM MAINBEREICH -->
     <div id="datenMaske" class="maske item-main">
-        <button id="anlegeButton" onclick="wechselnMaske('eingabeMaske','anlegen')">Anlegen</button>
+        <button id="anlegeButton" class="verwalter" onclick="wechselnMaske('eingabeMaske','anlegen')">Anlegen</button>
         <div id="datenMaskeZeilen"></div>
     </div>
 
 </div>
-
+<!-- ******************************************************************************************************************************-->
 <!-- EINGABEMASKE MIT GLEICHEM GRID-LAYOUT WIE #mainframe -->
 <div id="mainEingabeframe">
 
@@ -429,7 +453,7 @@
     </div>
 
 </div>
-
+<!-- ******************************************************************************************************************************-->
 <!-- FOOTER (IST MIT JEDER MASKE GLEICH) -->
 <footer class="item-footer">
     <div class="footer">
@@ -438,6 +462,27 @@
 </footer>
 
 <script>
+
+    //DEFINIERUNG UND BEFÜLLUNG DES datenArray MIT 3 DATENOBJEKTEN
+    var datenArray = new Array();
+
+    datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", " mark.miller@architekt.de", "pics/mark.jpeg");
+    datenArray[1] = new Mitarbeiter("Michael Jäger", "nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", " michael.jaeger@architekt.de", "pics/michael.jpeg");
+    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", " 01790383 ", "  maria.magdalena@architekt.de", "pics/Maraia.jpg");
+
+    console.table(datenArray);
+
+
+    function start() {
+        lesenAusArray();
+        wechselnMaske("datenMaske");
+        erstelleSidebar();
+        $("#einloggenAls input").prop("checked", false);
+        aktualisierenDOM();
+    }
+
+
+
     function wechselnMaske(sichtbareMaske, mode) {
         console.log("wechselnMaske mit " + sichtbareMaske);
         $(".maske").hide();
@@ -481,54 +526,11 @@
         $("#" + sichtbareMaske).show();
     }
 
-    function nichtsichtbar(idinput) {
-        console.log(`Aufruf der Funktion nichtsichtbar mit der ID ${idinput}`);
-        $('#' + idinput).css('display', 'none');
-    }
 
-    function sichtbar(idinput) {
-        console.log(`Aufruf der Funktion sichtbar mit der ID ${idinput}`);
-        $('#' + idinput).css('display', 'block');
-    }
 
-    function wechselnKnopfaus() {
-        console.log(`Aufruf der Funktion wechselKnopfaus`);
-        $('.knopf').css('display', 'none');
-    }
 
-    function wechselnKnopfan() {
-        console.log(`Aufruf der Funktion wechselKnopfan`);
-        $('.knopf').css('display', 'block');
-    }
 
-    function start() {
-        lesenAusArray();
-        wechselnKnopfaus();
-        nichtsichtbar("zweiKnöpfe");
-        wechselnMaske("datenMaske");
-        nichtsichtbar("anlegeButton");
-        nichtsichtbar("auslogButton");
-        erstelleSidebar();
-    }
-
-    function buttonausloggen() {
-        wechselnMaske('datenMaske');
-        nichtsichtbar('anlegeButton');
-        wechselnKnopfaus();
-        sichtbar('einlogButton');
-        nichtsichtbar('auslogButton');
-        nichtsichtbar('zweiKnöpfe');
-    }
-
-    function buttoneinloggen() {
-        wechselnMaske('datenMaske');
-        sichtbar('anlegeButton');
-        sichtbar('auslogButton');
-        nichtsichtbar('einlogButton');
-        wechselnKnopfan();
-        sichtbar('zweiKnöpfe');
-    }
-
+//KONSTRUKTOR FÜR DAS DATENOBJEKT MITARBEITER
     function Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild) {
         console.log(`Aufruf des Konstruktors Mitarbeiter mit
              ${name},
@@ -550,13 +552,10 @@
         this.bild = bild;
     }
 
-    var datenArray = new Array();
 
-    datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", " mark.miller@architekt.de", "pics/mark.jpeg");
-    datenArray[1] = new Mitarbeiter("Michael Jäger", "nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", " michael.jaeger@architekt.de", "pics/michael.jpeg");
-    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", " 01790383 ", "  maria.magdalena@architekt.de", "pics/Maraia.jpg");
 
-    console.table(datenArray);
+
+//ERSTELLUNG DER SIDEBARS IN BEIDEN GRIDS (spart Zeilen) (theoretisch auch eine CRUD OPERATION)
 function erstelleSidebar(){
     console.log(`Aufruf der Funktion erstelleSidebar`);
     var mySidebar =`<h2>Hier steht motivierender Inhalt</h2>
@@ -570,6 +569,15 @@ function erstelleSidebar(){
             <img class="kleiner2" src="pics/minions6.jpg">`
     $('.sidebar-content').append(mySidebar);
 }
+
+
+
+/**********************************************4-CRUD Operationen*****************************************************
+ ********************************************************************************************************************/
+
+
+
+//DIESE FUNKTION AKTUALISIERT DIE DATENMASKE (Read)
     function lesenAusArray() {
         console.log("lesenAusArray");
         $("#datenMaskeZeilen").empty();
@@ -597,25 +605,23 @@ function erstelleSidebar(){
                 <div class="item-bild">
                     <img class="kleiner" src=" ${datenArray[i].bild}">
                     <div>
-                        <button class="knopf" onclick="loeschenImArray(${i})">Löschen</button>
-                        <button class="knopf" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
+                        <button class="verwalter aushilfe" onclick="loeschenImArray(${i})">Löschen</button>
+                        <button class="verwalter" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
                     </div>
                 </div>
             </div>`;
             $('#datenMaskeZeilen').append(myHTML);
+            aktualisierenDOM();
         }
     }
 
+
+
+
+    //DIESE FUNKTION LEGT EIN NEUES DATENOBJEKT IM ARRAY AN (Create)
     function anlegenImArray() {
-        console.log(`Aufruf der Funktion anlegenImArray mit
-    ${name},
-    ${verfuegbarkeit},
-    ${stil},
-    ${spezialisierung},
-    ${erfahrung},
-    ${telnummer}
-    ${email},
-    ${bild}`);
+
+        //Auslesen der Input Felder und Abspeichern in Variablen
         var name = $('#nameInput').val();
         var verfuegbarkeit = $('#verfuegbarkeitInput').val();
         var stil = $('#stilInput').val();
@@ -625,13 +631,33 @@ function erstelleSidebar(){
         var email = $('#emailInput').val();
         var bild = $('#bildInput').val();
 
+        //Ausgabe in der Konsole mit den neu eingegebenen Werten
+        console.log(`Aufruf der Funktion anlegenImArray mit
+    ${name},
+    ${verfuegbarkeit},
+    ${stil},
+    ${spezialisierung},
+    ${erfahrung},
+    ${telnummer}
+    ${email},
+    ${bild}`);
+
+        //Anlegen eines neuen Mitarbeiters
         var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
+        //Besagter neuer Mitarbeiter wird an die letze Stelle im datenArray gesetzt
         datenArray.push(neuerMitarbeiter);
         console.table(datenArray);
+        //Aufruf der Funktion lesenAusArray um die datenmaske zu aktualisieren
         lesenAusArray();
+        //wechseln zu datenmaske
         wechselnMaske('datenMaske');
     }
 
+
+
+
+
+//Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu ändern (Update)
     function aendernImArray(stelle) {
         console.log(`Aufruf der Funktion aendernMitarbeiter an der ${stelle}`);
 
@@ -650,6 +676,11 @@ function erstelleSidebar(){
         wechselnMaske('datenMaske');
     }
 
+
+
+
+
+    //Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu löschen (Delete)
     function loeschenImArray(index) {
         console.log("loeschenImArray mit " + index);
         var entscheidung = confirm(`Wollen sie wirkklich den Mitarbeiter ${datenArray[index].name} löschen?`);
@@ -660,6 +691,77 @@ function erstelleSidebar(){
             console.table(datenArray);
         }
         lesenAusArray();
+    }
+
+
+    /**********************************************3-Rollenberechtigungen für Login**************************************
+    ********************************************************************************************************************/
+
+    function setzenBerechtigungen(eingeloggt) {
+        console.log("NEU: setzenBerechtigungen mit " + eingeloggt);
+        if (eingeloggt) {
+            console.log("\t eingeloggt");
+
+
+           //for-of-Schleife für alle angekreuzten Checkbox-Tags.
+            var angekreuzteCheckbox = $("#einloggenAls input:checked");
+            for (checkbox of angekreuzteCheckbox) {
+                var rolle = checkbox.value;
+                console.log("angekreuzte Checkbox: " + rolle);
+                $("." + rolle).attr(rolle + "Visible", true);
+            }
+
+
+        } else {
+
+            //Zurücksetzen der Berechtigungen
+            $(".user").attr("userVisible", false);
+            $(".verwalter").attr("verwalterVisible", false);
+            $(".aushilfe").attr("aushilfeVisible", false);
+        }
+    }
+
+    function setzenLogKnopf(eingeloggt) {
+        console.log("NEU: setzenLogKnopf mit " + eingeloggt);
+        if (eingeloggt) {
+            console.log("\t eingeloggt");
+            $('#logKnopf').html("Entloggen").attr("onclick", "ausloggen()");
+
+
+        } else {
+            console.log("\t nicht eingeloggt");
+            $('#logKnopf').html("Login").attr("onclick", "wechselnMaske('loginMaske')");
+        }
+    }
+
+    function aktualisierenDOM() {
+        console.log("NEU: aktualisierenDOM");
+        //Ermittle Login-Status
+        //  hier: eingeloggt, sobald eine Rollen-Checkbox angetickt
+        var eingeloggt = false;
+        if ($("#einloggenAls input:checked").length != 0) {
+            eingeloggt = true;
+        }
+
+        // Aufgabe: Aufruf der Funktion zum Aktualisieren des LogKnopfs in Abhängigkeit vom Loginstatus
+        setzenLogKnopf(eingeloggt);
+        // Aufgabe: Aufruf der Funktion zum Aktualisieren der Berechtigung in Abhängigkeit vom Loginstatus und den in der Loginmaske angeklickten Rollen
+        setzenBerechtigungen(eingeloggt);
+    }
+
+    function ausloggen() {
+        console.log("NEU: ausloggen");
+        $("#einloggenAls input").prop("checked", false);
+
+        aktualisierenDOM();
+        wechselnMaske("datenMaske");
+    }
+
+    function einloggen() {
+        console.log("NEU: einloggen");
+
+        aktualisierenDOM();
+        wechselnMaske("datenMaske");
     }
 
     start();
