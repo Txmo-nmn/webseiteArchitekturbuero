@@ -9,7 +9,13 @@ Frei benutzbar von WebEng-Studierenden
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>FTSNME</title>
+    <title>Projekte</title>
+
+    <script type="text/javascript" src="client-js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="client-js/jquery-ui-1.14.2/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="client-js/jquery.validate.min.js"></script>
+
+
 </head>
 
 <style>
@@ -50,10 +56,11 @@ th{
 }
 
 .buttonAdd{
-    width: 100%;
+    width: 5%;
     font-size: larger;
-    margin-top: 50px;
-    margin-bottom: 25px;
+    float: right;
+    margin-right:100px;
+    margin-bottom:100px;
 }
 
 #login{
@@ -75,10 +82,9 @@ th{
 
 
     <div id="data" class="mask">
-        <hr>
         <button onclick="changeMask('login')" class = "loggedOut">Login</button>
         <button onclick="logout()" class = "loggedIn">Logout</button>
-        <hr>
+        <button onclick="changeMask('addData')" class = "buttonAdd loggedIn">+</button>
         <table>
             <tr>
                 <th>Projektname</th>
@@ -121,83 +127,58 @@ th{
                 <td class = "loggedIn"><button onclick="changeMask('addData')"><img class = "icon buttonEditDelete" src="./pics/glyphicons-31-pencil.png" alt=""></button><button onclick="deleteData()"><img class = "icon buttonEditDelete" src="./pics/glyphicons-17-bin.png" alt=""></button></td>
             </tr>
         </table>
-        <button onclick="changeMask('addData')" class = "buttonAdd loggedIn">+</button>
-        <hr>
+
+
     </div>
 
     <div id="login" class="mask">
-        <hr>
+
         <button onclick="changeMask('login')">Login</button>
-        <hr>
+
         <h2>Login</h2>
-        <table>
-            <tr>
-                <td>
+        <form action="javascript:changeMask('data'); login()">
+
                     <label>Name</label>
-                </td>
-                <td>
                     <input class="rund" type="text" value=""/>
-                </td>
-            </tr>
-            <tr>
-                <td>
+
                     <label>Passwort</label>
-                </td>
-                <td>
                     <input class="rund" type="password" value=""/>
-                </td>
-            </tr>
-            <tr>
-                <td></td>
-                <td>
-                    <button onclick="changeMask('data'); login()">Login</button>
-                </td>
-            </tr>
-        </table>
+
+                    <input value="Login" type="submit"/>
+
+        </form>
     </div>
 
 
     <div id="addData" class="mask">
-        <hr>
         <button onclick="changeMask('data'); logout()">Logout</button>
-        <hr>
         <h4>neues Objekt hinzufügen</h4>
-        <table>
-            <tr>
-                <td><label>Projektname</label></td>
-                <td><input class="rund" type="text" value=""/></td>
-            </tr>
-            <tr>
-                <td><label>Ort</label></td>
-                <td><input class="rund" type="text" value=""/></td>
-            </tr>
-            <tr>
-                <td><label>Projektstart/-ende</label></td>
-                <td><input class="rund" type="text" value=""/></td>
-            </tr>
-            <tr>
-                <td><label>Kosten</label></td>
-                <td><input class="rund" type="text" value=""/></td>
-            </tr>
-            <tr>
-                <td><label>Leistungsphasen</label></td>
-                <td><input class="rund" type="text" value=""/></td>
-            </tr>
-            <tr>
-                <td><label>Projektaufsicht</label></td>
-                <td><input class="rund" type="text" value=""/></td>
-            </tr>
-            <tr>
-                <td><label>Bild</label></td>
-                <td><input class="rund" type="text" value="z.B.:'./pics/img.jpg'"/></td>
-            </tr>
-            <tr>
-                <td></td>
-                <td>
-                    <button onclick="changeMask('data')">Save</button>
-                </td>
-            </tr>
-        </table>
+        <form action="javascript:changeMask('data')">
+            <label>Projektname</label>
+            <input class="rund" type="text" value=""/>
+
+            <label>Ort</label>
+            <input class="rund" type="text" value=""/>
+
+            <label>Projektstart/-ende</label>
+            <input class="rund" type="text" value=""/>
+
+            <label>Kosten</label>
+            <input class="rund" type="text" value=""/>
+
+            <label>Leistungsphasen</label>
+            <input class="rund" type="text" value=""/>
+
+
+            <label>Projektaufsicht</label>
+            <input class="rund" type="text" value=""/>
+
+            <label>Bild</label>
+            <input class="rund" type="text" value="z.B.:'./pics/img.jpg'"/>
+
+            <input type="Submit" value="Save"/>
+
+        </form>
     </div>
 
 </body>
