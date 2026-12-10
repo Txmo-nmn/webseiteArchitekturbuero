@@ -477,6 +477,13 @@
     </div>
 
 </div>
+
+<!-- ******************************************************************************************************************************-->
+<!-- LöschDialog -->
+<div id="dialog-confirm" title="Wirklich Löschen?" >
+    Wirklich löschen?
+</div>
+
 <!-- ******************************************************************************************************************************-->
 <!-- FOOTER (IST MIT JEDER MASKE GLEICH) -->
 <footer class="item-footer">
@@ -504,6 +511,7 @@
         erstelleSidebar();
         $("#einloggenAls input").prop("checked", false);
         aktualisierenDOM();
+        $("#dialog-confirm").dialog().dialog("close")
     }
 
 
@@ -683,22 +691,34 @@
         wechselnMaske('datenMaske');
     }
 
-
-
-
-
     //Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu löschen (Delete)
     function loeschenImArray(index) {
-        console.log("loeschenImArray mit " + index);
-        var entscheidung = confirm(`Wollen sie wirkklich den Mitarbeiter ${datenArray[index].name} löschen?`);
-        console.log("USER wollte loeschen mit " + entscheidung);
-        if (entscheidung) {
-            console.log(`Der Mitarbeiter ${datenArray[index].name} wurde gelöscht?`);
-            datenArray.splice(index, 1);
-            console.table(datenArray);
-        }
-        lesenAusArray();
+        console.log("sicherheitsNachfrageLöschen");
+        //Speichern des Aufgerufenen Mitarbeiter Namen
+        var name=datenArray[index].name;
+        //Definiere die Eigenschaften des Dialogs und öffne ihn
+        $( "#dialog-confirm" ).dialog({
+            resizable: false,
+            height: "auto",
+            width: 600,
+            modal: true,
+            title: "Wollen sie wirklich den Mitarbeiter " + name  +" löschen?",
+            buttons: {
+                "Löschen": function() {
+                    console.log(`Der Mitarbeiter ${datenArray[index].name} wurde gelöscht?`);
+                    datenArray.splice(index, 1);
+                    lesenAusArray();
+                    $( this ).dialog( "close" );
+                },
+
+                "Nicht löschen ": function() {
+                    $( this ).dialog( "close" );
+                }
+            }
+        }).dialog("open");
+
     }
+
 
 
     /**********************************************3-Rollenberechtigungen für Login**************************************
@@ -949,6 +969,10 @@
             source: availableSpezials
         }
     );
+
+
+
+
 
 
 
