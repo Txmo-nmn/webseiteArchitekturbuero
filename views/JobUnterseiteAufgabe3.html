@@ -31,10 +31,22 @@
             padding-left: 10px;
         }
 
+        h3{
+            margin-left: 35px;
+            border-bottom: darkred 1px solid;
+            border-top:darkred 1px solid;
+        }
+
         /*Die Bilder kleiner machen*/
         .kleiner {
             width: 120px;
             border-radius: 8px;
+        }
+
+        #LogoBild {
+            margin-left: 5px;
+            margin-right: 25px;
+            margin-bottom: -20px;
         }
 
         /*-------------------------------------------------------------------------*/
@@ -295,7 +307,7 @@
 <!--Navigations-Menü mit verlinkung auf die anderen Unterseiten und unsere Homepage-->
 <nav class="navigation">
     <ul>
-        <li><img class="kleiner" src="./assets/sonstige/FTSNME_Logo.png"></li>
+        <li><img class="kleiner" id="LogoBild" src="./assets/sonstige/FTSNME_Logo.png"></li>
         <li><a href="index-dyn.html">Home</a></li>
         <li><a class="active" href="JobUnterseiteAufgabe3.html">Stellenangebote</a></li>
         <li><a href="bin-noch-in-Arbeit.html">Projekte</a></li>
@@ -304,12 +316,10 @@
         <button class="loginundentlogen" id="entlogKnopf" onclick="ausloggen()">Entloggen</button>
     </ul>
 </nav>
-<hr>
 <div>
     <!--Jobangebote (Überschrift) und die Buttons sind zusammen in h3 und so auf einer Höhe-->
     <h3>Jobangebote</h3>
 </div>
-<hr>
 
 
 <!--Name Passwort und Einloggen-Knopf-->
