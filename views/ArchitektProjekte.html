@@ -34,31 +34,33 @@ body{
 
 .header{
     grid-area: header;
-    border: 1px #003eff;
-    background: #003eff;
+    background: #424242;
+    color: white;
+    padding: 16px;
 
 }
 
 .sidebar{
     grid-area: sidebar;
-    border: 1px #49b329;
+    padding: 16px;
     float: left;
-    background: #49b329;
-
+    border-right: 4px solid #424242;
+    /*background: #49b329;*/
 }
 
 .main{
     grid-area: main;
-    border: 1px darkred;
-    background: darkred;
+    /*background: darkred;*/
     text-align: left;
     float: left;
+    padding: 20px;
 }
 
 .footer{
     grid-area: footer;
-    border: 1px blueviolet;
-    background: blueviolet;
+    background: #424242;
+    color: white;
+    padding: 16px;
 }
 
 #datenListe{
@@ -68,10 +70,31 @@ body{
 
 .projekt {
     margin: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+    "bild bild"
+    "text text"
+    "knoepfe knoepfe";
+}
+.projektBild    {
+    grid-area: bild;
+}
+.projektText    {
+    grid-area: text;
+}
+.projektKnoepfe {
+    grid-area: knoepfe;
+
 }
 
-.projekt button{
-    float: left;
+.projektKnoepfe .verwalter[verwalterVisible=true],
+.projektKnoepfe .aushilfe[aushilfeVisible=true]{
+    display: inline-block;
+    margin-right: 10px;
+    width : 40px;
+    height: 40px;
+
 }
 
 img{
@@ -83,14 +106,6 @@ icon{
     height: 16px;
 }
 
-th{
-    font-weight: bold;
-}
-
-.buttonEditDelete{
-    width : 20px;
-    height: 20px;
-}
 
 .verwalter, .aushilfe{
     display: none;
@@ -108,6 +123,26 @@ th{
     margin-bottom:100px;
 }
 
+#addForm{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 25px;
+    text-align: right;
+    float: left;
+}
+#addForm label{
+    margin-right: 10px;
+}
+.knopf{
+    grid-column: 1 / 3;
+}
+
+.feld{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+
+}
+
 #login{
     display: none;
 }
@@ -117,6 +152,19 @@ th{
 }
 
 #addData{
+    display: none;
+}
+
+#progressbar {
+    margin-top: 20px;
+}
+
+.progress-label {
+    font-weight: bold;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+.ui-dialog-titlebar-close {
     display: none;
 }
 
@@ -134,7 +182,7 @@ th{
 
     <div class="main">
         <div id="data" class="mask">
-            <button onclick="changeMask('addData')" class="buttonAdd verwalter">+</button>
+            <button onclick="vorbereitenAnlegen()" class="buttonAdd verwalter">+</button>
             <div id="datenListe"></div>
         </div>
 
@@ -176,35 +224,50 @@ th{
 
         <div id="addData" class="mask">
             <h4>neues Objekt hinzufügen</h4>
-            <form action="javascript:anlegenImArray()">
-                <label>Projektname</label>
-                <input id="projektname" class="rund" type="text" value=""/>
-                <br>
+            <form id="addForm" action="javascript:speichern()">
+                <div class="feld">
+                    <label>Projektname</label>
+                    <input id="projektname" class="rund" type="text" value=""/>
+                </div>
 
-                <label>Ort</label>
-                <input id="ort" class="rund" type="text" value=""/>
-                <br>
-                <label>Projektstart</label>
-                <input id="von" class="rund" type="text" value=""/>
-                <br>
-                <label>Projektende</label>
-                <input id="bis" class="rund" type="text" value=""/>
-                <br>
-                <label>Kosten</label>
-                <input id="kosten" class="rund" type="text" value=""/>
-                <br>
-                <label>Leistungsphasen</label>
-                <input id="leistungsphasen" class="rund" type="text" value=""/>
-                <br>
+                <div class="feld">
+                    <label>Ort</label>
+                    <input id="ort" class="rund" type="text" value=""/>
+                </div>
 
-                <label>Projektaufsicht</label>
-                <input id="projektaufsicht" class="rund" type="text" value=""/>
-                <br>
-                <label>Bild</label>
-                <input id="bild" class="rund" type="text" value="z.B.:'./pics/img.jpg'"/>
-                <br>
-                <input type="Submit" value="Save"/>
+                <div class="feld">
+                    <label>Projektstart</label>
+                    <input id="von" class="rund" type="text" value=""/>
+                </div>
 
+                <div class="feld">
+                    <label>Projektende</label>
+                    <input id="bis" class="rund" type="text" value=""/>
+                </div>
+
+                <div class="feld">
+                    <label>Kosten</label>
+                    <input id="kosten" class="rund" type="text" value=""/>
+                </div>
+
+                <div class="feld">
+                    <label>Leistungsphasen</label>
+                    <input id="leistungsphasen" class="rund" type="text" value=""/>
+                </div>
+
+                <div class="feld">
+                    <label>Projektaufsicht</label>
+                    <input id="projektaufsicht" class="rund" type="text" value=""/>
+                </div>
+
+                <div class="feld">
+                    <label>Bild</label>
+                    <input id="bild" class="rund" type="text" value="z.B.:'./pics/img.jpg'"/>
+                </div>
+
+                <div class="knopf">
+                    <input type="Submit" value="Save"/>
+                </div>
             </form>
         </div>
     </div>
@@ -213,13 +276,25 @@ th{
         <h1>Ich mag Füße</h1>
     </div>
 
+    <div id="dialog" title="Speichern">
+        <div class="progress-label">Speichern...</div>
+        <div id="progressbar"></div>
+    </div>
 
+    <div id="dialog-confirm" title="Projekt löschen?">
+        <p>Das Projekt wird endgültig gelöscht. Bist du sicher?</p>
+    </div>
 
 
 
 </body>
 
 <script>
+
+    var aenderIndex = -1;
+    var dialog, progressbar, progressTimer;
+    var loeschIndex = -1;
+
     function Projekt(projektname, ort, zeitraum, kosten, leistungsphasen, projektaufsicht, bild) {
         this.projektname = projektname;
         this.ort = ort;
@@ -231,7 +306,7 @@ th{
     }
 
     var datenArray = new Array();
-    datenArray[0] = new Projekt("Glas25", "Frankfurt am Main", "2019 - 2025", "30Mio €", "LPH4 - LPH9", "Florian Niestroj", "./pics/Gebäude1_16-9.jpg");
+    datenArray[0] = new Projekt("Glas25", "Frankfurt am Main", "05.03.2019 - 072025", "30Mio €", "LPH4 - LPH9", "Florian Niestroj", "./pics/Gebäude1_16-9.jpg");
     datenArray[1] = new Projekt("Wood23", "München", "2020 - 2023", "10Mio €", "LPH2 - LPH7", "Maloy Kroll", "./pics/Gebäude2_16-9.jpg");
     datenArray[2] = new Projekt("Living19", "Ulm", "2017 - 2019", "15Mio €", "LPH5 - LPH8", "Timo Neumann", "./pics/Gebäude3_16-9.jpg");
 
@@ -243,17 +318,23 @@ th{
         for (var i = 0; i < datenArray.length; i++) {
             var htmlString = `
             <div class="projekt">
-                <p>Projektname: ${datenArray[i].projektname}</p>
-                <p>Ort: ${datenArray[i].ort}</p>
-                <p>Projektstart/ende: ${datenArray[i].zeitraum}</p>
-                <p>Kosten: ${datenArray[i].kosten}</p>
-                <p>Leistungsphasen: ${datenArray[i].leistungsphasen}</p>
-                <p>Projektaufsicht: ${datenArray[i].projektaufsicht}</p>
-                <p><img src="${datenArray[i].bild}" alt="${datenArray[i].projektname}"></p>
-                <p>
-                    <button onclick="changeMask('addData')" class="verwalter"><img class = "icon buttonEditDelete" src="./pics/glyphicons-31-pencil.png" alt=""></button>
-                    <button onclick="deleteData()" class="verwalter aushilfe"><img class = "icon buttonEditDelete" src="./pics/glyphicons-17-bin.png" alt=""></button>
-                </p>
+                <div class="projektBild">
+                    <p><img src="${datenArray[i].bild}" alt="${datenArray[i].projektname}"></p>
+                </div>
+                <div class="projektText">
+                    <p>Projektname: ${datenArray[i].projektname}</p>
+                    <p>Ort: ${datenArray[i].ort}</p>
+                    <p>Projektstart/ende: ${datenArray[i].zeitraum}</p>
+                    <p>Kosten: ${datenArray[i].kosten}</p>
+                    <p>Leistungsphasen: ${datenArray[i].leistungsphasen}</p>
+                    <p>Projektaufsicht: ${datenArray[i].projektaufsicht}</p>
+                </div>
+                <div class="projektKnoepfe">
+                    <p>
+                        <button onclick="vorbereitenAendern(${i})" class="verwalter"><img class = "icon buttonEditDelete" src="./pics/glyphicons-31-pencil.png" alt=""></button>
+                        <button onclick="oeffnenLoeschDialog(${i})" class="verwalter aushilfe"><img class = "icon buttonEditDelete" src="./pics/glyphicons-17-bin.png" alt=""></button>
+                    </p>
+                </div>
             </div>`;
             $("#datenListe").append(htmlString);
         }
@@ -365,13 +446,141 @@ th{
         }
     }
 
-    function deleteData(){
-        alert("Löschen erfolgreich");
+    function vorbereitenAendern(index) {
+        aenderIndex = index;
+        $("#projektname").val(datenArray[index].projektname);
+        $("#ort").val(datenArray[index].ort);
+        var teile = datenArray[index].zeitraum.split(" - ");
+        $("#von").val(teile[0]);
+        $("#bis").val(teile[1]);
+        $("#kosten").val(datenArray[index].kosten);
+        $("#leistungsphasen").val(datenArray[index].leistungsphasen);
+        $("#projektaufsicht").val(datenArray[index].projektaufsicht);
+        $("#bild").val(datenArray[index].bild);
+        changeMask('addData');
     }
+
+    function aendernImArray() {
+        datenArray[aenderIndex] = new Projekt(
+            $("#projektname").val(),
+            $("#ort").val(),
+            `${$("#von").val()} - ${$("#bis").val()}`,
+            $("#kosten").val(),
+            $("#leistungsphasen").val(),
+            $("#projektaufsicht").val(),
+            $("#bild").val()
+        );
+        aenderIndex = -1;
+        lesenAusArray();
+        changeMask('data');
+    }
+
+    function speichernAbschliessen() {
+        if (aenderIndex >= 0) {
+            aendernImArray();
+        } else {
+            anlegenImArray();
+        }
+    }
+
+    function speichern() {
+        dialog.dialog("open");
+    }
+
+    function speichern() {
+        dialog.dialog("open");
+    }
+
+    function aktivierenProgressbar() {
+        var progressLabel = $(".progress-label");
+        progressbar = $("#progressbar");
+
+        dialog = $("#dialog").dialog({
+            autoOpen: false,
+            closeOnEscape: false,
+            resizable: false,
+            modal: true,
+            open: function() {
+                $(".ui-dialog-titlebar-close").hide();
+                progressTimer = setTimeout(progress, 500);
+            }
+        });
+
+        progressbar.progressbar({
+            value: false,
+            change: function() {
+                progressLabel.text("Fortschritt: " + progressbar.progressbar("value") + "%");
+            },
+            complete: function() {
+                progressLabel.text("Fertig!");
+                setTimeout(function() {
+                    dialog.dialog("close");
+                    progressbar.progressbar("value", false);
+                    progressLabel.text("Speichern...");
+                    speichernAbschliessen();
+                }, 500);
+            }
+        });
+
+        function progress() {
+            var val = progressbar.progressbar("value") || 0;
+            progressbar.progressbar("value", val + Math.floor(Math.random() * 7));
+            if (progressbar.progressbar("value") < 100) {
+                progressTimer = setTimeout(progress, 10);
+            }
+        }
+    }
+
+    function vorbereitenAnlegen() {
+        aenderIndex = -1;
+        $("#projektname").val("");
+        $("#ort").val("");
+        $("#von").val("");
+        $("#bis").val("");
+        $("#kosten").val("");
+        $("#leistungsphasen").val("");
+        $("#projektaufsicht").val("");
+        $("#bild").val("");
+        changeMask('addData');
+    }
+
+    function loeschenImArray(index) {
+        datenArray.splice(index, 1);
+        console.table(datenArray);
+        lesenAusArray();
+    }
+
+    function aktivierenLoeschDialog() {
+        $("#dialog-confirm").dialog({
+            autoOpen: false,
+            resizable: false,
+            height: "auto",
+            width: 400,
+            modal: true,
+            buttons: {
+                "Löschen": function() {
+                    loeschenImArray(loeschIndex);
+                    $(this).dialog("close");
+                },
+                "Abbrechen": function() {
+                    $(this).dialog("close");
+                }
+            }
+        });
+    }
+
+    function oeffnenLoeschDialog(index) {
+        loeschIndex = index;
+        $("#dialog-confirm").dialog("open");
+    }
+
+
 
 
     lesenAusArray();
     aktivierenDatepicker();
+    aktivierenProgressbar();
+    aktivierenLoeschDialog();
 </script>
 
 </html>
