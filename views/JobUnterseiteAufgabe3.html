@@ -16,15 +16,64 @@
     <link type="text/css" rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.min.css"/>
     <style>
         /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
-        /*Gemeinsames Aussehen von allen Masken (Hintergrund, Rahmen mit abgerundeten Ecken, Innenabstand und Außenabstand*/
-        .maske {
-            background-color: #fddfdf;
-            border: 1px solid #f1a899;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 15px 5px;
+        /*-------------------------------------------------------------------------*/
+        /*--------------------------1. ALLGEMEIN-----------------------------------*/
+        /*Arial als Schriftart für die ganze Seite */
+        body {
+            font-family: Arial, sans-serif;
+        }
+        /*Überschriften, Hauptüberschrift und h3 angepasst (Linksbündig, Dick, Dunkelrot und Abstand)*/
+        .Ueberschrift, #Hauptueberschrift, h3 {
+            text-align: left;
+            font-weight: bold;
+            color: darkred;
+            padding-left: 10px;
         }
 
+
+        /*Die Bilder kleiner machen*/
+        .kleiner {
+            width: 120px;
+            border-radius: 8px;
+        }
+
+        #LogoBild {
+            margin-left: 5px;
+            margin-right: 25px;
+            margin-bottom: -20px;
+        }
+
+        /*-------------------------------------------------------------------------*/
+        /*--------------------------2. NAVIGATION----------------------------------*/
+        /* Navigation wie in buch-Navi*/
+        /*Meine ungelisteten, gelisteten und anker (für links) werden angepasst*/
+        .navigation a {
+            color: darkred;
+            font-weight: bold;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .navigation ul {
+            list-style-type: none;
+        }
+
+        .navigation ul li {
+            display: inline-block;
+        }
+
+        .navigation ul li a {
+            display: block;
+            padding: 10px 15px;
+        }
+
+        /*Aktive Seite oben im Menü hervorheben*/
+        .navigation ul li a.active {
+            background: #fddfdf;
+        }
+
+        /*-------------------------------------------------------------------------*/
+        /*--------------------------3. KNÖPFE--------------------------------------*/
         /*Gleiches Aussehen von allen Knöpfen*/
         .BearbeitungsKnopf, #anlegenKnopf, .loginundentlogen, #einloggenknopf, #speichernKnopf {
             background-color: darkred;
@@ -45,23 +94,34 @@
             width: 100px;
         }
 
-        /*Die Bilder kleiner machen*/
-        .kleiner {
-            width: 120px;
-            border-radius: 8px;
+        .BearbeitungsKnopf {
+            margin-bottom: 10px;
         }
 
-        /*Überschriften, Hauptüberschrift und h3 angepasst (Linksbündig, Dick, Dunkelrot und Abstand)*/
-        .Ueberschrift, #Hauptueberschrift, h3 {
-            text-align: left;
-            font-weight: bold;
-            color: darkred;
-            padding-left: 10px;
+        /*-------------------------------------------------------------------------*/
+        /*--------------------------4. MASKEN ALLGEMEIN----------------------------*/
+        /*Gemeinsames Aussehen von allen Masken (Hintergrund, Rahmen mit abgerundeten Ecken, Innenabstand und Außenabstand*/
+        .maske {
+            background-color: #fddfdf;
+            border: 1px solid #f1a899;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 5px;
         }
 
-        /*____-----------------------------------------------------____*/
+        /*Motivationskasten rechts in der Daten- und Eingabe-Maske*/
+        #motivation, #motivationEingabe {
+            grid-area: motivation;
+            border: 1px solid #f1a899;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 5px;
+        }
+
+        /*-------------------------------------------------------------------------*/
+        /*--------------------------5. DATEN-MASKE (3 EBENEN)----------------------*/
         /* Daten-Maske 3 Ebenen*/
-        /* Ebene 1 */
+        /* Ebene 1 - Stellen und Motivation */
         #datenGrid {
             display: grid;
             grid-template-columns: 70% 30%;
@@ -74,16 +134,8 @@
             grid-area: stellen;
         }
 
-        #motivation {
-            grid-area: motivation;
-            border: 1px solid #f1a899;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 15px 5px;
-        }
-
         /*-------------------------------------------------------------*/
-        /* Ebene 2 */
+        /* Ebene 2 - Jobeintrag mit Bild, Details und Knöpfe*/
         .jobEintrag {
             display: grid;
             grid-template-columns: 20% 60% 20%;
@@ -99,10 +151,6 @@
             padding: 12px 10px;
         }
 
-        .BearbeitungsKnopf {
-            margin-bottom: 10px;
-        }
-
         .jobBild {
             grid-area: bild;
         }
@@ -112,7 +160,7 @@
         }
 
         /*-------------------------------------------------------------*/
-        /* Ebene 3 */
+        /* Ebene 3 - Details von einer Stelle */
         .jobDetails {
             grid-area: details;
             display: grid;
@@ -125,7 +173,7 @@
             "frist    frist";
         }
 
-        /*Hier wird den einzelnen auzufüllenden Teilen, die Area zugeordnet */
+        /*Hier wird den einzelnen auzufüllenden Teilen die Area zugeordnet */
         .titel {
             grid-area: titel;
         }
@@ -150,44 +198,11 @@
             grid-area: frist;
         }
 
-        /* Navigation wie in buch-Navi*/
-        /*Meine ungelisteten, gelisteten und anker (für links) werden angepasst*/
-        .navigation a {
-            color: darkred;
-            font-weight: bold;
-        }
-
-        .navigation ul {
-            list-style-type: none;
-        }
-
-        .navigation ul li {
-            display: inline-block;
-        }
-
-        .navigation ul li a {
-            display: block;
-            padding: 10px 15px;
-        }
-
-        .navigation ul li a.active {
-            background: #fddfdf;
-        }
-
-        /* Rollenabhängige Knöpfe wie in buch-login-logout */
-        /* Grundeinstellung der berechtigungsabhängigen Tags ist unsichtbar */
-        .verwalter, .aushilfe {
-            display: none;
-        }
-
-        /* Wenn bei berechtigungsabhängigen Tags das entsprechende Attribut wahr ist dann wird es sichtbar */
-        .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
-            display: block;
-        }
-
+        /*-------------------------------------------------------------------------*/
+        /*--------------------------6. EINGABE-MASKE (3 EBENEN)--------------------*/
         /*Eingabe-Maske 3 Ebenen*/
         /*____-----------------------------------------------------____*/
-        /* Ebene 1 */
+        /* Ebene 1 - Formular und Motivation */
         #eingabeGrid {
             display: grid;
             grid-template-columns: 70% 30%;
@@ -200,16 +215,8 @@
             grid-area: formular;
         }
 
-        #motivationEingabe {
-            grid-area: motivation;
-            border: 1px solid #f1a899;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 15px 5px;
-        }
-
         /*-------------------------------------------------------------*/
-        /* Ebene 2 */
+        /* Ebene 2 - Stelle, Bildpfad und Knöpfe*/
         #eingabeFormular {
             display: grid;
             grid-template-columns: 50% 50%;
@@ -237,18 +244,15 @@
 
         .item-knoepfe {
             grid-area: knoepfe;
+            text-align: right;
         }
 
         .item-stelle, .item-bedingungen, .item-bildwahl, .item-knoepfe {
             padding: 10px;
         }
 
-        .item-knoepfe {
-            text-align: right;
-        }
-
         /*-------------------------------------------------------------*/
-        /* Ebene 3 */
+        /* Ebene 3 - Beschriftung und Eingabefeld */
         .feldZeile {
             display: grid;
             grid-template-columns: 130px auto;
@@ -272,20 +276,33 @@
             width: 90%;
         }
 
+        /*-------------------------------------------------------------------------*/
+        /*--------------------------7. LOGIN/ROLLEN/VALIDIERUNG--------------------*/
+        /* Rollenabhängige Knöpfe wie in buch-login-logout */
+        /* Grundeinstellung der berechtigungsabhängigen Tags ist unsichtbar */
+        .verwalter, .aushilfe {
+            display: none;
+        }
+
+        /* Wenn bei berechtigungsabhängigen Tags das entsprechende Attribut wahr ist dann wird es sichtbar */
+        .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
+            display: block;
+        }
+
         .error {
             color: red;
         }
 
         /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
-
     </style>
 </head>
 <body>
 <!--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-<h1 id="Hauptueberschrift">Architektenbüro FTSNME</h1>
+<!--<h1 id="Hauptueberschrift">Architektenbüro FTSNME</h1>-->
 <!--Navigations-Menü mit verlinkung auf die anderen Unterseiten und unsere Homepage-->
 <nav class="navigation">
     <ul>
+        <li><img class="kleiner" id="LogoBild" src="./assets/sonstige/FTSNME_Logo.png"></li>
         <li><a href="index-dyn.html">Home</a></li>
         <li><a class="active" href="JobUnterseiteAufgabe3.html">Stellenangebote</a></li>
         <li><a href="bin-noch-in-Arbeit.html">Projekte</a></li>
@@ -294,12 +311,6 @@
         <button class="loginundentlogen" id="entlogKnopf" onclick="ausloggen()">Entloggen</button>
     </ul>
 </nav>
-<hr>
-<div>
-    <!--Jobangebote (Überschrift) und die Buttons sind zusammen in h3 und so auf einer Höhe-->
-    <h3>Jobangebote</h3>
-</div>
-<hr>
 
 
 <!--Name Passwort und Einloggen-Knopf-->
@@ -395,14 +406,14 @@
 
         <!--Motivation-->
         <div id="motivationEingabe">
-            <h3>Warum FTSNME?</h3>
+            <h3>Tipps zum Ausfüllen</h3>
             <ul>
-                <li>Bauprojekte in der Region</li>
-                <li>Flexible Arbeitszeiten</li>
-                <li>Ein junges, kreatives Team</li>
-                <li>Weiterbildungen und moderne Arbeitsplätze</li>
+                <li>Jobtitel kurz und eindeutig halten, z.B. „Bauzeichner“</li>
+                <li>Beim Standort den Ort des Büros angeben</li>
+                <li>Bewerbungsfrist im Format TT.MM.JJ eintragen</li>
+                <li>Bildpfad z.B. ./assets/jobs/Architekt.jpg</li>
             </ul>
-            <p>Gemeinsam bauen wir die Zukunft – bewirb Dich jetzt!</p>
+            <p>Alle Felder ausfüllen, damit die Stelle vollständig angezeigt wird.</p>
         </div>
     </div>
 </div>
@@ -429,7 +440,7 @@
     </div>
 </div>
 
-<!-- Sicherheitsnachfrage vor dem Löschen (jQuery-UI-Widget Dialog)-->
+<!-- Sicherheitsnachfrage vor dem Löschen -->
 <div id="loeschenDialog" title="Stelle löschen?">
     <p id="loeschenText"></p>
 </div>
@@ -523,6 +534,7 @@
     //Löschen wie in buch-CRUD-loeschen aber mit jQuery-UI-Dialog statt confirm
     //Und dem einfügen der ausgewählten Stelle mithilfe von dem Index der Stelle
     var loeschIndex;
+
     function loeschenAusArray(index) {
         console.log("loeschenAusArray mit " + index);
         loeschIndex = index;
