@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<!-- ***************************************************************
+*    Diese Datei gehört zum  WebEng-Kurs an der HNU
+*    Copyright (c) by Maloy Kroll und Eléna Maroli
+*    Frei benutzbar von WebEng-Studierenden
+******************************************************************** -->
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>Stellenangebote</title>
+    <!--JavaScript-->
+    <script type="text/javascript" src="client-js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="client-js/jquery.validate.min.js"></script>
+    <script type="text/javascript" src="client-js/jquery-ui-1.14.2/jquery-ui.min.js"></script>
+    <!--CSS-->
+    <link type="text/css" rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.min.css"/>
+    <style>
+        /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+        /*Gemeinsames Aussehen von allen Masken (Hintergrund, Rahmen mit abgerundeten Ecken, Innenabstand und Außenabstand*/
+        .maske {
+            background-color: #fddfdf;
+            border: 1px solid #f1a899;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 5px;
+        }
+
+        /*Gleiches Aussehen von allen Knöpfen*/
+        .BearbeitungsKnopf, #anlegenKnopf, .loginundentlogen, #einloggenknopf, #speichernKnopf {
+            background-color: darkred;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+        }
+
+        /*Der Anlegen Knopf und der Login bzw Entlogen Knopf verschieben damit sie da sind wo wir sie haben wollen*/
+        #anlegenKnopf {
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .loginundentlogen {
+            width: 100px;
+        }
+
+        /*Die Bilder kleiner machen*/
+        .kleiner {
+            width: 120px;
+            border-radius: 8px;
+        }
+
+        /*Überschriften, Hauptüberschrift und h3 angepasst (Linksbündig, Dick, Dunkelrot und Abstand)*/
+        .Ueberschrift, #Hauptueberschrift, h3 {
+            text-align: left;
+            font-weight: bold;
+            color: darkred;
+            padding-left: 10px;
+        }
+
+        /*____-----------------------------------------------------____*/
+        /* Daten-Maske 3 Ebenen*/
+        /* Ebene 1 */
+        #datenGrid {
+            display: grid;
+            grid-template-columns: 70% 30%;
+            grid-template-rows: auto;
+            grid-template-areas:
+            "stellen motivation";
+        }
+
+        #datenMaskeZeilen {
+            grid-area: stellen;
+        }
+
+        #motivation {
+            grid-area: motivation;
+            border: 1px solid #f1a899;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 5px;
+        }
+
+        /*-------------------------------------------------------------*/
+        /* Ebene 2 */
+        .jobEintrag {
+            display: grid;
+            grid-template-columns: 20% 60% 20%;
+            grid-template-rows: auto;
+            grid-template-areas:
+            "bild details knoepfe";
+            border: 1px solid #f1a899;
+            border-radius: 12px;
+            margin: 15px 5px;
+        }
+
+        .jobBild, .jobKnoepfe, .jobDetails div {
+            padding: 12px 10px;
+        }
+
+        .BearbeitungsKnopf {
+            margin-bottom: 10px;
+        }
+
+        .jobBild {
+            grid-area: bild;
+        }
+
+        .jobKnoepfe {
+            grid-area: knoepfe;
+        }
+
+        /*-------------------------------------------------------------*/
+        /* Ebene 3 */
+        .jobDetails {
+            grid-area: details;
+            display: grid;
+            grid-template-columns: 50% 50%;
+            grid-template-rows: auto;
+            grid-template-areas:
+            "titel    titel"
+            "standort art"
+            "level    aufgabe"
+            "frist    frist";
+        }
+
+        /*Hier wird den einzelnen auzufüllenden Teilen, die Area zugeordnet */
+        .titel {
+            grid-area: titel;
+        }
+
+        .standort {
+            grid-area: standort;
+        }
+
+        .art {
+            grid-area: art;
+        }
+
+        .level {
+            grid-area: level;
+        }
+
+        .aufgabe {
+            grid-area: aufgabe;
+        }
+
+        .frist {
+            grid-area: frist;
+        }
+
+        /* Navigation wie in buch-Navi*/
+        /*Meine ungelisteten, gelisteten und anker (für links) werden angepasst*/
+        .navigation a {
+            color: darkred;
+            font-weight: bold;
+        }
+
+        .navigation ul {
+            list-style-type: none;
+        }
+
+        .navigation ul li {
+            display: inline-block;
+        }
+
+        .navigation ul li a {
+            display: block;
+            padding: 10px 15px;
+        }
+
+        .navigation ul li a.active {
+            background: #fddfdf;
+        }
+
+        /* Rollenabhängige Knöpfe wie in buch-login-logout */
+        /* Grundeinstellung der berechtigungsabhängigen Tags ist unsichtbar */
+        .verwalter, .aushilfe {
+            display: none;
+        }
+
+        /* Wenn bei berechtigungsabhängigen Tags das entsprechende Attribut wahr ist dann wird es sichtbar */
+        .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
+            display: block;
+        }
+
+        /*Eingabe-Maske 3 Ebenen*/
+        /*____-----------------------------------------------------____*/
+        /* Ebene 1 */
+        #eingabeGrid {
+            display: grid;
+            grid-template-columns: 70% 30%;
+            grid-template-rows: auto;
+            grid-template-areas:
+            "formular motivation";
+        }
+
+        #eingabeForm {
+            grid-area: formular;
+        }
+
+        #motivationEingabe {
+            grid-area: motivation;
+            border: 1px solid #f1a899;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 5px;
+        }
+
+        /*-------------------------------------------------------------*/
+        /* Ebene 2 */
+        #eingabeFormular {
+            display: grid;
+            grid-template-columns: 50% 50%;
+            grid-template-rows: auto;
+            grid-template-areas:
+            "stelle    bedingungen"
+            "bildwahl  bildwahl"
+            "knoepfe   knoepfe";
+            border: 1px solid #f1a899;
+            border-radius: 12px;
+            margin: 15px 5px;
+        }
+
+        .item-stelle {
+            grid-area: stelle;
+        }
+
+        .item-bedingungen {
+            grid-area: bedingungen;
+        }
+
+        .item-bildwahl {
+            grid-area: bildwahl;
+        }
+
+        .item-knoepfe {
+            grid-area: knoepfe;
+        }
+
+        .item-stelle, .item-bedingungen, .item-bildwahl, .item-knoepfe {
+            padding: 10px;
+        }
+
+        .item-knoepfe {
+            text-align: right;
+        }
+
+        /*-------------------------------------------------------------*/
+        /* Ebene 3 */
+        .feldZeile {
+            display: grid;
+            grid-template-columns: 130px auto;
+            grid-template-rows: auto;
+            grid-template-areas:
+            "label eingabe";
+            margin: 8px 0px;
+        }
+
+        .feldLabel {
+            grid-area: label;
+            text-align: right;
+            padding-right: 8px;
+        }
+
+        .feldEingabe {
+            grid-area: eingabe;
+        }
+
+        .feldEingabe input[type="text"] {
+            width: 90%;
+        }
+
+        .error {
+            color: red;
+        }
+
+        /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+    </style>
+</head>
+<body>
+<!--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
+<h1 id="Hauptueberschrift">Architektenbüro FTSNME</h1>
+<!--Navigations-Menü mit verlinkung auf die anderen Unterseiten und unsere Homepage-->
+<nav class="navigation">
+    <ul>
+        <li><a href="index-dyn.html">Home</a></li>
+        <li><a class="active" href="JobUnterseiteAufgabe3.html">Stellenangebote</a></li>
+        <li><a href="bin-noch-in-Arbeit.html">Projekte</a></li>
+        <li><a href="bin-noch-in-Arbeit.html">Mitarbeiter</a></li>
+        <button class="loginundentlogen" id="logKnopf" onclick="wechselnMaske('loginMaske')">Loggen</button>
+        <button class="loginundentlogen" id="entlogKnopf" onclick="ausloggen()">Entloggen</button>
+    </ul>
+</nav>
+<hr>
+<div>
+    <!--Jobangebote (Überschrift) und die Buttons sind zusammen in h3 und so auf einer Höhe-->
+    <h3>Jobangebote</h3>
+</div>
+<hr>
+
+
+<!--Name Passwort und Einloggen-Knopf-->
+<div id="loginMaske" class="maske">
+    <h2>Logge Dich ein!</h2>
+    <!--Rollen wie in buch-login-logout-->
+    <div id="einloggenAls">
+        <h3>In welcher Rolle?</h3>
+        <!--Meine 3 Rollen: nicht eingeloggt bzw. User (nur ansehen), Aushilfe (löschen), Verwalter:in (anlegen, ändern, löschen)-->
+        <label for="verwalter">Verwalter:in</label>
+        <input id="verwalter" type="checkbox" name="rollenWahl" value="verwalter"/>
+        <label for="aushilfe">Aushilfe</label>
+        <input id="aushilfe" type="checkbox" name="rollenWahl" value="aushilfe"/>
+    </div>
+    <br/>
+    <form id="loginForm" action="javascript:einloggen()">
+        <label>Name</label>
+        <input class="Inhalt" id="name" name="name" type="text" placeholder="Gib Deinen Namen ein"/><br/>
+        <label>Passwort</label>
+        <input class="Inhalt" id="passwort" name="passwort" type="password" placeholder="Gib Dein Passwort ein"/><br/>
+        <button id="einloggenknopf">Einloggen</button>
+    </form>
+</div>
+
+<div id="eingabeMaske" class="maske">
+    <h2>Gib die Stellendaten ein!</h2>
+    <!--Ebene 1-->
+    <div id="eingabeGrid">
+        <form id="eingabeForm" action="javascript: speichernInArray()">
+            <!--Ebene 2-->
+            <div id="eingabeFormular">
+
+                <div class="item-stelle">
+                    <h4 class="Ueberschrift">Die Stelle</h4>
+                    <!--Ebene 3-->
+                    <div class="feldZeile">
+                        <label class="feldLabel" for="jobtitel">Jobtitel</label>
+                        <div class="feldEingabe"><input id="jobtitel" class="Inhalt" type="text"
+                                                        placeholder="Gib den Jobtitel ein"/></div>
+                    </div>
+                    <div class="feldZeile">
+                        <label class="feldLabel" for="standort">Standort</label>
+                        <div class="feldEingabe"><input id="standort" class="Inhalt" type="text"
+                                                        placeholder="Gib einen Standort ein"/></div>
+                    </div>
+                    <div class="feldZeile">
+                        <label class="feldLabel" for="aufgabenbereich">Aufgabenbereich</label>
+                        <div class="feldEingabe"><input id="aufgabenbereich" class="Inhalt" type="text"
+                                                        placeholder="Gib den Aufgabenbereich ein"/></div>
+                    </div>
+                </div>
+
+                <div class="item-bedingungen">
+                    <h4 class="Ueberschrift">Die Bedingungen</h4>
+                    <div class="feldZeile">
+                        <label class="feldLabel">Beschäftigungsart</label>
+                        <!--jQuery-UI-Widget Radiobuttons/Checkboxradio-->
+                        <div class="feldEingabe">
+                            <label for="vollzeit">Vollzeit</label>
+                            <input id="vollzeit" type="radio" name="beschaeftigungsart" value="Vollzeit"/>
+                            <label for="teilzeit">Teilzeit</label>
+                            <input id="teilzeit" type="radio" name="beschaeftigungsart" value="Teilzeit"/>
+                            <label for="ausbildung">Ausbildung</label>
+                            <input id="ausbildung" type="radio" name="beschaeftigungsart" value="Ausbildung"/>
+                        </div>
+                    </div>
+                    <div class="feldZeile">
+                        <label class="feldLabel" for="erfahrungslevel">Erfahrungslevel</label>
+                        <div class="feldEingabe"><input id="erfahrungslevel" class="Inhalt" type="text"
+                                                        placeholder="Gib das Erfahrungslevel ein"/></div>
+                    </div>
+                    <div class="feldZeile">
+                        <label class="feldLabel" for="bewerbungsfrist">Bewerbungsfrist</label>
+                        <div class="feldEingabe"><input id="bewerbungsfrist" class="Inhalt" type="text"
+                                                        placeholder="Gib die Bewerbungsfrist ein"/></div>
+                    </div>
+                </div>
+
+                <div class="item-bildwahl">
+                    <div class="feldZeile">
+                        <label class="feldLabel" for="bild">Bildpfad</label>
+                        <div class="feldEingabe"><input id="bild" class="Inhalt" type="text"
+                                                        placeholder="z.B pics/Architekt.jpg"/></div>
+                    </div>
+                </div>
+
+                <div class="item-knoepfe">
+                    <input id="speichernKnopf" type="submit" value="Speichern">
+                </div>
+
+            </div>
+        </form>
+
+        <!--Motivation-->
+        <div id="motivationEingabe">
+            <h3>Warum FTSNME?</h3>
+            <ul>
+                <li>Bauprojekte in der Region</li>
+                <li>Flexible Arbeitszeiten</li>
+                <li>Ein junges, kreatives Team</li>
+                <li>Weiterbildungen und moderne Arbeitsplätze</li>
+            </ul>
+            <p>Gemeinsam bauen wir die Zukunft – bewirb Dich jetzt!</p>
+        </div>
+    </div>
+</div>
+
+<!--Jobangebote-->
+<div id="datenMaske" class="maske">
+    <h2>Folgende Stellen stehen zur Auswahl</h2>
+    <button id="anlegenKnopf" class="verwalter" onclick="wechselnMaske('eingabeMaske', 'anlegen')">Anlegen</button>
+    <div id="datenGrid">
+        <!--Hier werden dann die Einträge aus dem datenArray eingefügt-->
+        <div id="datenMaskeZeilen"></div>
+
+        <!--Motivation-->
+        <div id="motivation">
+            <h3>Warum FTSNME?</h3>
+            <ul>
+                <li>Spannende Bauprojekte in der Region</li>
+                <li>Flexible Arbeitszeiten</li>
+                <li>Ein junges, kreatives Team</li>
+                <li>Weiterbildungen und moderne Arbeitsplätze</li>
+            </ul>
+            <p>Gemeinsam bauen wir die Zukunft – bewirb Dich jetzt!</p>
+        </div>
+    </div>
+</div>
+
+<!-- Sicherheitsnachfrage vor dem Löschen (jQuery-UI-Widget Dialog)-->
+<div id="loeschenDialog" title="Stelle löschen?">
+    <p id="loeschenText"></p>
+</div>
+
+<!--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
+
+<script type="text/javascript">
+    //-------------------------------------------------------------------------
+    //--------------------------1. DATEN---------------------------------------
+    //Konstruktor zum Erstellen eines Job-Objekts
+    function Job(jobtitel, standort, beschaeftigungsart, erfahrungslevel, aufgabenbereich, bewerbungsfrist, bild) {
+        this.jobtitel = jobtitel;
+        this.standort = standort;
+        this.beschaeftigungsart = beschaeftigungsart;
+        this.erfahrungslevel = erfahrungslevel;
+        this.aufgabenbereich = aufgabenbereich;
+        this.bewerbungsfrist = bewerbungsfrist;
+        this.bild = bild;
+    }
+
+    //Erstellung eines statischen Array-Objekts mit 3 Datensätzen
+    var datenArray = new Array();
+    datenArray[0] = new Job("Bauzeichner", "Günzburg", "Vollzeit", "Erfahren", "Pläne zeichnen", "27.10.27", "pics/Bauzeichner.jpg");
+    datenArray[1] = new Job("Architekt", "Günzburg", "Teilzeit", "Berufseinsteiger", "Gebäude planen", "06.12.27", "pics/Architekt.jpg");
+    datenArray[2] = new Job("Bautechnischer Konstrukteur", "Günzburg", "Ausbildung", "Einsteiger", "Bautechnisch konstruieren", "01.03.27", "pics/Bautechnischer%20Konstrukteur.jpg");
+
+
+    //-------------------------------------------------------------------------
+    //----------------------2. ALLE CRUD-FUNKTIONEN----------------------------
+    //2.1 CREATE
+    function speichernInArray() {
+        datenArray[datenArray.length] = new Job(
+            $("#jobtitel").val(),
+            $("#standort").val(),
+            $("input[name='beschaeftigungsart']:checked").val(),
+            $("#erfahrungslevel").val(),
+            $("#aufgabenbereich").val(),
+            $("#bewerbungsfrist").val(),
+            $("#bild").val()
+        );
+        lesenAusArray();
+        aktualisierenDOM();
+        wechselnMaske("datenMaske");
+    }
+
+    //2.2 READ
+    function lesenAusArray() {
+        $("#datenMaskeZeilen").empty();
+        for (var i = 0; i < datenArray.length; i++) {
+            var myHTML = `<div class="jobEintrag">
+          <img class="kleiner jobBild" src="${datenArray[i].bild}" >
+          <div class="jobDetails">
+            <div class="titel Ueberschrift">${datenArray[i].jobtitel}</div>
+            <div class="standort">Standort: ${datenArray[i].standort}</div>
+            <div class="art">Beschäftigungsart: ${datenArray[i].beschaeftigungsart}</div>
+            <div class="level">Erfahrungslevel: ${datenArray[i].erfahrungslevel}</div>
+            <div class="aufgabe">Aufgabenbereich: ${datenArray[i].aufgabenbereich}</div>
+            <div class="frist">Bewerbungsfrist: ${datenArray[i].bewerbungsfrist}</div>
+          </div>
+          <div class="jobKnoepfe">
+            <button class="BearbeitungsKnopf verwalter" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
+            <button class="BearbeitungsKnopf verwalter aushilfe" onclick="loeschenAusArray(${i})">Löschen</button>
+          </div>
+        </div>`;
+            $("#datenMaskeZeilen").append(myHTML);
+        }
+    }
+
+    //2.3 UPDATE
+    function aendernImArray(index) {
+        console.log("Aufruf der Funktion aendernImArray mit " + index);
+        // Auslesen der Benutzerdaten und Speicherung in geeignete Variablen
+        var jobtitel = $("#jobtitel").val();
+        var standort = $("#standort").val();
+        var beschaeftigungsart = $("input[name='beschaeftigungsart']:checked").val();
+        var erfahrungslevel = $("#erfahrungslevel").val();
+        var aufgabenbereich = $("#aufgabenbereich").val();
+        var bewerbungsfrist = $("#bewerbungsfrist").val();
+        var bild = $("#bild").val();
+        // Neuen Job mit Job-Konstruktor erstellen
+        var neuerJob = new Job(jobtitel, standort, beschaeftigungsart, erfahrungslevel, aufgabenbereich, bewerbungsfrist, bild);
+        // Ändern des Jobs im Array
+        datenArray[index] = neuerJob;
+        console.table(datenArray);
+        lesenAusArray();
+        aktualisierenDOM();
+        wechselnMaske("datenMaske");
+    }
+
+    //2.4 DELETE
+    //Löschen wie in buch-CRUD-loeschen aber mit jQuery-UI-Dialog statt confirm
+    //Und dem einfügen der ausgewählten Stelle mithilfe von dem Index der Stelle
+    var loeschIndex;
+    function loeschenAusArray(index) {
+        console.log("loeschenAusArray mit " + index);
+        loeschIndex = index;
+        $("#loeschenText").html(`Willst Du wirklich die Stelle ${datenArray[index].jobtitel} löschen?`);
+        $("#loeschenDialog").dialog("open");
+    }
+
+    //jQuery-UI-Widget Dialog
+    $("#loeschenDialog").dialog({
+        autoOpen: false,
+        width: 400,
+        buttons: [
+            {
+                text: "Ja",
+                click: function () {
+                    console.log(`Die Stelle ${datenArray[loeschIndex].jobtitel} wurde gelöscht`);
+                    datenArray.splice(loeschIndex, 1);
+                    console.table(datenArray);
+                    lesenAusArray();
+                    aktualisierenDOM();
+                    $(this).dialog("close");
+                }
+            },
+            {
+                text: "Abbrechen",
+                click: function () {
+                    $(this).dialog("close");
+                }
+            }
+        ]
+    });
+    //-------------------------------------------------------------------------
+    //----------------------3. MASKEN WECHSELN---------------------------------
+    //Unterscheidung zwischen Anlegen und Ändern wie in buch-CRUD-aendern
+    function wechselnMaske(idMaske, mode) {
+        console.log("Aufruf der Funktion wechselnMaske" + idMaske);
+
+        var masken = document.getElementsByClassName("maske");
+        for (var i = 0; i < masken.length; i++) {
+            masken[i].style.display = "none";
+        }
+        if (mode !== undefined) {
+            if (mode === "anlegen") {
+                //Anlegen
+                $("#jobtitel").val("");
+                $("#standort").val("");
+                $("input[name='beschaeftigungsart']").prop("checked", false);
+                $("#erfahrungslevel").val("");
+                $("#aufgabenbereich").val("");
+                $("#bewerbungsfrist").val("");
+                $("#bild").val("");
+                $("#eingabeForm").attr("action", "javascript:speichernInArray()");
+                $("#eingabeMaske h2").html("Lege eine neue Stelle an!");
+            } else {
+                //Ändern
+                $("#jobtitel").val(datenArray[mode].jobtitel);
+                $("#standort").val(datenArray[mode].standort);
+                $("input[name='beschaeftigungsart'][value='" + datenArray[mode].beschaeftigungsart + "']").prop("checked", true);
+                $("#erfahrungslevel").val(datenArray[mode].erfahrungslevel);
+                $("#aufgabenbereich").val(datenArray[mode].aufgabenbereich);
+                $("#bewerbungsfrist").val(datenArray[mode].bewerbungsfrist);
+                $("#bild").val(datenArray[mode].bild);
+                $("#eingabeForm").attr("action", "javascript:aendernImArray(" + mode + ")");
+                $("#eingabeMaske h2").html("Ändere die Stellendaten!");
+            }
+            //Checkboxradio nach dem Setzen neu anzeigen
+            $("input[name='beschaeftigungsart']").checkboxradio("refresh");
+        }
+
+        document.getElementById(idMaske).style.display = "block";
+    }
+
+    //-------------------------------------------------------------------------
+    //----------------------4. LOGIN/LOGOUT/ROLLEN-----------------------------
+    //Einloggen und was damit auftaucht + Validierung ob Name und Passwort ausgefüllt ist
+    function einloggen() {
+        console.log("einloggen");
+        /* Hier müsste das Einloggen dann kommen, also mit Name und Passwort */
+        if ($('#loginForm').valid()) {
+            aktualisierenDOM();
+            wechselnMaske("datenMaske");
+        }
+    }
+
+    //Ausloggen und was damit folgt
+    function ausloggen() {
+        console.log("ausloggen");
+        //Leeren aller Checkboxen
+        $("#einloggenAls input").prop("checked", false);
+        aktualisierenDOM();
+        wechselnMaske("datenMaske");
+    }
+
+    //wie in buch-login-logout
+    function aktualisierenDOM() {
+        console.log("aktualisierenDOM");
+        //Ermittelt Login-status
+        //eingeloggt sobald eine Rollen-Checkbox angetickt
+        var eingeloggt = false;
+        if ($("#einloggenAls input:checked").length != 0) {
+            eingeloggt = true;
+        }
+        setzenLogKnopf(eingeloggt);
+        setzenBerechtigungen(eingeloggt);
+    }
+
+    function setzenLogKnopf(eingeloggt) {
+        console.log("setzenLogKnopf mit " + eingeloggt);
+        if (eingeloggt) {
+            document.getElementById("logKnopf").style.display = "none";
+            document.getElementById("entlogKnopf").style.display = "";//Hier darf man nichts reinschreiben damit der Knopf an der Stelle bleibt wo er sein soll. Sonst nimmt er die CSS styles nicht an
+        } else {
+            document.getElementById("entlogKnopf").style.display = "none";
+            document.getElementById("logKnopf").style.display = ""; //Hier darf man nichts reinschreiben damit der Knopf an der Stelle bleibt wo er sein soll. Sonst nimmt er die CSS styles nicht an
+        }
+    }
+
+    function setzenBerechtigungen(eingeloggt) {
+        console.log("setzenBerechtigungen mit " + eingeloggt);
+        if (eingeloggt) {
+            // Welche Rollen hat der eingeloggte User?
+            var angekreuzteCheckbox = $("#einloggenAls input:checked");
+            for (checkbox of angekreuzteCheckbox) {
+                var rolle = checkbox.value;
+                console.log("angekreuzte Checkbox: " + rolle);
+                $("." + rolle).attr(rolle + "Visible", true);
+            }
+        } else {
+            //Zurücksetzen der Berechtigungen
+            $(".verwalter").attr("verwalterVisible", false);
+            $(".aushilfe").attr("aushilfeVisible", false);
+        }
+    }
+
+    //-------------------------------------------------------------------------
+    //----------------------5. WIDGETS UND VALIDIERUNG-------------------------
+    //jQuery-UI-Widget Datepicker
+    $("#bewerbungsfrist").datepicker({
+        dateFormat: "dd.mm.y",
+        firstDay: 1,
+        prevText: "Zurück",
+        nextText: "Vor",
+        monthNames: ["Januar", "Februar", "März", "April", "Mai", "Juni",
+            "Juli", "August", "September", "Oktober", "November", "Dezember"],
+        dayNames: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
+        dayNamesMin: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
+    });
+    //jQuery-UI-Widget Checkboxradio
+    $("input[name='beschaeftigungsart']").checkboxradio();
+
+    //Validierung bei Name und Passwort
+    $('#loginForm').validate({
+        errorElement: 'div',
+    })
+    $("input[name='passwort']").rules("add", {
+            required: true,
+            minlength: 6,
+            messages: {
+                required: "Bitte gib ein Passwort ein",
+                minlength: "Das Passwort muss mindestens 6 Zeichen lang sein"
+            }
+        }
+    )
+    $("input[name='name']").rules("add", {
+        required: true,
+        minlength: 4,
+        messages: {
+            required: "Bitte gib ein Namen ein",
+            minlength: "Dein Name muss mindestens 4 Zeichen lang sein"
+        }
+    });
+
+    //Autocomplete bei Standort und Erfahrungslevel
+    var standortTags = [
+        "Augsburg",
+        "Blaubeuren",
+        "Burgau",
+        "Dillingen an der Donau",
+        "Ehingen",
+        "Elchingen",
+        "Günzburg",
+        "Ichenhausen",
+        "Illertissen",
+        "Krumbach",
+        "Langenau",
+        "Laupheim",
+        "Leipheim",
+        "Memmingen",
+        "Nersingen",
+        "Neu-Ulm",
+        "Senden",
+        "Ulm",
+        "Vöhringen",
+        "Weißenhorn"
+    ];
+    $("#standort").autocomplete({
+            source: standortTags
+        }
+    );
+    var erfahrungsLevel = [
+        "Auszubildende:r",
+        "Berufseinsteiger",
+        "Einsteiger",
+        "Erfahren",
+        "Experte",
+        "Junior",
+        "Keine Erfahrung",
+        "Professional",
+        "Senior",
+        "Werkstudent:in"
+    ];
+    $("#erfahrungslevel").autocomplete({
+            source: erfahrungsLevel
+        }
+    );
+
+    //-------------------------------------------------------------------------
+    //----------------------6. WEBSITE START-------------------------
+    //Einträge aus dem Array anzeigen nicht eingeloggt
+    lesenAusArray();
+    $("#loginMaske input").prop("checked", false);
+    aktualisierenDOM();
+    wechselnMaske("datenMaske");
+
+
+</script>
+</body>
+<!-- FOOTER (IST MIT JEDER MASKE GLEICH) -->
+<footer class="item-footer">
+    <div class="footer navigation">
+        <ul>
+            <li><a href="bin-noch-in-Arbeit.html">Impressum</a></li>
+            <li><a href="bin-noch-in-Arbeit.html">Datenschutz</a></li>
+        </ul>
+    </div>
+</footer>
+</html>
