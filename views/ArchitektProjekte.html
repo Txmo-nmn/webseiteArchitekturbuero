@@ -45,6 +45,7 @@ body{
     padding: 16px;
     float: left;
     border-right: 4px solid #424242;
+    border-left: 4px solid #424242;
     /*background: #49b329;*/
 }
 
@@ -101,9 +102,21 @@ img{
     max-width: 300px;
 }
 
+.motivationImg{
+    margin: 15px;
+}
+
+
 icon{
     width: 14px;
     height: 16px;
+}
+
+a{
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    margin-right: 50px;
 }
 
 
@@ -116,11 +129,11 @@ icon{
 }
 
 .buttonAdd{
-    width: 5%;
+    width: 26px;
+    height: 26px;
     font-size: larger;
-    float: right;
-    margin-right:100px;
-    margin-bottom:100px;
+    float: left;
+    margin-bottom:10px;
 }
 
 #addForm{
@@ -172,17 +185,24 @@ icon{
 
 <body>
     <div class="header">
-        <h1>Projekte</h1>
+        <h1>Architektenbüro FTSNME</h1>
+        <a href="http://">Home</a>
+        <a href="http://">Mitarbeiter</a>
+        <a href="http://">Projekte</a>
+        <a href="http://">Jobs</a>
         <button id="logKnopf" onclick="changeMask('login')">Login</button>
     </div>
 
     <div class="sidebar">
-        Motivation
+        <img class="motivationImg" src="./pics/gig2.jpg">
+        <img class="motivationImg" src="./pics/gig3.jpg">
+        <img class="motivationImg" src="./pics/gig1.jpg">
     </div>
 
     <div class="main">
         <div id="data" class="mask">
             <button onclick="vorbereitenAnlegen()" class="buttonAdd verwalter">+</button>
+            <br>
             <div id="datenListe"></div>
         </div>
 
@@ -273,7 +293,7 @@ icon{
     </div>
 
     <div class="footer">
-        <h1>Ich mag Füße</h1>
+        <h1>Footer</h1>
     </div>
 
     <div id="dialog" title="Speichern">
@@ -282,7 +302,7 @@ icon{
     </div>
 
     <div id="dialog-confirm" title="Projekt löschen?">
-        <p>Das Projekt wird endgültig gelöscht. Bist du sicher?</p>
+        <p>Willst du dieses Objekt wirklich löschen?</p>
     </div>
 
 
@@ -295,10 +315,11 @@ icon{
     var dialog, progressbar, progressTimer;
     var loeschIndex = -1;
 
-    function Projekt(projektname, ort, zeitraum, kosten, leistungsphasen, projektaufsicht, bild) {
+    function Projekt(projektname, ort, start, ende, kosten, leistungsphasen, projektaufsicht, bild) {
         this.projektname = projektname;
         this.ort = ort;
-        this.zeitraum = zeitraum;
+        this.start = start;
+        this.ende = ende;
         this.kosten = kosten;
         this.leistungsphasen = leistungsphasen;
         this.projektaufsicht = projektaufsicht;
@@ -306,9 +327,9 @@ icon{
     }
 
     var datenArray = new Array();
-    datenArray[0] = new Projekt("Glas25", "Frankfurt am Main", "05.03.2019 - 072025", "30Mio €", "LPH4 - LPH9", "Florian Niestroj", "./pics/Gebäude1_16-9.jpg");
-    datenArray[1] = new Projekt("Wood23", "München", "2020 - 2023", "10Mio €", "LPH2 - LPH7", "Maloy Kroll", "./pics/Gebäude2_16-9.jpg");
-    datenArray[2] = new Projekt("Living19", "Ulm", "2017 - 2019", "15Mio €", "LPH5 - LPH8", "Timo Neumann", "./pics/Gebäude3_16-9.jpg");
+    datenArray[0] = new Projekt("Glas25", "Frankfurt am Main", "05.03.2019", "01.07.2025", "30Mio €", "LPH4 - LPH9", "Florian Niestroj", "./pics/Gebäude1_16-9.jpg");
+    datenArray[1] = new Projekt("Wood23", "München", "04.01.2020", "20.12.2023", "10Mio €", "LPH2 - LPH7", "Maloy Kroll", "./pics/Gebäude2_16-9.jpg");
+    datenArray[2] = new Projekt("Living19", "Ulm", "15.11.2017", "29.08.2019", "15Mio €", "LPH5 - LPH8", "Timo Neumann", "./pics/Gebäude3_16-9.jpg");
 
 
     console.table(datenArray);
@@ -324,7 +345,8 @@ icon{
                 <div class="projektText">
                     <p>Projektname: ${datenArray[i].projektname}</p>
                     <p>Ort: ${datenArray[i].ort}</p>
-                    <p>Projektstart/ende: ${datenArray[i].zeitraum}</p>
+                    <p>Projektstart: ${datenArray[i].start}</p>
+                    <p>Projektende: ${datenArray[i].ende}</p>
                     <p>Kosten: ${datenArray[i].kosten}</p>
                     <p>Leistungsphasen: ${datenArray[i].leistungsphasen}</p>
                     <p>Projektaufsicht: ${datenArray[i].projektaufsicht}</p>
@@ -346,7 +368,8 @@ icon{
         var neuesProjekt = new Projekt(
             $("#projektname").val(),
             $("#ort").val(),
-            `${$("#von").val()} - ${$("#bis").val()}`,
+            $("#von").val(),
+            $("#bis").val(),
             $("#kosten").val(),
             $("#leistungsphasen").val(),
             $("#projektaufsicht").val(),
@@ -450,9 +473,8 @@ icon{
         aenderIndex = index;
         $("#projektname").val(datenArray[index].projektname);
         $("#ort").val(datenArray[index].ort);
-        var teile = datenArray[index].zeitraum.split(" - ");
-        $("#von").val(teile[0]);
-        $("#bis").val(teile[1]);
+        $("#von").val(datenArray[index].start);
+        $("#bis").val(datenArray[index].ende);
         $("#kosten").val(datenArray[index].kosten);
         $("#leistungsphasen").val(datenArray[index].leistungsphasen);
         $("#projektaufsicht").val(datenArray[index].projektaufsicht);
@@ -464,7 +486,8 @@ icon{
         datenArray[aenderIndex] = new Projekt(
             $("#projektname").val(),
             $("#ort").val(),
-            `${$("#von").val()} - ${$("#bis").val()}`,
+            $("#von").val(),
+            $("#bis").val(),
             $("#kosten").val(),
             $("#leistungsphasen").val(),
             $("#projektaufsicht").val(),
@@ -487,9 +510,6 @@ icon{
         dialog.dialog("open");
     }
 
-    function speichern() {
-        dialog.dialog("open");
-    }
 
     function aktivierenProgressbar() {
         var progressLabel = $(".progress-label");

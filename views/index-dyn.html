@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<!-- ***
+Diese Datei gehört zum  WebEng-Kurs an der HNU
+Copyright (c) by Florian Niestroj und Timo Neumann
+Frei benutzbar von WebEng-Studierenden
+** -->
+
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Homepage</title>
+
+    <script type="text/javascript" src="client-js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="client-js/jquery-ui-1.14.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.min.css">
+    <link rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.theme.min.css">
+    <link rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.structure.min.css">
+</head>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+    "header header header header header header"
+    "sidebar main main main main ."
+    "footer footer footer footer footer footer";
+    }
+
+    .header{
+        grid-area: header;
+        background: #424242;
+        color: white;
+        padding: 16px;
+        display: grid;
+        grid-template-columns: 1fr 3fr 1fr;
+        grid-template-areas: "logo nav log";
+    }
+
+    .logo{
+        grid-area: logo;
+        max-width: 150px;
+    }
+
+    .nav{
+        grid-area: nav;
+    }
+
+    .nav a{
+        color: white;
+        margin-right: 20px;
+        text-decoration: none;
+    }
+
+    .nav a:hover{
+        text-decoration: underline;
+    }
+
+    #logKnopf{
+        grid-area: log;
+        justify-self: end;
+        align-self: center;
+    }
+
+    .sidebar{
+        grid-area: sidebar;
+        padding: 16px;
+        border-right: 4px solid #424242;
+    }
+
+    .main{
+        grid-area: main;
+        text-align: left;
+        padding: 20px;
+    }
+
+    .footer{
+        grid-area: footer;
+        background: #424242;
+        color: white;
+        padding: 16px;
+    }
+
+    .footer a{
+        color: white;
+    }
+
+    .verwalter, .aushilfe{
+        display: none;
+    }
+
+    .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true]{
+        display: block;
+    }
+
+    #start{
+        display: block;
+    }
+
+    #login{
+        display: none;
+    }
+</style>
+
+<body>
+<div class="header">
+    <img class="logo" src="./pics/logo.png" alt="Logo">
+    <div class="nav">
+        <a href="index-dyn.html">Home</a>
+        <a href="projekte.html">Projekte</a>
+        <a href="bin-noch-in-arbeit.html">Datenobjekt 2</a>
+        <a href="bin-noch-in-arbeit.html">Datenobjekt 3</a>
+    </div>
+    <button id="logKnopf" onclick="changeMask('login')">Login</button>
+</div>
+
+<div class="sidebar">
+    <p>Willkommen!</p>
+</div>
+
+<div class="main">
+    <div id="start" class="mask">
+        <h2>Willkommen auf unserer Homepage</h2>
+        <p>Hier findest du alle Datenobjekte unserer Gruppe. Wähle oben in der Navigation eine Unterseite aus.</p>
+    </div>
+
+    <div id="login" class="mask">
+        <h2>Login</h2>
+        <form action="javascript:einloggen()">
+            <p>
+                <label>Name</label>
+                <input class="rund" type="text" value=""/>
+            </p>
+
+            <p>
+                <label>Passwort</label>
+                <input class="rund" type="password" value=""/>
+            </p>
+
+            <p>
+                <input class="rund" type="checkbox" name="rechte" value="user"/>
+                <label>user</label>
+                <br>
+                <input class="rund" type="checkbox" name="rechte" value="verwalter"/>
+                <label>verwalter</label>
+                <br>
+                <input class="rund" type="checkbox" name="rechte" value="aushilfe"/>
+                <label>aushilfe</label>
+            </p>
+
+            <p>
+                <input value="Login" type="submit"/>
+            </p>
+        </form>
+    </div>
+</div>
+
+<div class="footer">
+    <p><a href="bin-noch-in-arbeit.html">Impressum</a></p>
+    <p>Kontakt: Florian Niestroj, Timo Neumann, Hochschule Neu-Ulm</p>
+</div>
+</body>
+
+<script>
+    function changeMask(id) {
+        var mask = document.getElementsByClassName("mask");
+        for (let i = 0; i < mask.length; i++) {
+            mask[i].style.display = "none";
+        }
+        document.getElementById(id).style.display = "block";
+    }
+
+    function einloggen() {
+        aktualisierenDOM();
+        changeMask('start');
+    }
+
+    function ausloggen() {
+        $("#login input:checkbox").prop("checked", false);
+        aktualisierenDOM();
+        changeMask('start');
+    }
+
+    function aktualisierenDOM() {
+        var eingeloggt = $("input:checked").length > 0;
+        setzenLogKnopf(eingeloggt);
+        setzenBerechtigungen(eingeloggt);
+    }
+
+    function setzenLogKnopf(eingeloggt) {
+        if (eingeloggt) {
+            $("#logKnopf").html("Logout");
+            $("#logKnopf").attr("onclick", "ausloggen()");
+        } else {
+            $("#logKnopf").html("Login");
+            $("#logKnopf").attr("onclick", "changeMask('login')");
+        }
+    }
+
+    function setzenBerechtigungen(eingeloggt) {
+        $(".verwalter").attr("verwalterVisible", false);
+        $(".aushilfe").attr("aushilfeVisible", false);
+        if (eingeloggt) {
+            for (myElement of $("input:checked")) {
+                $(`.${myElement.value}`).attr(`${myElement.value}Visible`, true);
+            }
+        }
+    }
+
+    aktualisierenDOM();
+</script>
+
+</html>
