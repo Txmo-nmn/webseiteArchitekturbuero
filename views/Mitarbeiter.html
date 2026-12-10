@@ -504,7 +504,6 @@
                         <option value="./assets/mitarbeiter/minions14.png">Mitarbeiter 8</option>
                         <option value="./assets/mitarbeiter/minions15.png">Mitarbeiter 9</option>
                     </select>
-                    <!--<input id="bildInput" class="rund input-bild" type="text" placeholder="Bildsource eingeben"/> -->
                 </div>
 
                 <input class="button-Speichern" type="submit" value="Speichern">
@@ -548,6 +547,9 @@
         aktualisierenDOM();
         validierungsRegelnLogin();
         validierungsRegelnEingabe();
+        $("input[type='radio']").checkboxradio();
+        $('input[name="verfuegbarkeitInput"]').checkboxradio("refresh");
+        $("#bildInput").selectmenu();
     }
 
 
@@ -579,7 +581,7 @@
                 $('input[name="verfuegbarkeitInput"]').prop("checked", false);
                 $('input[name="verfuegbarkeitInput"][value="' + verfuegbarkeit + '"]')
                     .prop("checked", true);
-
+                $('input[name="verfuegbarkeitInput"]').checkboxradio("refresh");
 
                 $("#stilInput").val(stil);
                 $("#spezialisierungInput").val(spezialisierung);
@@ -587,6 +589,7 @@
                 $("#telefonnummerInput").val(telefonnummer);
                 $("#emailInput").val(email);
                 $("#bildInput").val(bild);
+                $("#bildInput").selectmenu("refresh");
                 $("#eingabeForm").attr("action", "javascript:aendernImArray(" + mode + ")");
                 $("#eingabeMaske h2").html(`Ändere den Mitarbeiter ${name}`);
             }
@@ -724,11 +727,12 @@ function anlegenImArray() {
         var telnummer = $('#telefonnummerInput').val();
         var email = $('#emailInput').val();
         var bild = $('#bildInput').val();
-
-        var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
-        datenArray[stelle] = neuerMitarbeiter;
-        lesenAusArray();
-        wechselnMaske('datenMaske');
+        if ($('#eingabeForm').valid()) {
+            var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
+            datenArray[stelle] = neuerMitarbeiter;
+            lesenAusArray();
+            wechselnMaske('datenMaske');
+        }
     }
 
     //Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu löschen (Delete)
@@ -766,6 +770,10 @@ function anlegenImArray() {
 
     function setzenBerechtigungen(eingeloggt) {
         console.log("NEU: setzenBerechtigungen mit " + eingeloggt);
+//Zurücksetzen der aktuellen Berechtigungen
+        $(".verwalter").attr("verwalterVisible", false);
+        $(".aushilfe").attr("aushilfeVisible", false);
+
         if (eingeloggt) {
             console.log("\t eingeloggt");
 
