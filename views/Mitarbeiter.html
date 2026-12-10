@@ -32,7 +32,10 @@
         body{
             margin: 0;
         }
-
+        /*Damit ist der Dialog nicht  im Dokument dargestellt*/
+    #dialog-confirm{
+    display: none;
+                    }
         .maske {
             background: #858585;
             border: solid 10px #c5c5c5;
@@ -508,10 +511,8 @@
     function start() {
         lesenAusArray();
         wechselnMaske("datenMaske");
-        erstelleSidebar();
         $("#einloggenAls input").prop("checked", false);
         aktualisierenDOM();
-        $("#dialog-confirm").dialog().dialog("close")
     }
 
 
