@@ -11,6 +11,8 @@
     <script type="text/javascript" src="client-js/jquery-3.7.1.min.js"></script>
     <!-- Einbindung von jqueryUi Javascript -->
     <script src="client-js/jquery-ui-1.14.2/jquery-ui.js"  type="text/javascript"></script>
+    <!-- Einbindung von jqueryValidate Javascript -->
+    <script src="client-js/jquery.validate.min.js"></script>
     <!-- Einbindung von jqueryUi CSS -->
     <link rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.css"/>
 
@@ -243,7 +245,9 @@
             grid-area: innergrid3;
             margin: 2px;
             border: 1px solid purple;
-            display: grid;
+            display: flex;
+            /*Flex, da dann bei der Validierung die ErrorElemente unter jedem Input Tag sind*/
+            flex-direction: column;
             width: auto;
             grid-template-columns: auto;
             grid-template-rows: auto;
@@ -262,7 +266,9 @@
             grid-area: innergrid4;
             margin: 2px;
             border: 1px solid blue;
-            display: grid;
+            display: flex;
+            /*Flex, da dann bei der Validierung die ErrorElemente unter jedem Input Tag sind*/
+            flex-direction: column;
             width: auto;
             grid-template-columns: auto;
             grid-template-rows: auto;
@@ -375,7 +381,7 @@
     </div>
 
     <!-- LOGINMASKE -->
-    <div id="loginMaske" class="maske item-main">
+    <form id="loginMaske" class="maske item-main" action=javascript:einloggen()>
         <h2>Logge Dich ein!</h2>
 
 
@@ -393,21 +399,21 @@
 
             <div>
                 <div><label>Name</label></div>
-                <div><input class="rund" type="text" placeholder="Gib Deinen Namen ein"/></div>
+                <div><input name="name" class="rund" type="text" placeholder="Gib Deinen Namen ein"/></div>
             </div>
             <div>
                 <div><label>Passwort</label></div>
-                <div><input class="rund" type="password" placeholder="Gib Dein Passwort ein"/></div>
+                <div><input name="password" class="rund" type="password" placeholder="Gib Dein Passwort ein"/></div>
             </div>
             <div>
                 <div></div>
                 <div>
-                    <button onclick="einloggen()">
+                    <button type="submit">
                         Einloggen
                     </button>
                 </div>
             </div>
-        </div>
+        </form>
 
 
     <!-- DATENMASKE MIT DEM MAINBEREICH -->
@@ -447,28 +453,28 @@
                 <!-- ERSTES INNERGRID -->
                 <div class="innergrid3">
                     <label class="label-Name1" for="nameInput">Name</label>
-                    <input id="nameInput" class="rund input-name" type="text" placeholder="Name eingeben"/>
+                    <input id="nameInput" name="nameInput" class="rund input-name" type="text" placeholder="Name eingeben"/>
 
                     <label class="label-Stil1" for="stilInput">Stil</label>
-                    <input id="stilInput" class="rund input-Stil" type="text" placeholder="Stil eingeben"/>
+                    <input id="stilInput" name="stilInput" class="rund input-Stil" type="text" placeholder="Stil eingeben"/>
 
                     <label class="label-Spezialisierung1" for="spezialisierungInput">Spezialisierung</label>
-                    <input id="spezialisierungInput" class="rund input-spezialiesirung" type="text" placeholder="Spezialisierung eingeben"/>
+                    <input id="spezialisierungInput" name="spezialisierungInput" class="rund input-spezialiesirung" type="text" placeholder="Spezialisierung eingeben"/>
 
                     <label class="label-Erfahrung1" for="erfahrungInput">Erfahrung in Jahren</label>
-                    <input id="erfahrungInput" class="rund input-erfahrung" type="text" placeholder="Erfahrung eingeben"/>
+                    <input id="erfahrungInput" name="erfahrungInput" class="rund input-erfahrung" type="text" placeholder="Erfahrung eingeben"/>
                 </div>
 
                 <!-- ZWEITES INNERGRID -->
                 <div class="innergrid4">
                     <label class="label-Verfuegbarkeit1" for="verfuegbarkeitInput">Verfügbarkeit</label>
-                    <input id="verfuegbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>
+                    <input id="verfuegbarkeitInput" name="verfügbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>
 
                     <label class="label-Nummer1" for="telefonnummerInput">Telefonnummer</label>
-                    <input id="telefonnummerInput" class="rund input-nummer" type="text" placeholder="Telefonnummer eingeben"/>
+                    <input id="telefonnummerInput" name="nummerInput" class="rund input-nummer" type="text" placeholder="Telefonnummer eingeben"/>
 
                     <label class="label-Email1" for="emailInput">Email</label>
-                    <input id="emailInput" class="rund input-email" type="text" placeholder="Email eingeben"/>
+                    <input id="emailInput" name="mailInput" class="rund input-email" type="text" placeholder="Email eingeben"/>
 
                     <label class="label-Bild1" for="bildInput">Bild</label>
                     <input id="bildInput" class="rund input-bild" type="text" placeholder="Bildsource eingeben"/>
@@ -501,9 +507,9 @@
     //DEFINIERUNG UND BEFÜLLUNG DES datenArray MIT 3 DATENOBJEKTEN
     var datenArray = new Array();
 
-    datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", " mark.miller@architekt.de", "pics/mark.jpeg");
-    datenArray[1] = new Mitarbeiter("Michael Jäger", "nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", " michael.jaeger@architekt.de", "pics/michael.jpeg");
-    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", " 01790383 ", "  maria.magdalena@architekt.de", "pics/Maraia.jpg");
+    datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", "mark.miller@architekt.de", "pics/mark.jpeg");
+    datenArray[1] = new Mitarbeiter("Michael Jäger", "nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", "michael.jaeger@architekt.de", "pics/michael.jpeg");
+    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", " 01790383 ", "maria.magdalena@architekt.de", "pics/Maraia.jpg");
 
     console.table(datenArray);
 
@@ -513,6 +519,8 @@
         wechselnMaske("datenMaske");
         $("#einloggenAls input").prop("checked", false);
         aktualisierenDOM();
+        validierungsRegelnLogin();
+        validierungsRegelnEingabe();
     }
 
 
@@ -592,6 +600,44 @@
  ********************************************************************************************************************/
 
 
+//DIESE FUNKTION LEGT EIN NEUES DATENOBJEKT IM ARRAY AN (Create)
+function anlegenImArray() {
+
+    //Auslesen der Input Felder und Abspeichern in Variablen
+    var name = $('#nameInput').val();
+    var verfuegbarkeit = $('#verfuegbarkeitInput').val();
+    var stil = $('#stilInput').val();
+    var spezialisierung = $('#spezialisierungInput').val();
+    var erfahrung = $('#erfahrungInput').val();
+    var telnummer = $('#telefonnummerInput').val();
+    var email = $('#emailInput').val();
+    var bild = $('#bildInput').val();
+
+    //Ausgabe in der Konsole mit den neu eingegebenen Werten
+    console.log(`Aufruf der Funktion anlegenImArray mit
+    ${name},
+    ${verfuegbarkeit},
+    ${stil},
+    ${spezialisierung},
+    ${erfahrung},
+    ${telnummer}
+    ${email},
+    ${bild}`);
+
+        if($('#eingabeForm').valid()) {
+            //Anlegen eines neuen Mitarbeiters
+            var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
+            //Besagter neuer Mitarbeiter wird an die letze Stelle im datenArray gesetzt
+            datenArray.push(neuerMitarbeiter);
+            console.table(datenArray);
+            //Aufruf der Funktion lesenAusArray um die datenmaske zu aktualisieren
+            lesenAusArray();
+            //wechseln zu datenmaske
+            wechselnMaske('datenMaske');
+        }
+}
+
+
 
 //DIESE FUNKTION AKTUALISIERT DIE DATENMASKE (Read)
     function lesenAusArray() {
@@ -630,45 +676,6 @@
             aktualisierenDOM();
         }
     }
-
-
-
-
-    //DIESE FUNKTION LEGT EIN NEUES DATENOBJEKT IM ARRAY AN (Create)
-    function anlegenImArray() {
-
-        //Auslesen der Input Felder und Abspeichern in Variablen
-        var name = $('#nameInput').val();
-        var verfuegbarkeit = $('#verfuegbarkeitInput').val();
-        var stil = $('#stilInput').val();
-        var spezialisierung = $('#spezialisierungInput').val();
-        var erfahrung = $('#erfahrungInput').val();
-        var telnummer = $('#telefonnummerInput').val();
-        var email = $('#emailInput').val();
-        var bild = $('#bildInput').val();
-
-        //Ausgabe in der Konsole mit den neu eingegebenen Werten
-        console.log(`Aufruf der Funktion anlegenImArray mit
-    ${name},
-    ${verfuegbarkeit},
-    ${stil},
-    ${spezialisierung},
-    ${erfahrung},
-    ${telnummer}
-    ${email},
-    ${bild}`);
-
-        //Anlegen eines neuen Mitarbeiters
-        var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
-        //Besagter neuer Mitarbeiter wird an die letze Stelle im datenArray gesetzt
-        datenArray.push(neuerMitarbeiter);
-        console.table(datenArray);
-        //Aufruf der Funktion lesenAusArray um die datenmaske zu aktualisieren
-        lesenAusArray();
-        //wechseln zu datenmaske
-        wechselnMaske('datenMaske');
-    }
-
 
 
 
@@ -786,19 +793,18 @@
     }
 
     function einloggen() {
+        if($('#loginMaske').valid()){
         console.log("NEU: einloggen");
 
         aktualisierenDOM();
         wechselnMaske("datenMaske");
+    }
     }
 
 
 
     /**********************************************Autocomplete für die Input-Tags in der EingabeMaske**************************************
      ********************************************************************************************************************/
-
-
-
 
     //Definieren des Array mit einigen Namen
 
@@ -976,8 +982,98 @@
 
 
 
+    /**********************************************Validierung in der LoginMaske und EingabeMaske**************************************
+     ********************************************************************************************************************/
 
 
+    function validierungsRegelnLogin() {
+        console.log("setzeValidierungsRegelnLogin");
+
+        $('#loginMaske').validate({
+            errorElement: 'div'
+        });
+
+        $("#loginMaske input[name='name']").rules("add", {
+            required: true,
+            minlength: 4,
+            messages: {
+                required: "Bitte gib einen Namen ein!",
+                minlength: "Mindestens 4 Buchstaben!"
+            }
+        });
+
+        $("#loginMaske input[name='password']").rules("add", {
+            required: true,
+            minlength: 6,
+            messages: {
+                required: "Bitte gib ein Passwort ein!",
+                minlength: "Mindestens 6 Zeichen!"
+            }
+        });
+    }
+
+    function validierungsRegelnEingabe() {
+        console.log("setzeValidierungsRegelnEingabe");
+
+        $('#eingabeForm').validate({
+            errorElement: 'div'
+        });
+
+        $("input[name='nameInput']").rules("add", {
+            required: true,
+            messages: {
+                required: "Bitte gebe einen Namen ein!"
+            }
+        });
+
+        $("input[name='stilInput']").rules("add", {
+            required: true,
+            messages: {
+                required: "Bitte gebe einen Stil ein!"
+            }
+        });
+
+        $("input[name='spezialisierungInput']").rules("add", {
+            required: true,
+            messages: {
+                required: "Bitte gebe eine Spezialisierung ein!"
+            }
+        });
+
+        $("input[name='erfahrungInput']").rules("add", {
+            required: true,
+            digits: true,
+            messages: {
+                required: "Bitte gebe eine Erfahrung ein!",
+                digits: "Nur Zahlen erlaubt!"
+            }
+        });
+
+        $("input[name='verfügbarkeitInput']").rules("add", {
+            required: true,
+            messages: {
+                required: "Bitte gebe eine Verfügbarkeit ein!"
+            }
+        });
+
+        $("input[name='nummerInput']").rules("add", {
+            required: true,
+            digits:true,
+            messages: {
+                required: "Bitte gebe eine Telefonnummer ein!",
+                digits: "Nur Zahlen erlaubt!"
+            }
+        });
+
+        $("input[name='mailInput']").rules("add", {
+            required: true,
+            email: true,
+            messages: {
+                required: "Bitte gebe eine Email ein!",
+                email: "Bitte gebe eine gültige Email-Adresse ein!"
+            }
+        });
+    }
 
 
 
