@@ -9,6 +9,10 @@
     <meta charset="utf-8">
     <!-- Einbindung von jquery -->
     <script type="text/javascript" src="client-js/jquery-3.7.1.min.js"></script>
+    <!-- Einbindung von jqueryUi Javascript -->
+    <script src="client-js/jquery-ui-1.14.2/jquery-ui.js"  type="text/javascript"></script>
+    <!-- Einbindung von jqueryUi CSS -->
+    <link rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.css"/>
 
     <title>Mitarbeiter</title>
 
@@ -24,7 +28,10 @@
             display: block;
 
         }
-
+/*Body*/
+        body{
+            margin: 0;
+        }
 
         .maske {
             background: #858585;
@@ -34,6 +41,9 @@
             height: 50px;
             background: yellow;
             width: 100%;
+            position: fixed;
+            bottom: 0;
+            left: 0;
         }
         .kleiner {
             height: 200px;
@@ -353,7 +363,11 @@
     <!-- SIDEBAR -->
     <div class="item-sidebar">
         <div class="sidebar-content">
-
+            <h2>Hier steht motivierender Inhalt</h2>
+            <p>Willkommen hier auf dieser Wundervollen Webseite von Noah und Simon. Hoffentlich haben Sie viel Spaß bei der Benutzung.</p>
+            <br>
+            <p>Rechts sehen Sie die Mitarbeitenden unseres Architekturbüros. Loggen Sie sich mit einer Rolle ein um weitere Funktionen freizuschalten</p>
+            <img class="kleiner2" src="pics/motivierendes-Bild.jpg">
         </div>
     </div>
 
@@ -364,7 +378,7 @@
 
             <div id="einloggenAls">
                 <h3>In welcher Rolle?</h3>
-                <label for="user">Mitarbeiter:in</label>
+                <label for="user">User</label>
                 <input id="user" type="checkbox" name="rollenWahl" value="user"/>
 
                 <label for="verwalter">Verwalter</label>
@@ -376,11 +390,11 @@
 
             <div>
                 <div><label>Name</label></div>
-                <div><input class="rund" type="text" value="Gib Deinen Namen ein"/></div>
+                <div><input class="rund" type="text" placeholder="Gib Deinen Namen ein"/></div>
             </div>
             <div>
                 <div><label>Passwort</label></div>
-                <div><input class="rund" type="password" value="Gib Dein Passwort ein"/></div>
+                <div><input class="rund" type="password" placeholder="Gib Dein Passwort ein"/></div>
             </div>
             <div>
                 <div></div>
@@ -407,7 +421,17 @@
     <!-- SIDEBAR -->
     <div class="item-sidebar">
         <div class="sidebar-content">
-
+            <h2>Hier steht motivierender Inhalt</h2>
+            <p>Willkommen hier auf dieser Wundervollen Webseite von Noah und Simon. Hoffentlich haben Sie viel Spaß bei der Benutzung.</p>
+           <br>
+            <p>Rechts sehen Sie die Mitarbeitenden unseres Architekturbüros. Loggen Sie sich mit einer Rolle ein um weitere Funktionen freizuschalten</p>
+            <img class="kleiner2" src="pics/motivierendes-Bild.jpg">
+            <img class="kleiner2" src="pics/minion1.jpg">
+            <img class="kleiner2" src="pics/minions2.jpg">
+            <img class="kleiner2" src="pics/minions3.jpg">
+            <img class="kleiner2" src="pics/minions4.jpg">
+            <img class="kleiner2" src="pics/minions5.jpg">
+            <img class="kleiner2" src="pics/minions6.jpg">
         </div>
     </div>
 
@@ -458,6 +482,7 @@
 <footer class="item-footer">
     <div class="footer">
         DAS IST DER FOOTER
+        <a href="imprint.html">Impressum</a>
     </div>
 </footer>
 
@@ -551,24 +576,6 @@
         this.email = email;
         this.bild = bild;
     }
-
-
-
-
-//ERSTELLUNG DER SIDEBARS IN BEIDEN GRIDS (spart Zeilen) (theoretisch auch eine CRUD OPERATION)
-function erstelleSidebar(){
-    console.log(`Aufruf der Funktion erstelleSidebar`);
-    var mySidebar =`<h2>Hier steht motivierender Inhalt</h2>
-            <p>Willkommen hier auf dieser Wundervollen Webseite von Noah und Simon. Hoffentlich haben Sie viel Spaß bei der Benutzung.</p>
-            <img class="kleiner2" src="pics/motivierendes-Bild.jpg">
-            <img class="kleiner2" src="pics/minion1.jpg">
-            <img class="kleiner2" src="pics/minions2.jpg">
-            <img class="kleiner2" src="pics/minions3.jpg">
-            <img class="kleiner2" src="pics/minions4.jpg">
-            <img class="kleiner2" src="pics/minions5.jpg">
-            <img class="kleiner2" src="pics/minions6.jpg">`
-    $('.sidebar-content').append(mySidebar);
-}
 
 
 
@@ -763,6 +770,192 @@ function erstelleSidebar(){
         aktualisierenDOM();
         wechselnMaske("datenMaske");
     }
+
+
+
+    /**********************************************Autocomplete für die Input-Tags in der EingabeMaske**************************************
+     ********************************************************************************************************************/
+
+
+
+
+    //Definieren des Array mit einigen Namen
+
+    var availableNames = [
+
+            "Alexander Müller",
+            "Anna Schneider",
+            "Benjamin Weber",
+            "Brunhilde Fischer",
+            "Christian Wagner",
+            "Clara Becker",
+            "David Hoffmann",
+            "Diana Schulz",
+            "Emil Koch",
+            "Elisa Richter",
+            "Felix Klein",
+            "Franziska Wolf",
+            "Gabriel Schröder",
+            "Greta Neumann",
+            "Hannes Schwarz",
+            "Hannah Zimmermann",
+            "Ian Braun",
+            "Isabella Krüger",
+            "Jonas Hartmann",
+            "Julia Lange",
+            "Kevin Werner",
+            "Klara Schmitt",
+            "Leon Krause",
+            "Lena Meier",
+            "Maloy Berger",
+            "Marie Lehmann",
+            "Noah Schuster",
+            "Nele Franke",
+            "Oliver Peters",
+            "Olivia Jung",
+            "Paul Roth",
+            "Paula Lorenz",
+            "Quentin Seidel",
+            "Quinn Busch",
+            "Robert Graf",
+            "Rosa Winter",
+            "Sebastian Keller",
+            "Sybille Sommer",
+            "Theodor Brandt",
+            "Theresa Ludwig",
+            "Uwe Bergmann",
+            "Ulrike Voigt",
+            "Vincent Fuchs",
+            "Vanessa Arnold",
+            "Wilhelm Kranz",
+            "Wilma Dietrich",
+            "Xaver Jäger",
+            "Xenia Engel",
+            "Yannick Böhm",
+            "Yvonne Conrad",
+            "Zacharias Metzger",
+            "Zoe Hartwig",
+            "Anhe Falk"
+
+    ];
+
+
+    //Selektieren des Name-input-Tag und anwenden der autocomplete-Funktion
+
+    $( "#nameInput" ).autocomplete({
+            source: availableNames
+        }
+    );
+
+
+    //Definieren des Array mit einigen Stilen
+
+    var availableStils = [
+
+        "Abstrakte Kunst",
+        "Art Déco",
+        "Barock",
+        "Bauhaus",
+        "Cartoon",
+        "Cyberpunk",
+        "Dadaismus",
+        "Digital Art",
+        "Expressionismus",
+        "Fauvismus",
+        "Futurismus",
+        "Graffiti",
+        "Gotik",
+        "Hyperrealismus",
+        "Impressionismus",
+        "Jugendstil",
+        "Kubismus",
+        "Klassizismus",
+        "Minimalismus",
+        "Modernismus",
+        "Naturalismus",
+        "Op-Art",
+        "Pop-Art",
+        "Pointillismus",
+        "Realismus",
+        "Rokoko",
+        "Surrealismus",
+        "Symbolismus",
+        "Street Art",
+        "Vaporwave",
+        "Vintage",
+        "Watercolor",
+        "Woodcut",
+        "Xerografie",
+        "Y2K-Ästhetik",
+        "Zen-Kunst"
+
+    ];
+
+
+    //Selektieren des Stil-input-Tag und anwenden der autocomplete-Funktion
+
+    $( "#stilInput" ).autocomplete({
+            source: availableStils
+        }
+    );
+
+
+
+    //Definieren des Array mit einigen Namen
+
+    var availableSpezials = [
+
+        "Abstrakte Kunst",
+        "Art Déco",
+        "Barock",
+        "Bauhaus",
+        "Cartoon",
+        "Cyberpunk",
+        "Dadaismus",
+        "Digital Art",
+        "Expressionismus",
+        "Fauvismus",
+        "Futurismus",
+        "Graffiti",
+        "Gotik",
+        "Hyperrealismus",
+        "Impressionismus",
+        "Jugendstil",
+        "Kubismus",
+        "Klassizismus",
+        "Minimalismus",
+        "Modernismus",
+        "Naturalismus",
+        "Op-Art",
+        "Pop-Art",
+        "Pointillismus",
+        "Realismus",
+        "Rokoko",
+        "Surrealismus",
+        "Symbolismus",
+        "Street Art",
+        "Vaporwave",
+        "Vintage",
+        "Watercolor",
+        "Woodcut",
+        "Xerografie",
+        "Y2K-Ästhetik",
+        "Zen-Kunst"
+    ];
+
+    //Selektieren des Spezialisierung-input-Tag und anwenden der autocomplete-Funktion
+
+    $( "#spezialisierungInput" ).autocomplete({
+            source: availableSpezials
+        }
+    );
+
+
+
+
+
+
+
 
     start();
 </script>
