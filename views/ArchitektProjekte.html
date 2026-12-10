@@ -221,18 +221,11 @@ a{
                 </p>
 
                 <p>
-                <input class="rund" type="checkbox" name="rechte" value="user"/>
-                <label>user</label>
+                    <input class="rund" type="checkbox" name="rechte" value="verwalter"/>
+                    <label>verwalter</label>
                     <br>
-
-
-                <input class="rund" type="checkbox" name="rechte" value="verwalter"/>
-                <label>verwalter</label>
-                    <br>
-
-
-                <input class="rund" type="checkbox" name="rechte" value="aushilfe"/>
-                <label>aushilfe</label>
+                    <input class="rund" type="checkbox" name="rechte" value="aushilfe"/>
+                    <label>aushilfe</label>
                 </p>
 
                 <p>
@@ -314,8 +307,10 @@ a{
     var aenderIndex = -1;
     var dialog, progressbar, progressTimer;
     var loeschIndex = -1;
+    var eingeloggt = false;
 
     function Projekt(projektname, ort, start, ende, kosten, leistungsphasen, projektaufsicht, bild) {
+        console.log("Projekt (Konstruktor) wird ausgeführt");
         this.projektname = projektname;
         this.ort = ort;
         this.start = start;
@@ -335,6 +330,7 @@ a{
     console.table(datenArray);
 
     function lesenAusArray() {
+        console.log("lesenAusArray wird ausgeführt");
         $("#datenListe").empty();
         for (var i = 0; i < datenArray.length; i++) {
             var htmlString = `
@@ -365,6 +361,7 @@ a{
 
 
     function anlegenImArray() {
+        console.log("anlegenImArray wird ausgeführt");
         var neuesProjekt = new Projekt(
             $("#projektname").val(),
             $("#ort").val(),
@@ -393,6 +390,7 @@ a{
 
 
     function aktivierenDatepicker() {
+        console.log("aktivierenDatepicker wird ausgeführt");
         var dateFormat = "dd.mm.yy",
             from = $("#von")
                 .datepicker({
@@ -413,6 +411,7 @@ a{
                 });
 
         function getDate(element) {
+            console.log("getDate wird ausgeführt");
             var date;
             try {
                 date = $.datepicker.parseDate(dateFormat, element.value);
@@ -425,6 +424,7 @@ a{
 
 
     function changeMask(id) {
+        console.log("changeMask wird ausgeführt");
         var mask = document.getElementsByClassName("mask");
         for (let i = 0; i < mask.length; i++) {
             mask[i].style.display = "none";
@@ -433,23 +433,28 @@ a{
     }
 
     function einloggen() {
+        console.log("einloggen wird ausgeführt");
+        eingeloggt = true;
         aktualisierenDOM();
         changeMask('data');
     }
 
     function ausloggen() {
+        console.log("ausloggen wird ausgeführt");
+        eingeloggt = false;
         $("#login input:checkbox").prop("checked", false);
         aktualisierenDOM();
         changeMask('data');
     }
 
     function aktualisierenDOM() {
-        var eingeloggt = $("input:checked").length > 0;
+        console.log("aktualisierenDOM wird ausgeführt");
         setzenLogKnopf(eingeloggt);
         setzenBerechtigungen(eingeloggt);
     }
 
     function setzenLogKnopf(eingeloggt) {
+        console.log("setzenLogKnopf wird ausgeführt");
         if (eingeloggt) {
             $("#logKnopf").html("Logout");
             $("#logKnopf").attr("onclick", "ausloggen()");
@@ -460,6 +465,7 @@ a{
     }
 
     function setzenBerechtigungen(eingeloggt) {
+        console.log("setzenBerechtigungen wird ausgeführt");
         $(".verwalter").attr("verwalterVisible", false);
         $(".aushilfe").attr("aushilfeVisible", false);
         if (eingeloggt) {
@@ -469,7 +475,9 @@ a{
         }
     }
 
+
     function vorbereitenAendern(index) {
+        console.log("vorbereitenAendern wird ausgeführt");
         aenderIndex = index;
         $("#projektname").val(datenArray[index].projektname);
         $("#ort").val(datenArray[index].ort);
@@ -483,6 +491,7 @@ a{
     }
 
     function aendernImArray() {
+        console.log("aendernImArray wird ausgeführt");
         datenArray[aenderIndex] = new Projekt(
             $("#projektname").val(),
             $("#ort").val(),
@@ -499,6 +508,7 @@ a{
     }
 
     function speichernAbschliessen() {
+        console.log("speichernAbschliessen wird ausgeführt");
         if (aenderIndex >= 0) {
             aendernImArray();
         } else {
@@ -507,11 +517,13 @@ a{
     }
 
     function speichern() {
+        console.log("speichern wird ausgeführt");
         dialog.dialog("open");
     }
 
 
     function aktivierenProgressbar() {
+        console.log("aktivierenProgressbar wird ausgeführt");
         var progressLabel = $(".progress-label");
         progressbar = $("#progressbar");
 
@@ -552,6 +564,7 @@ a{
     }
 
     function vorbereitenAnlegen() {
+        console.log("vorbereitenAnlegen wird ausgeführt");
         aenderIndex = -1;
         $("#projektname").val("");
         $("#ort").val("");
@@ -565,12 +578,14 @@ a{
     }
 
     function loeschenImArray(index) {
+        console.log("loeschenImArray wird ausgeführt:");
         datenArray.splice(index, 1);
         console.table(datenArray);
         lesenAusArray();
     }
 
     function aktivierenLoeschDialog() {
+        console.log("aktivierenLoeschDialog wird ausgeführt");
         $("#dialog-confirm").dialog({
             autoOpen: false,
             resizable: false,
@@ -590,6 +605,7 @@ a{
     }
 
     function oeffnenLoeschDialog(index) {
+        console.log("oeffnenLoeschDialog wird ausgeführt:");
         loeschIndex = index;
         $("#dialog-confirm").dialog("open");
     }
