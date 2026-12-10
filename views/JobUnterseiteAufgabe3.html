@@ -14,6 +14,7 @@
     <script type="text/javascript" src="client-js/jquery-ui-1.14.2/jquery-ui.min.js"></script>
     <!--CSS-->
     <link type="text/css" rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.min.css"/>
+    <link rel="stylesheet" href="Header_Footer.css">
     <style>
         /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
         /*-------------------------------------------------------------------------*/
@@ -31,17 +32,17 @@
         }
 
 
-        /*Die Bilder kleiner machen*/
-        .kleiner {
-            width: 120px;
-            border-radius: 8px;
-        }
+        /*!*Die Bilder kleiner machen*!*/
+        /*.kleiner {*/
+        /*    width: 120px;*/
+        /*    border-radius: 8px;*/
+        /*}*/
 
-        #LogoBild {
-            margin-left: 5px;
-            margin-right: 25px;
-            margin-bottom: -20px;
-        }
+        /*#LogoBild {*/
+        /*    margin-left: 5px;*/
+        /*    margin-right: 25px;*/
+        /*    margin-bottom: -20px;*/
+        /*}*/
 
         /*-------------------------------------------------------------------------*/
         /*--------------------------2. NAVIGATION----------------------------------*/
@@ -90,9 +91,9 @@
             margin-bottom: 10px;
         }
 
-        .loginundentlogen {
-            width: 100px;
-        }
+        /*.loginundentlogen {*/
+        /*    width: 100px;*/
+        /*}*/
 
         .BearbeitungsKnopf {
             margin-bottom: 10px;
@@ -215,6 +216,8 @@
             grid-area: formular;
         }
 
+        #loginBereich{ display: none; }
+
         /*-------------------------------------------------------------*/
         /* Ebene 2 - Stelle, Bildpfad und Knöpfe*/
         #eingabeFormular {
@@ -280,14 +283,14 @@
         /*--------------------------7. LOGIN/ROLLEN/VALIDIERUNG--------------------*/
         /* Rollenabhängige Knöpfe wie in buch-login-logout */
         /* Grundeinstellung der berechtigungsabhängigen Tags ist unsichtbar */
-        .verwalter, .aushilfe {
-            display: none;
-        }
+        /*.verwalter, .aushilfe {*/
+        /*    display: none;*/
+        /*}*/
 
-        /* Wenn bei berechtigungsabhängigen Tags das entsprechende Attribut wahr ist dann wird es sichtbar */
-        .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
-            display: block;
-        }
+        /*!* Wenn bei berechtigungsabhängigen Tags das entsprechende Attribut wahr ist dann wird es sichtbar *!*/
+        /*.verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {*/
+        /*    display: block;*/
+        /*}*/
 
         .error {
             color: red;
@@ -300,33 +303,34 @@
 <!--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
 <!--<h1 id="Hauptueberschrift">Architektenbüro FTSNME</h1>-->
 <!--Navigations-Menü mit verlinkung auf die anderen Unterseiten und unsere Homepage-->
-<nav class="navigation">
-    <ul>
-        <li><img class="kleiner" id="LogoBild" src="./assets/sonstige/FTSNME_Logo.png"></li>
-        <li><a href="index-dyn.html">Home</a></li>
-        <li><a class="active" href="JobUnterseiteAufgabe3.html">Stellenangebote</a></li>
-        <li><a href="bin-noch-in-Arbeit.html">Projekte</a></li>
-        <li><a href="bin-noch-in-Arbeit.html">Mitarbeiter</a></li>
-        <button class="loginundentlogen" id="logKnopf" onclick="wechselnMaske('loginMaske')">Loggen</button>
-        <button class="loginundentlogen" id="entlogKnopf" onclick="ausloggen()">Entloggen</button>
-    </ul>
-</nav>
+
+<!--<nav class="navigation">-->
+<!--    <ul>-->
+<!--        <li><img class="kleiner" id="LogoBild" src="./assets/sonstige/FTSNME_Logo.png"></li>-->
+<!--        <li><a href="index-dyn.html">Home</a></li>-->
+<!--        <li><a class="active" href="JobUnterseiteAufgabe3.html">Stellenangebote</a></li>-->
+<!--        <li><a href="bin-noch-in-Arbeit.html">Projekte</a></li>-->
+<!--        <li><a href="bin-noch-in-Arbeit.html">Mitarbeiter</a></li>-->
+<!--        <button class="loginundentlogen" id="logKnopf" onclick="wechselnMaske('loginMaske')">Loggen</button>-->
+<!--        <button class="loginundentlogen" id="entlogKnopf" onclick="ausloggen()">Entloggen</button>-->
+<!--    </ul>-->
+<!--</nav>-->
 
 
 <!--Name Passwort und Einloggen-Knopf-->
-<div id="loginMaske" class="maske">
+<div id="loginBereich" class="maske">
     <h2>Logge Dich ein!</h2>
     <!--Rollen wie in buch-login-logout-->
     <div id="einloggenAls">
         <h3>In welcher Rolle?</h3>
         <!--Meine 3 Rollen: nicht eingeloggt bzw. User (nur ansehen), Aushilfe (löschen), Verwalter:in (anlegen, ändern, löschen)-->
         <label for="verwalter">Verwalter:in</label>
-        <input id="verwalter" type="checkbox" name="rollenWahl" value="verwalter"/>
+        <input id="verwalter" class="rolle" type="checkbox" name="rollenWahl" value="verwalter"/>
         <label for="aushilfe">Aushilfe</label>
-        <input id="aushilfe" type="checkbox" name="rollenWahl" value="aushilfe"/>
+        <input id="aushilfe" class="rolle" type="checkbox" name="rollenWahl" value="aushilfe"/>
     </div>
     <br/>
-    <form id="loginForm" action="javascript:einloggen()">
+    <form id="loginForm" action="javascript:wechselnMaske('datenMaske'); einloggen()">
         <label>Name</label>
         <input class="Inhalt" id="name" name="name" type="text" placeholder="Gib Deinen Namen ein"/><br/>
         <label>Passwort</label>
@@ -446,6 +450,8 @@
 </div>
 
 <!--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
+
+<script type="text/javascript" src="Header_Footer.js"></script>
 
 <script type="text/javascript">
     //-------------------------------------------------------------------------
@@ -610,9 +616,9 @@
     //-------------------------------------------------------------------------
     //----------------------4. LOGIN/LOGOUT/ROLLEN-----------------------------
     //Einloggen und was damit auftaucht + Validierung ob Name und Passwort ausgefüllt ist
-    function einloggen() {
+    /*function einloggen() {
         console.log("einloggen");
-        /* Hier müsste das Einloggen dann kommen, also mit Name und Passwort */
+        // Hier müsste das Einloggen dann kommen, also mit Name und Passwort
         if ($('#loginForm').valid()) {
             aktualisierenDOM();
             wechselnMaske("datenMaske");
@@ -667,7 +673,7 @@
             $(".verwalter").attr("verwalterVisible", false);
             $(".aushilfe").attr("aushilfeVisible", false);
         }
-    }
+    }*/
 
     //-------------------------------------------------------------------------
     //----------------------5. WIDGETS UND VALIDIERUNG-------------------------
@@ -686,7 +692,7 @@
     $("input[name='beschaeftigungsart']").checkboxradio();
 
     //Validierung bei Name und Passwort
-    $('#loginForm').validate({
+    /*$('#loginForm').validate({
         errorElement: 'div',
     })
     $("input[name='passwort']").rules("add", {
@@ -705,7 +711,7 @@
             required: "Bitte gib ein Namen ein",
             minlength: "Dein Name muss mindestens 4 Zeichen lang sein"
         }
-    });
+    });*/
 
     //Autocomplete bei Standort und Erfahrungslevel
     var standortTags = [
@@ -755,7 +761,7 @@
     //----------------------6. WEBSITE START-------------------------
     //Einträge aus dem Array anzeigen nicht eingeloggt
     lesenAusArray();
-    $("#loginMaske input").prop("checked", false);
+    //$("#loginMaske input").prop("checked", false);
     aktualisierenDOM();
     wechselnMaske("datenMaske");
 
@@ -763,12 +769,12 @@
 </script>
 </body>
 <!-- FOOTER (IST MIT JEDER MASKE GLEICH) -->
-<footer class="item-footer">
-    <div class="footer navigation">
-        <ul>
-            <li><a href="bin-noch-in-Arbeit.html">Impressum</a></li>
-            <li><a href="bin-noch-in-Arbeit.html">Datenschutz</a></li>
-        </ul>
-    </div>
-</footer>
+<!--<footer class="item-footer">-->
+<!--    <div class="footer navigation">-->
+<!--        <ul>-->
+<!--            <li><a href="bin-noch-in-Arbeit.html">Impressum</a></li>-->
+<!--            <li><a href="bin-noch-in-Arbeit.html">Datenschutz</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--</footer>-->
 </html>

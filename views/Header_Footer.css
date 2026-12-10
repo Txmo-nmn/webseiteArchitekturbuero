@@ -1,0 +1,81 @@
+/* ===== header.css: Header, Login und Footer für ALLE Seiten (aus JobUnterseiteAufgabe3.html) ===== */
+body {
+    font-family: Arial, sans-serif;
+}
+
+.kleiner {
+    width: 120px;
+    border-radius: 8px;
+}
+
+#LogoBild {
+    margin-left: 5px;
+    margin-right: 25px;
+    margin-bottom: -20px;
+}
+
+/* Navigation */
+.navigation a {
+    color: darkred;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.navigation ul {
+    list-style-type: none;
+}
+
+.navigation ul li {
+    display: inline-block;
+}
+
+.navigation ul li a {
+    display: block;
+    padding: 10px 15px;
+}
+
+.navigation ul li a.active {
+    background: #fddfdf;
+}
+
+/* Knöpfe */
+.loginundentlogen, #einloggenknopf {
+    background-color: darkred;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+}
+
+.loginundentlogen {
+    width: 120px;
+}
+
+/* Login */
+.loginBox {
+    display: none;
+    background-color: #fddfdf;
+    border: 1px solid #f1a899;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 5px;
+}
+
+.loginBox h2, .loginBox h3 {
+    color: darkred;
+}
+
+.error {
+    color: red;
+}
+
+/* Rollen */
+.verwalter, .aushilfe {
+    display: none;
+}
+
+.verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
+    display: block;
+}

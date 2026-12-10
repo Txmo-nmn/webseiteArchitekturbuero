@@ -16,6 +16,10 @@
     <!-- Einbindung von jqueryUi CSS -->
     <link rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.css"/>
 
+
+
+    <link rel="stylesheet" href="Header_Footer.css">
+
     <title>Mitarbeiter</title>
 
     <style>
@@ -34,9 +38,9 @@
 
         }
 /*Body*/
-        body{
-            margin: 0;
-        }
+/*        body{*/
+/*            margin: 0;*/
+/*        }*/
         /*Damit ist der Dialog nicht  im Dokument dargestellt*/
     #dialog-confirm{
     display: none;
@@ -45,15 +49,15 @@
             background: #858585;
             border: solid 10px #c5c5c5;
         }
-        .footer {
-            height: 50px;
-            background: yellow;
-            width: 100%;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-        }
-        .kleiner {
+        /*.footer {*/
+        /*    height: 50px;*/
+        /*    background: yellow;*/
+        /*    width: 100%;*/
+        /*    position: fixed;*/
+        /*    bottom: 0;*/
+        /*    left: 0;*/
+        /*}*/
+        .mitarbeiterBild {
             height: 200px;
             width: 180px;
             object-fit: cover;
@@ -75,6 +79,10 @@
             /* Damit auch die Kinder vom Forms miteinbezogen werden */
             display: contents;
         }
+
+        #loginBereich{ display: none; }
+
+
         /* Datenmaske */
         /*--------------------------------------------------------------------------------------*/
         /* Datenmaske Grid Ebene 1 */
@@ -350,6 +358,8 @@
         .button-Speichern {
             grid-area: buttonSpeichern;
         }
+
+
     </style>
 </head>
 
@@ -360,14 +370,14 @@
 <body>
 <!-- ******************************************************************************************************************************-->
 <!-- HEADER (IST MIT JEDER MASKE GLEICH) -->
-<header class="item-header">
-    <h1>Das Wechseln der Masken (Abgabe 1 Architekt Simon Jegl/Noah Ringle)</h1>
-    <hr>
-    <h2>Mitarbeiter</h2>
+<!--<header class="item-header">-->
+<!--    <h1>Das Wechseln der Masken (Abgabe 1 Architekt Simon Jegl/Noah Ringle)</h1>-->
+<!--    <hr>-->
+<!--    <h2>Mitarbeiter</h2>-->
 
-    <button id="logKnopf">Ich werde der Loggen-Knopf</button>
-    <hr>
-</header>
+<!--    <button id="logKnopf">Ich werde der Loggen-Knopf</button>-->
+<!--    <hr>-->
+<!--</header>-->
 <!-- ******************************************************************************************************************************-->
 <!-- HAUPTGRID FÜR DATENMASKE UND LOGIN -->
 <div id="mainframe">
@@ -384,7 +394,7 @@
     </div>
 
     <!-- LOGINMASKE -->
-    <form id="loginMaske" class="maske item-main" action=javascript:einloggen()>
+    <form id="loginBereich" class="maske item-main" action="javascript:wechselnMaske('datenMaske'); einloggen()">
         <h2>Logge Dich ein!</h2>
 
 
@@ -392,10 +402,10 @@
                 <h3>In welcher Rolle?</h3>
 
                 <label for="verwalter">Verwalter</label>
-                <input id="verwalter" type="checkbox" name="rollenWahl" value="verwalter"/>
+                <input id="verwalter" class="rolle" type="checkbox" name="rollenWahl" value="verwalter"/>
 
                 <label for="aushilfe">Aushilfe</label>
-                <input id="aushilfe" type="checkbox" name="rollenWahl" value="aushilfe"/>
+                <input id="aushilfe" class="rolle" type="checkbox" name="rollenWahl" value="aushilfe"/>
             </div>
 
             <div>
@@ -524,12 +534,14 @@
 
 <!-- ******************************************************************************************************************************-->
 <!-- FOOTER (IST MIT JEDER MASKE GLEICH) -->
-<footer class="item-footer">
-    <div class="footer">
-        DAS IST DER FOOTER
-        <a href="imprint.html">Impressum</a>
-    </div>
-</footer>
+<!--<footer class="item-footer">-->
+<!--    <div class="footer">-->
+<!--        DAS IST DER FOOTER-->
+<!--        <a href="imprint.html">Impressum</a>-->
+<!--    </div>-->
+<!--</footer>-->
+
+<script type="text/javascript" src="Header_Footer.js"></script>
 
 <script>
 
@@ -546,9 +558,9 @@
     function start() {
         lesenAusArray();
         wechselnMaske("datenMaske");
-        $("#einloggenAls input").prop("checked", false);
+        //$("#einloggenAls input").prop("checked", false);
         aktualisierenDOM();
-        validierungsRegelnLogin();
+        //validierungsRegelnLogin();
         validierungsRegelnEingabe();
         $("input[type='radio']").checkboxradio();
         $('input[name="verfuegbarkeitInput"]').checkboxradio("refresh");
@@ -703,7 +715,7 @@ function anlegenImArray() {
                     <div class="item-email">${datenArray[i].email}</div>
                 </div>
                 <div class="item-bild">
-                    <img class="kleiner" src=" ${datenArray[i].bild}">
+                    <img class="mitarbeiterBild" src=" ${datenArray[i].bild}">
                     <div>
                         <button class="verwalter aushilfe" onclick="loeschenImArray(${i})">Löschen</button>
                         <button class="verwalter" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
@@ -771,7 +783,7 @@ function anlegenImArray() {
     /**********************************************3-Rollenberechtigungen für Login**************************************
     ********************************************************************************************************************/
 
-    function setzenBerechtigungen(eingeloggt) {
+    /*function setzenBerechtigungen(eingeloggt) {
         console.log("NEU: setzenBerechtigungen mit " + eingeloggt);
 //Zurücksetzen der aktuellen Berechtigungen
         $(".verwalter").attr("verwalterVisible", false);
@@ -842,7 +854,7 @@ function anlegenImArray() {
         aktualisierenDOM();
         wechselnMaske("datenMaske");
     }
-    }
+    }*/
 
 
 
@@ -1029,7 +1041,7 @@ function anlegenImArray() {
      ********************************************************************************************************************/
 
 
-    function validierungsRegelnLogin() {
+    /*function validierungsRegelnLogin() {
         console.log("setzeValidierungsRegelnLogin");
 
         $('#loginMaske').validate({
@@ -1053,7 +1065,7 @@ function anlegenImArray() {
                 minlength: "Mindestens 6 Zeichen!"
             }
         });
-    }
+    }*/
 
     function validierungsRegelnEingabe() {
         console.log("setzeValidierungsRegelnEingabe");
