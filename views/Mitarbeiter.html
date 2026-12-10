@@ -21,12 +21,12 @@
     <style>
         /*LOGIN*/
         /* Grundeinstellung der berechtigungsabhängigen Tags ist unsichtbar */
-        .user, .verwalter, .aushilfe {
+      .verwalter, .aushilfe {
             display: none;
         }
 
         /* Wenn bei berechtigungsabhängigen Tags das entsprechende Attribut wahr ist, dann wird es sichtbar */
-        .user[userVisible=true], .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
+         .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
             display: block;
 
         }
@@ -387,8 +387,6 @@
 
             <div id="einloggenAls">
                 <h3>In welcher Rolle?</h3>
-                <label for="user">User</label>
-                <input id="user" type="checkbox" name="rollenWahl" value="user"/>
 
                 <label for="verwalter">Verwalter</label>
                 <input id="verwalter" type="checkbox" name="rollenWahl" value="verwalter"/>
@@ -467,8 +465,23 @@
 
                 <!-- ZWEITES INNERGRID -->
                 <div class="innergrid4">
-                    <label class="label-Verfuegbarkeit1" for="verfuegbarkeitInput">Verfügbarkeit</label>
-                    <input id="verfuegbarkeitInput" name="verfügbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>
+                    <label class="label-Verfuegbarkeit1" for="radio-1">Verfügbarkeit</label>
+
+                    <fieldset id="verfuegbarkeitInput" class="rund input-verfuegbarkeit">
+                        <label for="radio-1">Ja</label>
+                        <input type="radio"
+                               name="verfuegbarkeitInput"
+                               id="radio-1"
+                               value="Verfügbar">
+
+                        <label for="radio-2">Nein</label>
+                        <input type="radio"
+                               name="verfuegbarkeitInput"
+                               id="radio-2"
+                               value="Nicht Verfügbar">
+                    </fieldset>
+
+                   <!-- <input id="verfuegbarkeitInput" name="verfügbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>-->
 
                     <label class="label-Nummer1" for="telefonnummerInput">Telefonnummer</label>
                     <input id="telefonnummerInput" name="nummerInput" class="rund input-nummer" type="text" placeholder="Telefonnummer eingeben"/>
@@ -478,17 +491,9 @@
 
                     <label class="label-Bild1" for="bildInput">Bild</label>
                     <select name="bildInput" id="bildInput">
-                        <option value="./assets/mitarbeiter/Mark.jpeg">
-                            Mark Miller
-                        </option>
-
-                        <option value="./assets/mitarbeiter/michael.jpeg">
-                            Michael Jäger
-                        </option>
-
-                        <option value="./assets/mitarbeiter/Maraia.jpg">
-                            Maria Magdalena
-                        </option>
+                        <option value="./assets/mitarbeiter/mark.jpeg">Mark Miller</option>
+                        <option value="./assets/mitarbeiter/michael.jpeg">Michael Jäger</option>
+                        <option value="./assets/mitarbeiter/Maraia.jpg">Maria Magdalena</option>
                         <option value="./assets/mitarbeiter/minions7.png">Mitarbeiter 1</option>
                         <option value="./assets/mitarbeiter/minions8.png">Mitarbeiter 2</option>
                         <option value="./assets/mitarbeiter/minions9.png">Mitarbeiter 3</option>
@@ -530,8 +535,8 @@
     var datenArray = new Array();
 
     datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", "mark.miller@architekt.de", "./assets/mitarbeiter/mark.jpeg");
-    datenArray[1] = new Mitarbeiter("Michael Jäger", "nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", "michael.jaeger@architekt.de", "./assets/mitarbeiter/michael.jpeg");
-    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", " 01790383 ", "maria.magdalena@architekt.de", "./assets/mitarbeiter/Maraia.jpg");
+    datenArray[1] = new Mitarbeiter("Michael Jäger", "Nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", "michael.jaeger@architekt.de", "./assets/mitarbeiter/michael.jpeg");
+    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", "01790383", "maria.magdalena@architekt.de", "./assets/mitarbeiter/Maraia.jpg");
 
     console.table(datenArray);
 
@@ -570,7 +575,12 @@
                 var bild = datenArray[mode].bild;
 
                 $("#nameInput").val(name);
-                $("#verfuegbarkeitInput").val(verfuegbarkeit);
+                //So wird beim Bearbeiten automatisch die gespeicherte Verfügbarkeit vorausgewählt.
+                $('input[name="verfuegbarkeitInput"]').prop("checked", false);
+                $('input[name="verfuegbarkeitInput"][value="' + verfuegbarkeit + '"]')
+                    .prop("checked", true);
+
+
                 $("#stilInput").val(stil);
                 $("#spezialisierungInput").val(spezialisierung);
                 $("#erfahrungInput").val(erfahrung);
@@ -627,7 +637,7 @@ function anlegenImArray() {
 
     //Auslesen der Input Felder und Abspeichern in Variablen
     var name = $('#nameInput').val();
-    var verfuegbarkeit = $('#verfuegbarkeitInput').val();
+    var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
     var stil = $('#stilInput').val();
     var spezialisierung = $('#spezialisierungInput').val();
     var erfahrung = $('#erfahrungInput').val();
@@ -707,7 +717,7 @@ function anlegenImArray() {
         console.log(`Aufruf der Funktion aendernMitarbeiter an der ${stelle}`);
 
         var name = $('#nameInput').val();
-        var verfuegbarkeit = $('#verfuegbarkeitInput').val();
+        var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
         var stil = $('#stilInput').val();
         var spezialisierung = $('#spezialisierungInput').val();
         var erfahrung = $('#erfahrungInput').val();
@@ -772,7 +782,7 @@ function anlegenImArray() {
         } else {
 
             //Zurücksetzen der Berechtigungen
-            $(".user").attr("userVisible", false);
+
             $(".verwalter").attr("verwalterVisible", false);
             $(".aushilfe").attr("aushilfeVisible", false);
         }
@@ -1071,11 +1081,12 @@ function anlegenImArray() {
             }
         });
 
-        $("input[name='verfügbarkeitInput']").rules("add", {
+        $("input[name='verfuegbarkeitInput']").rules("add", {
             required: true,
             messages: {
-                required: "Bitte gebe eine Verfügbarkeit ein!"
+                required: "Bitte wähle eine Verfügbarkeit aus!"
             }
+
         });
 
         $("input[name='nummerInput']").rules("add", {
