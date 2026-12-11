@@ -46,8 +46,7 @@
     display: none;
                     }
         .maske {
-            background: #858585;
-            border: solid 10px #c5c5c5;
+            background: #f1f1f1
         }
         /*.footer {*/
         /*    height: 50px;*/
@@ -88,7 +87,6 @@
         /* Datenmaske Grid Ebene 1 */
         #mainframe {
             display: grid;
-            border: 2px solid deeppink;
             grid-template-columns: 15% 70% 15%;
             grid-template-rows: auto;
             grid-template-areas:
@@ -98,9 +96,13 @@
         /* Datenmaske Grid Ebene 2 */
         .worker {
             display: grid;
-            grid-template-columns: 30% 35% 35%;
-            border: 1px solid green;
-            width: 600px;
+            grid-template-columns: 38% 23% 39%;
+            border: 2px solid black;
+            border-radius: 10px;
+            background-color: #dcdcdc;
+            margin: 10px;
+            padding: 10px;
+            width: 487px;
             height: 300px;
             grid-template-rows: auto;
             grid-template-areas:
@@ -112,9 +114,11 @@
         .innergrid1 {
             grid-area: innergrid1;
             margin: 2px;
-            border: 1px solid orange;
             display: grid;
-            width: 200px;
+            width: 100px;
+            padding: 10px;
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            font-size: small;
             grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
@@ -131,9 +135,11 @@
         .innergrid2 {
             grid-area: innergrid2;
             margin: 2px;
-            border: 1px solid magenta;
             display: grid;
-            width: 200px;
+            width: 170px;
+            padding: 10px;
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            font-size: small;
             grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
@@ -173,7 +179,7 @@
         }
         .item-bild {
             grid-area: bild;
-            height: 300px;
+            height: 200px;
         }
         .label-Name {
             grid-area: labelName;
@@ -209,17 +215,16 @@
         }
         .item-sidebar {
             grid-area: sidebar;
-            background-color: red;
+            padding: 15px;
         }
         .item-main {
             grid-area: main;
             padding-bottom: 50px;
-            border: 1px solid orange;
+            border-radius: 10px;
         }
         .item-main1 {
             grid-area: main1;
             padding-bottom: 50px;
-            border: 1px solid orange;
         }
         .item-footer {
             grid-area: footer;
@@ -229,7 +234,6 @@
         /* Eingabemaske Grid Ebene 1 */
         #mainEingabeframe {
             display: grid;
-            border: 2px solid deeppink;
             grid-template-columns: 15% 70% 15%;
             grid-template-rows: auto;
             grid-template-areas:
@@ -240,7 +244,6 @@
         .gridEingabemaske {
             display: grid;
             grid-template-columns: 50% 50%;
-            border: 1px solid green;
             width: 600px;
             height: auto;
             grid-template-rows: auto;
@@ -255,7 +258,6 @@
         .innergrid3 {
             grid-area: innergrid3;
             margin: 2px;
-            border: 1px solid purple;
             display: flex;
             /*Flex, da dann bei der Validierung die ErrorElemente unter jedem Input Tag sind*/
             flex-direction: column;
@@ -276,7 +278,6 @@
         .innergrid4 {
             grid-area: innergrid4;
             margin: 2px;
-            border: 1px solid blue;
             display: flex;
             /*Flex, da dann bei der Validierung die ErrorElemente unter jedem Input Tag sind*/
             flex-direction: column;
