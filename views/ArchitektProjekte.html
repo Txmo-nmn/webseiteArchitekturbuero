@@ -33,6 +33,10 @@ body{
     grid-template-rows: auto;
     grid-template-areas:
     "sidebar main main main main .";
+    border: 1px solid #424242;
+    /*border-bottom: 1px solid #424242;*/
+    border-radius: 10px;
+
 
 }
 
@@ -50,7 +54,8 @@ body{
     padding: 16px;
     float: left;
     border-right: 1px solid #424242;
-    /*background: #49b329;*/
+
+
 }
 
 .main{
@@ -74,7 +79,7 @@ body{
 }
 
 .projekt {
-    margin: 10px;
+    margin: 0 10px 10px 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
@@ -84,21 +89,53 @@ body{
 }
 .projektBild    {
     grid-area: bild;
+    /*border: 1px solid #424242;*/
 }
+
+.projektBild img{
+    border-radius: 5px;
+    border: 1px solid #424242;
+
+
+}
+
 .projektText    {
     grid-area: text;
+    padding-left: 15px;
+    border-left: 2px solid #08b4f1;
 }
 .projektKnoepfe {
     grid-area: knoepfe;
+
+
+    /*border-left: 2px solid #424242;*/
+
+}
+
+.projektText label {
+    font-weight: bold;
+
+
 
 }
 
 .projektKnoepfe .verwalter[verwalterVisible=true],
 .projektKnoepfe .aushilfe[aushilfeVisible=true]{
     display: inline-block;
+
     margin-right: 10px;
     width : 40px;
     height: 40px;
+    background-color: white;
+    border: 1px solid #424242;
+    border-radius: 5px;
+
+}
+
+.projektKnoepfe .verwalter[verwalterVisible=true]:hover,
+.projektKnoepfe .aushilfe[aushilfeVisible=true]:hover{
+    background-color: #08b4f1;
+    border: 1px solid #08b4f1;
 
 }
 
@@ -133,11 +170,19 @@ icon{
 }
 
 .buttonAdd{
-    width: 26px;
+    width: 75px;
     height: 26px;
     font-size: larger;
-    float: left;
-    margin-bottom:10px;
+    margin-top:10px;
+    background-color: white;
+    border: 1px solid #424242;
+    border-radius: 5px;
+}
+
+.buttonAdd:hover{
+    background-color: #08b4f1;
+    /*color: #08b4f1;*/
+    border: 1px solid #08b4f1;
 
 }
 
@@ -346,13 +391,13 @@ icon{
                     <p><img src="${datenArray[i].bild}" alt="${datenArray[i].projektname}"></p>
                 </div>
                 <div class="projektText">
-                    <p>Projektname: ${datenArray[i].projektname}</p>
-                    <p>Ort: ${datenArray[i].ort}</p>
-                    <p>Projektstart: ${datenArray[i].start}</p>
-                    <p>Projektende: ${datenArray[i].ende}</p>
-                    <p>Kosten: ${datenArray[i].kosten}</p>
-                    <p>Leistungsphasen: ${datenArray[i].leistungsphasen}</p>
-                    <p>Projektaufsicht: ${datenArray[i].projektaufsicht}</p>
+                    <p> <label for="">Projektname:</label> ${datenArray[i].projektname}</p>
+                    <p><label for="">Ort:</label> ${datenArray[i].ort}</p>
+                    <p><label for="">Projektstart:</label> ${datenArray[i].start}</p>
+                    <p><label for="">Projektende:</label> ${datenArray[i].ende}</p>
+                    <p><label for="">Kosten:</label> ${datenArray[i].kosten}</p>
+                    <p><label for="">Leistungsphasen:</label> ${datenArray[i].leistungsphasen}</p>
+                    <p><label for="">Projektaufsicht:</label> ${datenArray[i].projektaufsicht}</p>
                 </div>
                 <div class="projektKnoepfe">
                     <p>
