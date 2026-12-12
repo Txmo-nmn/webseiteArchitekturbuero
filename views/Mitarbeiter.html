@@ -579,9 +579,19 @@
 
         if (mode !== undefined) {
             if (mode === "anlegen") {
-                $("#eingabeMaske input[type='text']").val("");
                 $("#eingabeForm").attr("action", "javascript:anlegenImArray()");
+                $("#eingabeMaske input[type='text']").val("");
+                // Radio-Buttons zurücksetzen
+                $('input[name="verfuegbarkeitInput"]')
+                    .prop("checked", false)
+                    .checkboxradio("refresh");
+
+                // Bildauswahl auf ersten Eintrag setzen
+                $("#bildInput").prop("selectedIndex", 0);
+                $("#bildInput").selectmenu("refresh");
                 $("#eingabeMaske h2").html("Lege einen neuen Mitarbeiter an");
+
+
             } else {
                 var name = datenArray[mode].name;
                 var verfuegbarkeit = datenArray[mode].verfuegbarkeit;
