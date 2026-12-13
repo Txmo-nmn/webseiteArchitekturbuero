@@ -37,10 +37,7 @@
             display: block;
 
         }
-/*Body*/
-/*        body{*/
-/*            margin: 0;*/
-/*        }*/
+
         /*Damit ist der Dialog nicht  im Dokument dargestellt*/
     #dialog-confirm{
     display: none;
@@ -70,16 +67,12 @@
             padding-right: 15px;
             text-align: left;
         }
-        #einlogButton, #auslogButton {
-            margin-left: 15px;
-            margin-right: 15px;
-        }
+
         #eingabeForm {
             /* Damit auch die Kinder vom Forms miteinbezogen werden */
             display: contents;
         }
 
-        #loginBereich{ display: none; }
 
 
         /* Datenmaske */
@@ -395,7 +388,7 @@
     </div>
 
     <!-- LOGINMASKE -->
-    <form id="loginBereich" class="maske item-main" action="javascript:wechselnMaske('datenMaske'); einloggen()">
+    <form id="loginMaske" class="maske item-main" action="javascript:wechselnMaske('datenMaske'); einloggen()">
         <h2>Logge Dich ein!</h2>
 
 
@@ -445,7 +438,7 @@
             <h2>Hier steht motivierender Inhalt</h2>
             <p>Willkommen hier auf dieser Wundervollen Webseite von Noah und Simon. Hoffentlich haben Sie viel Spaß bei der Benutzung.</p>
            <br>
-            <p>Rechts sehen Sie die Mitarbeitenden unseres Architekturbüros. Loggen Sie sich mit einer Rolle ein um weitere Funktionen freizuschalten</p>
+            <p>Rechts können Sie die Mitarbeitenden unseres Architekturbüros ändern/anlegen</p>
             <img class="kleiner2" src="./assets/mitarbeiter/motivierendes-Bild.jpg">
             <img class="kleiner2" src="./assets/mitarbeiter/minion1.jpg">
             <img class="kleiner2" src="./assets/mitarbeiter/minions2.jpg">
@@ -495,7 +488,6 @@
                                value="Nicht Verfügbar">
                     </fieldset>
 
-                   <!-- <input id="verfuegbarkeitInput" name="verfügbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>-->
 
                     <label class="label-Nummer1" for="telefonnummerInput">Telefonnummer</label>
                     <input id="telefonnummerInput" name="nummerInput" class="rund input-nummer" type="text" placeholder="Telefonnummer eingeben"/>
@@ -559,9 +551,9 @@
     function start() {
         lesenAusArray();
         wechselnMaske("datenMaske");
-        //$("#einloggenAls input").prop("checked", false);
+        $("#einloggenAls input").prop("checked", false);
         aktualisierenDOM();
-        //validierungsRegelnLogin();
+        validierungsRegelnLogin();
         validierungsRegelnEingabe();
         $("input[type='radio']").checkboxradio();
         $('input[name="verfuegbarkeitInput"]').checkboxradio("refresh");
@@ -579,9 +571,19 @@
 
         if (mode !== undefined) {
             if (mode === "anlegen") {
-                $("#eingabeMaske input[type='text']").val("");
                 $("#eingabeForm").attr("action", "javascript:anlegenImArray()");
+                $("#eingabeMaske input[type='text']").val("");
+                // Radio-Buttons zurücksetzen
+                $('input[name="verfuegbarkeitInput"]')
+                    .prop("checked", false)
+                    .checkboxradio("refresh");
+
+                // Bildauswahl auf ersten Eintrag setzen
+                $("#bildInput").prop("selectedIndex", 0);
+                $("#bildInput").selectmenu("refresh");
                 $("#eingabeMaske h2").html("Lege einen neuen Mitarbeiter an");
+
+
             } else {
                 var name = datenArray[mode].name;
                 var verfuegbarkeit = datenArray[mode].verfuegbarkeit;
@@ -784,7 +786,7 @@ function anlegenImArray() {
     /**********************************************3-Rollenberechtigungen für Login**************************************
     ********************************************************************************************************************/
 
-    /*function setzenBerechtigungen(eingeloggt) {
+    function setzenBerechtigungen(eingeloggt) {
         console.log("NEU: setzenBerechtigungen mit " + eingeloggt);
 //Zurücksetzen der aktuellen Berechtigungen
         $(".verwalter").attr("verwalterVisible", false);
@@ -855,7 +857,7 @@ function anlegenImArray() {
         aktualisierenDOM();
         wechselnMaske("datenMaske");
     }
-    }*/
+    }
 
 
 
@@ -1042,7 +1044,7 @@ function anlegenImArray() {
      ********************************************************************************************************************/
 
 
-    /*function validierungsRegelnLogin() {
+    function validierungsRegelnLogin() {
         console.log("setzeValidierungsRegelnLogin");
 
         $('#loginMaske').validate({
@@ -1065,73 +1067,74 @@ function anlegenImArray() {
                 required: "Bitte gib ein Passwort ein!",
                 minlength: "Mindestens 6 Zeichen!"
             }
-        });
-    }*/
-
-    function validierungsRegelnEingabe() {
-        console.log("setzeValidierungsRegelnEingabe");
-
-        $('#eingabeForm').validate({
-            errorElement: 'div'
-        });
-
-        $("input[name='nameInput']").rules("add", {
-            required: true,
-            messages: {
-                required: "Bitte gebe einen Namen ein!"
-            }
-        });
-
-        $("input[name='stilInput']").rules("add", {
-            required: true,
-            messages: {
-                required: "Bitte gebe einen Stil ein!"
-            }
-        });
-
-        $("input[name='spezialisierungInput']").rules("add", {
-            required: true,
-            messages: {
-                required: "Bitte gebe eine Spezialisierung ein!"
-            }
-        });
-
-        $("input[name='erfahrungInput']").rules("add", {
-            required: true,
-            digits: true,
-            messages: {
-                required: "Bitte gebe eine Erfahrung ein!",
-                digits: "Nur Zahlen erlaubt!"
-            }
-        });
-
-        $("input[name='verfuegbarkeitInput']").rules("add", {
-            required: true,
-            messages: {
-                required: "Bitte wähle eine Verfügbarkeit aus!"
-            }
 
         });
 
-        $("input[name='nummerInput']").rules("add", {
-            required: true,
-            digits:true,
-            messages: {
-                required: "Bitte gebe eine Telefonnummer ein!",
-                digits: "Nur Zahlen erlaubt!"
-            }
-        });
-
-        $("input[name='mailInput']").rules("add", {
-            required: true,
-            email: true,
-            messages: {
-                required: "Bitte gebe eine Email ein!",
-                email: "Bitte gebe eine gültige Email-Adresse ein!"
-            }
-        });
     }
+        function validierungsRegelnEingabe() {
+            console.log("setzeValidierungsRegelnEingabe");
 
+            $('#eingabeForm').validate({
+                errorElement: 'div'
+            });
+
+            $("input[name='nameInput']").rules("add", {
+                required: true,
+                messages: {
+                    required: "Bitte gebe einen Namen ein!"
+                }
+            });
+
+            $("input[name='stilInput']").rules("add", {
+                required: true,
+                messages: {
+                    required: "Bitte gebe einen Stil ein!"
+                }
+            });
+
+            $("input[name='spezialisierungInput']").rules("add", {
+                required: true,
+                messages: {
+                    required: "Bitte gebe eine Spezialisierung ein!"
+                }
+            });
+
+            $("input[name='erfahrungInput']").rules("add", {
+                required: true,
+                digits: true,
+                messages: {
+                    required: "Bitte gebe eine Erfahrung ein!",
+                    digits: "Nur Zahlen erlaubt!"
+                }
+            });
+
+            $("input[name='verfuegbarkeitInput']").rules("add", {
+                required: true,
+                messages: {
+                    required: "Bitte wähle eine Verfügbarkeit aus!"
+                }
+
+            });
+
+            $("input[name='nummerInput']").rules("add", {
+                required: true,
+                digits: true,
+                messages: {
+                    required: "Bitte gebe eine Telefonnummer ein!",
+                    digits: "Nur Zahlen erlaubt!"
+                }
+            });
+
+            $("input[name='mailInput']").rules("add", {
+                required: true,
+                email: true,
+                messages: {
+                    required: "Bitte gebe eine Email ein!",
+                    email: "Bitte gebe eine gültige Email-Adresse ein!"
+                }
+            });
+
+    }
 
 
 
