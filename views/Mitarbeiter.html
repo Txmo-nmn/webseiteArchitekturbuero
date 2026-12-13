@@ -537,7 +537,8 @@
 <script type="text/javascript" src="Header_Footer.js"></script>
 
 <script>
-
+//Wichtig dass man auch eingeloggt ist wenn man keine Checkbox anklickt
+    var istEingeloggt = false;
     //DEFINIERUNG UND BEFÜLLUNG DES datenArray MIT 3 DATENOBJEKTEN
     var datenArray = new Array();
 
@@ -827,37 +828,34 @@ function anlegenImArray() {
         }
     }
 
-    function aktualisierenDOM() {
-        console.log("NEU: aktualisierenDOM");
-        //Ermittle Login-Status
-        //  hier: eingeloggt, sobald eine Rollen-Checkbox angetickt
-        var eingeloggt = false;
-        if ($("#einloggenAls input:checked").length != 0) {
-            eingeloggt = true;
-        }
+function aktualisierenDOM() {
+    console.log("NEU: aktualisierenDOM");
 
-        // Aufgabe: Aufruf der Funktion zum Aktualisieren des LogKnopfs in Abhängigkeit vom Loginstatus
-        setzenLogKnopf(eingeloggt);
-        // Aufgabe: Aufruf der Funktion zum Aktualisieren der Berechtigung in Abhängigkeit vom Loginstatus und den in der Loginmaske angeklickten Rollen
-        setzenBerechtigungen(eingeloggt);
-    }
+    setzenLogKnopf(istEingeloggt);
+    setzenBerechtigungen(istEingeloggt);
+}
 
-    function ausloggen() {
-        console.log("NEU: ausloggen");
-        $("#einloggenAls input").prop("checked", false);
+function ausloggen() {
+    console.log("NEU: ausloggen");
 
-        aktualisierenDOM();
-        wechselnMaske("datenMaske");
-    }
+    istEingeloggt = false;
 
-    function einloggen() {
-        if($('#loginMaske').valid()){
+    $("#einloggenAls input").prop("checked", false);
+
+    aktualisierenDOM();
+    wechselnMaske("datenMaske");
+}
+
+function einloggen() {
+    if ($('#loginMaske').valid()) {
         console.log("NEU: einloggen");
 
+        istEingeloggt = true;
+
         aktualisierenDOM();
         wechselnMaske("datenMaske");
     }
-    }
+}
 
 
 
@@ -979,7 +977,7 @@ function anlegenImArray() {
 
     //Selektieren des Stil-input-Tag und anwenden der autocomplete-Funktion
 
-    $( "#stilInput" ).autocomplete({
+    $("#stilInput").autocomplete({
             source: availableStils
         }
     );
@@ -1030,7 +1028,7 @@ function anlegenImArray() {
 
     //Selektieren des Spezialisierung-input-Tag und anwenden der autocomplete-Funktion
 
-    $( "#spezialisierungInput" ).autocomplete({
+    $("#spezialisierungInput").autocomplete({
             source: availableSpezials
         }
     );
