@@ -676,16 +676,9 @@
     //-------------------------------------------------------------------------
     //----------------------5. WIDGETS UND VALIDIERUNG-------------------------
     //jQuery-UI-Widget Datepicker
-    $("#bewerbungsfrist").datepicker({
-        dateFormat: "dd.mm.y",
-        firstDay: 1,
-        prevText: "Zurück",
-        nextText: "Vor",
-        monthNames: ["Januar", "Februar", "März", "April", "Mai", "Juni",
-            "Juli", "August", "September", "Oktober", "November", "Dezember"],
-        dayNames: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
-        dayNamesMin: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
-    });
+    $( function() {
+        $( "#bewerbungsfrist" ).datepicker();
+    } );
     //jQuery-UI-Widget Checkboxradio
     $("input[name='beschaeftigungsart']").checkboxradio();
 
