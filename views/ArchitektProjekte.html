@@ -33,6 +33,10 @@ body{
     grid-template-rows: auto;
     grid-template-areas:
     "sidebar main main main main .";
+    border: 1px solid #424242;
+    /*border-bottom: 1px solid #424242;*/
+    border-radius: 10px;
+
 
 }
 
@@ -50,7 +54,8 @@ body{
     padding: 16px;
     float: left;
     border-right: 1px solid #424242;
-    /*background: #49b329;*/
+
+
 }
 
 .main{
@@ -74,7 +79,7 @@ body{
 }
 
 .projekt {
-    margin: 10px;
+    margin: 0 10px 10px 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
@@ -84,21 +89,53 @@ body{
 }
 .projektBild    {
     grid-area: bild;
+    /*border: 1px solid #424242;*/
 }
+
+.projektBild img{
+    border-radius: 5px;
+    border: 1px solid #424242;
+
+
+}
+
 .projektText    {
     grid-area: text;
+    padding-left: 15px;
+    border-left: 2px solid #08b4f1;
 }
 .projektKnoepfe {
     grid-area: knoepfe;
+
+
+    /*border-left: 2px solid #424242;*/
+
+}
+
+.projektText label {
+    font-weight: bold;
+
+
 
 }
 
 .projektKnoepfe .verwalter[verwalterVisible=true],
 .projektKnoepfe .aushilfe[aushilfeVisible=true]{
     display: inline-block;
+
     margin-right: 10px;
     width : 40px;
     height: 40px;
+    background-color: white;
+    border: 1px solid #424242;
+    border-radius: 5px;
+
+}
+
+.projektKnoepfe .verwalter[verwalterVisible=true]:hover,
+.projektKnoepfe .aushilfe[aushilfeVisible=true]:hover{
+    background-color: #08b4f1;
+    border: 1px solid #08b4f1;
 
 }
 
@@ -133,11 +170,19 @@ icon{
 }
 
 .buttonAdd{
-    width: 26px;
+    width: 75px;
     height: 26px;
     font-size: larger;
-    float: left;
-    margin-bottom:10px;
+    margin-top:10px;
+    background-color: white;
+    border: 1px solid #424242;
+    border-radius: 5px;
+}
+
+.buttonAdd:hover{
+    background-color: #08b4f1;
+    /*color: #08b4f1;*/
+    border: 1px solid #08b4f1;
 
 }
 
@@ -176,6 +221,10 @@ icon{
     display: none;
 }
 
+#addData_Side{
+    display: none;
+}
+
 #progressbar {
     margin-top: 20px;
 }
@@ -202,9 +251,19 @@ icon{
 <!--    </div>-->
     <div id="grid">
         <div class="sidebar">
-            <img class="motivationImg" src="./assets/projekte/gig2.jpg">
-            <img class="motivationImg" src="./assets/projekte/gig3.jpg">
-            <img class="motivationImg" src="./assets/projekte/gig1.jpg">
+            <div id="data_Side" class="mask">
+                <p>
+                    Ob Glasfassade in Frankfurt oder Holzbau in München: Hier zeigen wir eine Auswahl der Gebäude,
+                    die wir als Architektenbüro FTSNME geplant und begleitet haben. Zu jedem Projekt finden Sie Ort,
+                    Laufzeit, Kosten, die betreuten Leistungsphasen und die verantwortliche Projektaufsicht.
+                </p>
+                <img class="motivationImg" src="./assets/projekte/gig3.jpg">
+            </div>
+            <div id="addData_Side" class="mask">
+                <img class="motivationImg" src="./assets/projekte/gig2.jpg">
+                <img class="motivationImg" src="./assets/projekte/gig1.jpg">
+            </div>
+
         </div>
 
         <div class="main">
@@ -214,7 +273,7 @@ icon{
                 <div id="datenListe"></div>
             </div>
 
-            <div id="loginBereich" class="mask">
+            <div id="login" class="mask">
 
                 <h2>Login</h2>
                 <form  action="javascript:changeMask('data'); einloggen()">
@@ -314,7 +373,7 @@ icon{
         var aenderIndex = -1;
         var dialog, progressbar, progressTimer;
         var loeschIndex = -1;
-        //var eingeloggt = false;
+        var eingeloggt = false;
 
         function Projekt(projektname, ort, start, ende, kosten, leistungsphasen, projektaufsicht, bild) {
             console.log("Projekt (Konstruktor) wird ausgeführt");
@@ -346,13 +405,13 @@ icon{
                     <p><img src="${datenArray[i].bild}" alt="${datenArray[i].projektname}"></p>
                 </div>
                 <div class="projektText">
-                    <p>Projektname: ${datenArray[i].projektname}</p>
-                    <p>Ort: ${datenArray[i].ort}</p>
-                    <p>Projektstart: ${datenArray[i].start}</p>
-                    <p>Projektende: ${datenArray[i].ende}</p>
-                    <p>Kosten: ${datenArray[i].kosten}</p>
-                    <p>Leistungsphasen: ${datenArray[i].leistungsphasen}</p>
-                    <p>Projektaufsicht: ${datenArray[i].projektaufsicht}</p>
+                    <p> <label for="">Projektname:</label> ${datenArray[i].projektname}</p>
+                    <p><label for="">Ort:</label> ${datenArray[i].ort}</p>
+                    <p><label for="">Projektstart:</label> ${datenArray[i].start}</p>
+                    <p><label for="">Projektende:</label> ${datenArray[i].ende}</p>
+                    <p><label for="">Kosten:</label> ${datenArray[i].kosten}</p>
+                    <p><label for="">Leistungsphasen:</label> ${datenArray[i].leistungsphasen}</p>
+                    <p><label for="">Projektaufsicht:</label> ${datenArray[i].projektaufsicht}</p>
                 </div>
                 <div class="projektKnoepfe">
                     <p>
@@ -433,13 +492,19 @@ icon{
         function changeMask(id) {
             console.log("changeMask wird ausgeführt");
             var mask = document.getElementsByClassName("mask");
+            var side = document.getElementById(id + "_Side");
             for (let i = 0; i < mask.length; i++) {
                 mask[i].style.display = "none";
             }
             document.getElementById(id).style.display = "block";
+            if (side) {
+                side.style.display = "block";
+            } else {
+                document.getElementById("data_Side").style.display = "block";
+            }
         }
 
-        /*function einloggen() {
+        function einloggen() {
             console.log("einloggen wird ausgeführt");
             eingeloggt = true;
             aktualisierenDOM();
@@ -463,10 +528,10 @@ icon{
         function setzenLogKnopf(eingeloggt) {
             console.log("setzenLogKnopf wird ausgeführt");
             if (eingeloggt) {
-                $("#logKnopf").html("Logout");
+                $("#logKnopf").html("Entloggen");
                 $("#logKnopf").attr("onclick", "ausloggen()");
             } else {
-                $("#logKnopf").html("Login");
+                $("#logKnopf").html("Loggen");
                 $("#logKnopf").attr("onclick", "changeMask('login')");
             }
         }
@@ -476,11 +541,11 @@ icon{
             $(".verwalter").attr("verwalterVisible", false);
             $(".aushilfe").attr("aushilfeVisible", false);
             if (eingeloggt) {
-                for (myElement of $("input:checked")) {
+                for (myElement of $("#login input:checked")) {
                     $(`.${myElement.value}`).attr(`${myElement.value}Visible`, true);
                 }
             }
-        }*/
+        }
 
 
         function vorbereitenAendern(index) {
@@ -582,6 +647,7 @@ icon{
             $("#projektaufsicht").val("");
             $("#bild").val("");
             changeMask('addData');
+
         }
 
         function loeschenImArray(index) {
