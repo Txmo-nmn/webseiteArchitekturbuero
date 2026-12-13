@@ -37,13 +37,18 @@
         <input id="aushilfe" class="rolle" type="checkbox" name="rollenWahl" value="aushilfe"/>
     </div>
     <br/>
-    <form id="loginForm" action="javascript:$('#startBilder').show(); einloggen()">
+    <form id="loginForm" action="javascript:login()">
         <label>Name</label>
         <input class="Inhalt" id="name" name="name" type="text" placeholder="Gib Deinen Namen ein"/><br/>
         <label>Passwort</label>
         <input class="Inhalt" id="passwort" name="passwort" type="password" placeholder="Gib Dein Passwort ein"/><br/>
         <button id="einloggenknopf">Einloggen</button>
     </form>
+</div>
+<div id="mainframe" class="maske">
+    <h3>Das beste Archtitekturbüro der Region</h3>
+    <p>Die Architekten Florian, Timo, Simon, Noah, Maloy und Eléna wünschen Ihnen einen guten Aufenthalt auf der Website!</p>
+    <p>Unten sehen Sie einige unserer bisherigen Werke</p>
 </div>
 
 <!--Bilder auf der Startseite-->
@@ -53,7 +58,45 @@
 </div>
 
 
+
+
 <script type="text/javascript" src="Header_Footer.js"></script>
+<script>
+    function wechselnMaske(sichtbareMaske) {
+        $(".maske").hide();
+        $("#" + sichtbareMaske).show();
+    }
+
+    function setzenLogKnopf(eingeloggt) {
+        if (eingeloggt) {
+            $("#logKnopf").html("Entloggen").attr("onclick", "ausloggen()");
+        } else {
+            $("#logKnopf").html("Loggen").attr("onclick", "einloggen()");
+        }
+    }
+
+    function einloggen() {
+        wechselnMaske("loginBereich");
+    }
+
+    function login() {
+        setzenLogKnopf(true);
+        wechselnMaske("mainframe");
+        $("#startBilder").show();
+    }
+
+    function ausloggen() {
+        setzenLogKnopf(false);
+
+        $("#name").val("");
+        $("#passwort").val("");
+        $("#einloggenAls input").prop("checked", false);
+
+        wechselnMaske("mainframe");
+        $("#startBilder").show();
+    }
+
+</script>
 
 </body>
 </html>
