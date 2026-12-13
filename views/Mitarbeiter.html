@@ -16,41 +16,47 @@
     <!-- Einbindung von jqueryUi CSS -->
     <link rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.css"/>
 
+
+
+    <link rel="stylesheet" href="Header_Footer.css">
+
     <title>Mitarbeiter</title>
 
     <style>
+        /*
+        Hier bitte das Design einfügen Noah
+        */
         /*LOGIN*/
         /* Grundeinstellung der berechtigungsabhängigen Tags ist unsichtbar */
-        .user, .verwalter, .aushilfe {
+      .verwalter, .aushilfe {
             display: none;
         }
 
         /* Wenn bei berechtigungsabhängigen Tags das entsprechende Attribut wahr ist, dann wird es sichtbar */
-        .user[userVisible=true], .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
+         .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
             display: block;
 
         }
 /*Body*/
-        body{
-            margin: 0;
-        }
+/*        body{*/
+/*            margin: 0;*/
+/*        }*/
         /*Damit ist der Dialog nicht  im Dokument dargestellt*/
     #dialog-confirm{
     display: none;
                     }
         .maske {
-            background: #858585;
-            border: solid 10px #c5c5c5;
+            background: #f1f1f1
         }
-        .footer {
-            height: 50px;
-            background: yellow;
-            width: 100%;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-        }
-        .kleiner {
+        /*.footer {*/
+        /*    height: 50px;*/
+        /*    background: yellow;*/
+        /*    width: 100%;*/
+        /*    position: fixed;*/
+        /*    bottom: 0;*/
+        /*    left: 0;*/
+        /*}*/
+        .mitarbeiterBild {
             height: 200px;
             width: 180px;
             object-fit: cover;
@@ -72,12 +78,15 @@
             /* Damit auch die Kinder vom Forms miteinbezogen werden */
             display: contents;
         }
+
+        #loginBereich{ display: none; }
+
+
         /* Datenmaske */
         /*--------------------------------------------------------------------------------------*/
         /* Datenmaske Grid Ebene 1 */
         #mainframe {
             display: grid;
-            border: 2px solid deeppink;
             grid-template-columns: 15% 70% 15%;
             grid-template-rows: auto;
             grid-template-areas:
@@ -87,9 +96,13 @@
         /* Datenmaske Grid Ebene 2 */
         .worker {
             display: grid;
-            grid-template-columns: 30% 35% 35%;
-            border: 1px solid green;
-            width: 600px;
+            grid-template-columns: 38% 23% 39%;
+            border: 2px solid black;
+            border-radius: 10px;
+            background-color: #dcdcdc;
+            margin: 10px;
+            padding: 10px;
+            width: 487px;
             height: 300px;
             grid-template-rows: auto;
             grid-template-areas:
@@ -101,9 +114,11 @@
         .innergrid1 {
             grid-area: innergrid1;
             margin: 2px;
-            border: 1px solid orange;
             display: grid;
-            width: 200px;
+            width: 100px;
+            padding: 10px;
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            font-size: small;
             grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
@@ -120,9 +135,11 @@
         .innergrid2 {
             grid-area: innergrid2;
             margin: 2px;
-            border: 1px solid magenta;
             display: grid;
-            width: 200px;
+            width: 170px;
+            padding: 10px;
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            font-size: small;
             grid-template-columns: auto;
             grid-template-rows: auto;
             grid-template-areas:
@@ -162,7 +179,7 @@
         }
         .item-bild {
             grid-area: bild;
-            height: 300px;
+            height: 200px;
         }
         .label-Name {
             grid-area: labelName;
@@ -198,17 +215,16 @@
         }
         .item-sidebar {
             grid-area: sidebar;
-            background-color: red;
+            padding: 15px;
         }
         .item-main {
             grid-area: main;
             padding-bottom: 50px;
-            border: 1px solid orange;
+            border-radius: 10px;
         }
         .item-main1 {
             grid-area: main1;
             padding-bottom: 50px;
-            border: 1px solid orange;
         }
         .item-footer {
             grid-area: footer;
@@ -218,7 +234,6 @@
         /* Eingabemaske Grid Ebene 1 */
         #mainEingabeframe {
             display: grid;
-            border: 2px solid deeppink;
             grid-template-columns: 15% 70% 15%;
             grid-template-rows: auto;
             grid-template-areas:
@@ -229,7 +244,6 @@
         .gridEingabemaske {
             display: grid;
             grid-template-columns: 50% 50%;
-            border: 1px solid green;
             width: 600px;
             height: auto;
             grid-template-rows: auto;
@@ -244,7 +258,6 @@
         .innergrid3 {
             grid-area: innergrid3;
             margin: 2px;
-            border: 1px solid purple;
             display: flex;
             /*Flex, da dann bei der Validierung die ErrorElemente unter jedem Input Tag sind*/
             flex-direction: column;
@@ -265,7 +278,6 @@
         .innergrid4 {
             grid-area: innergrid4;
             margin: 2px;
-            border: 1px solid blue;
             display: flex;
             /*Flex, da dann bei der Validierung die ErrorElemente unter jedem Input Tag sind*/
             flex-direction: column;
@@ -347,6 +359,8 @@
         .button-Speichern {
             grid-area: buttonSpeichern;
         }
+
+
     </style>
 </head>
 
@@ -357,14 +371,14 @@
 <body>
 <!-- ******************************************************************************************************************************-->
 <!-- HEADER (IST MIT JEDER MASKE GLEICH) -->
-<header class="item-header">
-    <h1>Das Wechseln der Masken (Abgabe 1 Architekt Simon Jegl/Noah Ringle)</h1>
-    <hr>
-    <h2>Mitarbeiter</h2>
+<!--<header class="item-header">-->
+<!--    <h1>Das Wechseln der Masken (Abgabe 1 Architekt Simon Jegl/Noah Ringle)</h1>-->
+<!--    <hr>-->
+<!--    <h2>Mitarbeiter</h2>-->
 
-    <button id="logKnopf">Ich werde der Loggen-Knopf</button>
-    <hr>
-</header>
+<!--    <button id="logKnopf">Ich werde der Loggen-Knopf</button>-->
+<!--    <hr>-->
+<!--</header>-->
 <!-- ******************************************************************************************************************************-->
 <!-- HAUPTGRID FÜR DATENMASKE UND LOGIN -->
 <div id="mainframe">
@@ -381,20 +395,18 @@
     </div>
 
     <!-- LOGINMASKE -->
-    <form id="loginMaske" class="maske item-main" action=javascript:einloggen()>
+    <form id="loginBereich" class="maske item-main" action="javascript:wechselnMaske('datenMaske'); einloggen()">
         <h2>Logge Dich ein!</h2>
 
 
             <div id="einloggenAls">
                 <h3>In welcher Rolle?</h3>
-                <label for="user">User</label>
-                <input id="user" type="checkbox" name="rollenWahl" value="user"/>
 
                 <label for="verwalter">Verwalter</label>
-                <input id="verwalter" type="checkbox" name="rollenWahl" value="verwalter"/>
+                <input id="verwalter" class="rolle" type="checkbox" name="rollenWahl" value="verwalter"/>
 
                 <label for="aushilfe">Aushilfe</label>
-                <input id="aushilfe" type="checkbox" name="rollenWahl" value="aushilfe"/>
+                <input id="aushilfe" class="rolle" type="checkbox" name="rollenWahl" value="aushilfe"/>
             </div>
 
             <div>
@@ -467,8 +479,23 @@
 
                 <!-- ZWEITES INNERGRID -->
                 <div class="innergrid4">
-                    <label class="label-Verfuegbarkeit1" for="verfuegbarkeitInput">Verfügbarkeit</label>
-                    <input id="verfuegbarkeitInput" name="verfügbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>
+                    <label class="label-Verfuegbarkeit1" for="radio-1">Verfügbarkeit</label>
+
+                    <fieldset id="verfuegbarkeitInput" class="rund input-verfuegbarkeit">
+                        <label for="radio-1">Ja</label>
+                        <input type="radio"
+                               name="verfuegbarkeitInput"
+                               id="radio-1"
+                               value="Verfügbar">
+
+                        <label for="radio-2">Nein</label>
+                        <input type="radio"
+                               name="verfuegbarkeitInput"
+                               id="radio-2"
+                               value="Nicht Verfügbar">
+                    </fieldset>
+
+                   <!-- <input id="verfuegbarkeitInput" name="verfügbarkeitInput" class="rund input-verfuegbarkeit" type="text" placeholder="Verfügbarkeit eingeben"/>-->
 
                     <label class="label-Nummer1" for="telefonnummerInput">Telefonnummer</label>
                     <input id="telefonnummerInput" name="nummerInput" class="rund input-nummer" type="text" placeholder="Telefonnummer eingeben"/>
@@ -477,7 +504,20 @@
                     <input id="emailInput" name="mailInput" class="rund input-email" type="text" placeholder="Email eingeben"/>
 
                     <label class="label-Bild1" for="bildInput">Bild</label>
-                    <input id="bildInput" class="rund input-bild" type="text" placeholder="Bildsource eingeben"/>
+                    <select name="bildInput" id="bildInput">
+                        <option value="./assets/mitarbeiter/mark.jpeg">Mark Miller</option>
+                        <option value="./assets/mitarbeiter/michael.jpeg">Michael Jäger</option>
+                        <option value="./assets/mitarbeiter/Maraia.jpg">Maria Magdalena</option>
+                        <option value="./assets/mitarbeiter/minions7.png">Mitarbeiter 1</option>
+                        <option value="./assets/mitarbeiter/minions8.png">Mitarbeiter 2</option>
+                        <option value="./assets/mitarbeiter/minions9.png">Mitarbeiter 3</option>
+                        <option value="./assets/mitarbeiter/minions10.png">Mitarbeiter 4</option>
+                        <option value="./assets/mitarbeiter/minions11.png">Mitarbeiter 5</option>
+                        <option value="./assets/mitarbeiter/minions12.png">Mitarbeiter 6</option>
+                        <option value="./assets/mitarbeiter/minions13.png">Mitarbeiter 7</option>
+                        <option value="./assets/mitarbeiter/minions14.png">Mitarbeiter 8</option>
+                        <option value="./assets/mitarbeiter/minions15.png">Mitarbeiter 9</option>
+                    </select>
                 </div>
 
                 <input class="button-Speichern" type="submit" value="Speichern">
@@ -495,12 +535,14 @@
 
 <!-- ******************************************************************************************************************************-->
 <!-- FOOTER (IST MIT JEDER MASKE GLEICH) -->
-<footer class="item-footer">
-    <div class="footer">
-        DAS IST DER FOOTER
-        <a href="imprint.html">Impressum</a>
-    </div>
-</footer>
+<!--<footer class="item-footer">-->
+<!--    <div class="footer">-->
+<!--        DAS IST DER FOOTER-->
+<!--        <a href="imprint.html">Impressum</a>-->
+<!--    </div>-->
+<!--</footer>-->
+
+<script type="text/javascript" src="Header_Footer.js"></script>
 
 <script>
 
@@ -508,8 +550,8 @@
     var datenArray = new Array();
 
     datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", "mark.miller@architekt.de", "./assets/mitarbeiter/mark.jpeg");
-    datenArray[1] = new Mitarbeiter("Michael Jäger", "nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", "michael.jaeger@architekt.de", "./assets/mitarbeiter/michael.jpeg");
-    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", " 01790383 ", "maria.magdalena@architekt.de", "./assets/mitarbeiter/Maraia.jpg");
+    datenArray[1] = new Mitarbeiter("Michael Jäger", "Nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", "michael.jaeger@architekt.de", "./assets/mitarbeiter/michael.jpeg");
+    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", "01790383", "maria.magdalena@architekt.de", "./assets/mitarbeiter/Maraia.jpg");
 
     console.table(datenArray);
 
@@ -517,10 +559,13 @@
     function start() {
         lesenAusArray();
         wechselnMaske("datenMaske");
-        $("#einloggenAls input").prop("checked", false);
+        //$("#einloggenAls input").prop("checked", false);
         aktualisierenDOM();
-        validierungsRegelnLogin();
+        //validierungsRegelnLogin();
         validierungsRegelnEingabe();
+        $("input[type='radio']").checkboxradio();
+        $('input[name="verfuegbarkeitInput"]').checkboxradio("refresh");
+        $("#bildInput").selectmenu();
     }
 
 
@@ -548,13 +593,19 @@
                 var bild = datenArray[mode].bild;
 
                 $("#nameInput").val(name);
-                $("#verfuegbarkeitInput").val(verfuegbarkeit);
+                //So wird beim Bearbeiten automatisch die gespeicherte Verfügbarkeit vorausgewählt.
+                $('input[name="verfuegbarkeitInput"]').prop("checked", false);
+                $('input[name="verfuegbarkeitInput"][value="' + verfuegbarkeit + '"]')
+                    .prop("checked", true);
+                $('input[name="verfuegbarkeitInput"]').checkboxradio("refresh");
+
                 $("#stilInput").val(stil);
                 $("#spezialisierungInput").val(spezialisierung);
                 $("#erfahrungInput").val(erfahrung);
                 $("#telefonnummerInput").val(telefonnummer);
                 $("#emailInput").val(email);
                 $("#bildInput").val(bild);
+                $("#bildInput").selectmenu("refresh");
                 $("#eingabeForm").attr("action", "javascript:aendernImArray(" + mode + ")");
                 $("#eingabeMaske h2").html(`Ändere den Mitarbeiter ${name}`);
             }
@@ -605,7 +656,7 @@ function anlegenImArray() {
 
     //Auslesen der Input Felder und Abspeichern in Variablen
     var name = $('#nameInput').val();
-    var verfuegbarkeit = $('#verfuegbarkeitInput').val();
+    var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
     var stil = $('#stilInput').val();
     var spezialisierung = $('#spezialisierungInput').val();
     var erfahrung = $('#erfahrungInput').val();
@@ -665,7 +716,7 @@ function anlegenImArray() {
                     <div class="item-email">${datenArray[i].email}</div>
                 </div>
                 <div class="item-bild">
-                    <img class="kleiner" src=" ${datenArray[i].bild}">
+                    <img class="mitarbeiterBild" src=" ${datenArray[i].bild}">
                     <div>
                         <button class="verwalter aushilfe" onclick="loeschenImArray(${i})">Löschen</button>
                         <button class="verwalter" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
@@ -685,18 +736,19 @@ function anlegenImArray() {
         console.log(`Aufruf der Funktion aendernMitarbeiter an der ${stelle}`);
 
         var name = $('#nameInput').val();
-        var verfuegbarkeit = $('#verfuegbarkeitInput').val();
+        var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
         var stil = $('#stilInput').val();
         var spezialisierung = $('#spezialisierungInput').val();
         var erfahrung = $('#erfahrungInput').val();
         var telnummer = $('#telefonnummerInput').val();
         var email = $('#emailInput').val();
         var bild = $('#bildInput').val();
-
-        var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
-        datenArray[stelle] = neuerMitarbeiter;
-        lesenAusArray();
-        wechselnMaske('datenMaske');
+        if ($('#eingabeForm').valid()) {
+            var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
+            datenArray[stelle] = neuerMitarbeiter;
+            lesenAusArray();
+            wechselnMaske('datenMaske');
+        }
     }
 
     //Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu löschen (Delete)
@@ -732,8 +784,12 @@ function anlegenImArray() {
     /**********************************************3-Rollenberechtigungen für Login**************************************
     ********************************************************************************************************************/
 
-    function setzenBerechtigungen(eingeloggt) {
+    /*function setzenBerechtigungen(eingeloggt) {
         console.log("NEU: setzenBerechtigungen mit " + eingeloggt);
+//Zurücksetzen der aktuellen Berechtigungen
+        $(".verwalter").attr("verwalterVisible", false);
+        $(".aushilfe").attr("aushilfeVisible", false);
+
         if (eingeloggt) {
             console.log("\t eingeloggt");
 
@@ -750,7 +806,7 @@ function anlegenImArray() {
         } else {
 
             //Zurücksetzen der Berechtigungen
-            $(".user").attr("userVisible", false);
+
             $(".verwalter").attr("verwalterVisible", false);
             $(".aushilfe").attr("aushilfeVisible", false);
         }
@@ -799,7 +855,7 @@ function anlegenImArray() {
         aktualisierenDOM();
         wechselnMaske("datenMaske");
     }
-    }
+    }*/
 
 
 
@@ -986,7 +1042,7 @@ function anlegenImArray() {
      ********************************************************************************************************************/
 
 
-    function validierungsRegelnLogin() {
+    /*function validierungsRegelnLogin() {
         console.log("setzeValidierungsRegelnLogin");
 
         $('#loginMaske').validate({
@@ -1010,7 +1066,7 @@ function anlegenImArray() {
                 minlength: "Mindestens 6 Zeichen!"
             }
         });
-    }
+    }*/
 
     function validierungsRegelnEingabe() {
         console.log("setzeValidierungsRegelnEingabe");
@@ -1049,11 +1105,12 @@ function anlegenImArray() {
             }
         });
 
-        $("input[name='verfügbarkeitInput']").rules("add", {
+        $("input[name='verfuegbarkeitInput']").rules("add", {
             required: true,
             messages: {
-                required: "Bitte gebe eine Verfügbarkeit ein!"
+                required: "Bitte wähle eine Verfügbarkeit aus!"
             }
+
         });
 
         $("input[name='nummerInput']").rules("add", {

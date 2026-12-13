@@ -8,42 +8,52 @@
     <script type="text/javascript" src="client-js/jquery-3.7.1.min.js"></script>
     <script type="text/javascript" src="client-js/jquery.validate.min.js"></script>
     <script type="text/javascript" src="client-js/jquery-ui-1.14.2/jquery-ui.min.js"></script>
+
     <!--CSS-->
     <link type="text/css" rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.min.css"/>
+    <link rel="stylesheet" href="Header_Footer.css">
     <style>
         /* Bilder auf der Startseite nebeneinander, gleiche Höhe */
         .startBild {
             height: 300px;
             margin: 10px;
         }
+        #loginBereich {
+            display: none;
+        }
     </style>
 </head>
 <body>
-<h1 id="Hauptueberschrift">Architektenbüro FTSNME</h1>
-<!--Navigations-Menü mit verlinkung auf die anderen Unterseiten und unsere Homepage-->
-<nav class="navigation">
-    <ul>
-        <li><a class="active" href="index-dyn.html">Home</a></li>
-        <li><a href="JobUnterseiteAufgabe3.html">Stellenangebote</a></li>
-        <li><a href="bin-noch-in-Arbeit.html">Projekte</a></li>
-        <li><a href="bin-noch-in-Arbeit.html">Mitarbeiter</a></li>
-    </ul>
-</nav>
+
+<div id="loginBereich" class="maske">
+    <h2>Logge Dich ein!</h2>
+    <!--Rollen wie in buch-login-logout-->
+    <div id="einloggenAls">
+        <h3>In welcher Rolle?</h3>
+        <!--Meine 3 Rollen: nicht eingeloggt bzw. User (nur ansehen), Aushilfe (löschen), Verwalter:in (anlegen, ändern, löschen)-->
+        <label for="verwalter">Verwalter:in</label>
+        <input id="verwalter" class="rolle" type="checkbox" name="rollenWahl" value="verwalter"/>
+        <label for="aushilfe">Aushilfe</label>
+        <input id="aushilfe" class="rolle" type="checkbox" name="rollenWahl" value="aushilfe"/>
+    </div>
+    <br/>
+    <form id="loginForm" action="javascript:$('#startBilder').show(); einloggen()">
+        <label>Name</label>
+        <input class="Inhalt" id="name" name="name" type="text" placeholder="Gib Deinen Namen ein"/><br/>
+        <label>Passwort</label>
+        <input class="Inhalt" id="passwort" name="passwort" type="password" placeholder="Gib Dein Passwort ein"/><br/>
+        <button id="einloggenknopf">Einloggen</button>
+    </form>
+</div>
 
 <!--Bilder auf der Startseite-->
-<div id="startBilder">
+<div id="startBilder" class="maske">
     <img class="startBild" src="./assets/sonstige/haus-modern.jpg"/>
     <img class="startBild" src="./assets/sonstige/haus-verlassen.jpg"/>
 </div>
 
+
+<script type="text/javascript" src="Header_Footer.js"></script>
+
 </body>
-<!-- FOOTER (IST MIT JEDER MASKE GLEICH) -->
-<footer class="item-footer">
-    <div class="footer navigation">
-        <ul>
-            <li><a href="bin-noch-in-Arbeit.html">Impressum</a></li>
-            <li><a href="bin-noch-in-Arbeit.html">Datenschutz</a></li>
-        </ul>
-    </div>
-</footer>
 </html>
