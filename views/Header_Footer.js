@@ -29,5 +29,3 @@ var footerString = `
 
 $("body").prepend(headerString);
 $("body").append(footerString);
-
-
