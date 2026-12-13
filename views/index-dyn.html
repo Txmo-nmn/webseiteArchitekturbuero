@@ -2,61 +2,173 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>FTSNME Homepage</title>
-    <title>Stellenangebote</title>
-    <!--JavaScript-->
-    <script type="text/javascript" src="client-js/jquery-3.7.1.min.js"></script>
-    <script type="text/javascript" src="client-js/jquery.validate.min.js"></script>
-    <script type="text/javascript" src="client-js/jquery-ui-1.14.2/jquery-ui.min.js"></script>
+    <title>FTSNME Architektur</title>
 
-    <!--CSS-->
-    <link type="text/css" rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.min.css"/>
+    <!-- JavaScript -->
+    <script src="client-js/jquery-3.7.1.min.js"></script>
+    <script src="client-js/jquery.validate.min.js"></script>
+    <script src="client-js/jquery-ui-1.14.2/jquery-ui.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="client-js/jquery-ui-1.14.2/jquery-ui.min.css">
     <link rel="stylesheet" href="Header_Footer.css">
+
     <style>
-        /* Bilder auf der Startseite nebeneinander, gleiche Höhe */
-        .startBild {
-            height: 300px;
-            margin: 10px;
+        body {
+            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
         }
+
         #loginBereich {
             display: none;
         }
+
+        #mainframe,
+        #startBilder {
+            width: 95%;
+            max-width: 1200px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        #mainframe {
+            margin-top: 55px;
+            margin-bottom: 45px;
+        }
+
+        .kleineUeberschrift {
+            color: #8f0000;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        #mainframe h1 {
+            max-width: 650px;
+            margin: 25px 0;
+            font-size: 82px;
+            font-weight: normal;
+            line-height: 0.98;
+        }
+
+        .einleitung {
+            max-width: 520px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        #startBilder {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .startBild {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        #anspruch {
+            margin-top: 25px;
+            padding-top: 45px;
+            border-top: 1px solid #d8d5cf;
+        }
+
+        #anspruch .startBild {
+            margin-bottom: 60px;
+        }
+
+        #anspruch h2 {
+            margin: 45px 0 25px;
+            font-size: 30px;
+            font-weight: normal;
+            line-height: 1.2;
+        }
     </style>
 </head>
+
 <body>
 
 <div id="loginBereich" class="maske">
     <h2>Logge Dich ein!</h2>
-    <!--Rollen wie in buch-login-logout-->
+
     <div id="einloggenAls">
         <h3>In welcher Rolle?</h3>
-        <!--Meine 3 Rollen: nicht eingeloggt bzw. User (nur ansehen), Aushilfe (löschen), Verwalter:in (anlegen, ändern, löschen)-->
+
         <label for="verwalter">Verwalter:in</label>
-        <input id="verwalter" class="rolle" type="checkbox" name="rollenWahl" value="verwalter"/>
+        <input id="verwalter"
+               class="rolle"
+               type="checkbox"
+               name="rollenWahl"
+               value="verwalter">
+
         <label for="aushilfe">Aushilfe</label>
-        <input id="aushilfe" class="rolle" type="checkbox" name="rollenWahl" value="aushilfe"/>
+        <input id="aushilfe"
+               class="rolle"
+               type="checkbox"
+               name="rollenWahl"
+               value="aushilfe">
     </div>
-    <br/>
+
+    <br>
+
     <form id="loginForm" action="javascript:login()">
-        <label>Name</label>
-        <input class="Inhalt" id="name" name="name" type="text" placeholder="Gib Deinen Namen ein"/><br/>
-        <label>Passwort</label>
-        <input class="Inhalt" id="passwort" name="passwort" type="password" placeholder="Gib Dein Passwort ein"/><br/>
-        <button id="einloggenknopf">Einloggen</button>
+        <label for="name">Name</label>
+        <input class="Inhalt"
+               id="name"
+               name="name"
+               type="text"
+               placeholder="Gib Deinen Namen ein">
+        <br>
+
+        <label for="passwort">Passwort</label>
+        <input class="Inhalt"
+               id="passwort"
+               name="passwort"
+               type="password"
+               placeholder="Gib Dein Passwort ein">
+        <br>
+
+        <button id="einloggenknopf" type="submit">Einloggen</button>
     </form>
 </div>
+
 <div id="mainframe" class="maske">
-    <h3>Das beste Archtitekturbüro der Region</h3>
-    <p>Die Architekten Florian, Timo, Simon, Noah, Maloy und Eléna wünschen Ihnen einen guten Aufenthalt auf der Website!</p>
-    <p>Unten sehen Sie einige unserer bisherigen Werke</p>
+    <p class="kleineUeberschrift">ARCHITEKTUR FÜR HEUTE UND MORGEN</p>
+
+    <h1>Räume,<br>die bleiben.</h1>
+
+    <p class="einleitung">
+        Wir entwickeln klare, verantwortungsvolle Architektur mit einem
+        feinen Gespür für Ort, Material und die Menschen, die sie nutzen.
+    </p>
 </div>
 
-<!--Bilder auf der Startseite-->
 <div id="startBilder" class="maske">
-    <img class="startBild" src="./assets/sonstige/haus-modern.jpg"/>
-    <img class="startBild" src="./assets/sonstige/haus-verlassen.jpg"/>
-</div>
+    <img class="startBild"
+         src="./assets/sonstige/haus-verlassen.jpg"
+         alt="Bestehendes Gebäude">
 
+    <img class="startBild"
+         src="./assets/sonstige/high-endHouse.png"
+         alt="high-end Gebäude">
+    <div id="anspruch">
+        <p class="kleineUeberschrift">UNSER ANSPRUCH</p>
+
+        <h2>
+            Architektur beginnt mit dem Zuhören. Daraus entstehen Orte,
+            die sich selbstverständlich anfühlen – reduziert auf das
+            Wesentliche und mit Sorgfalt bis ins Detail.
+        </h2>
+
+        <img class="startBild"
+             src="./assets/sonstige/haus-modern.jpg"
+             alt="Modernes Wohnhaus">
+    </div>
+</div>
 
 
 
