@@ -613,6 +613,7 @@
         document.getElementById(idMaske).style.display = "block";
     }
 
+    var eingeloggt = false;
     //-------------------------------------------------------------------------
     //----------------------4. LOGIN/LOGOUT/ROLLEN-----------------------------
     //Einloggen und was damit auftaucht + Validierung ob Name und Passwort ausgefüllt ist
@@ -620,6 +621,7 @@
         console.log("einloggen");
         // Hier müsste das Einloggen dann kommen, also mit Name und Passwort
         if ($('#loginForm').valid()) {
+            eingeloggt = true;
             aktualisierenDOM();
             wechselnMaske("datenMaske");
         }
@@ -628,21 +630,16 @@
     //Ausloggen und was damit folgt
     function ausloggen() {
         console.log("ausloggen");
+        eingeloggt = false;
         //Leeren aller Checkboxen
         $("#einloggenAls input").prop("checked", false);
         aktualisierenDOM();
         wechselnMaske("datenMaske");
     }
 
-    //wie in buch-login-logout
+    //wie in buch-login-logout aber der Login-Status kommt aus der Variable eingeloggt
     function aktualisierenDOM() {
         console.log("aktualisierenDOM");
-        //Ermittelt Login-status
-        //eingeloggt sobald eine Rollen-Checkbox angetickt
-        var eingeloggt = false;
-        if ($("#einloggenAls input:checked").length != 0) {
-            eingeloggt = true;
-        }
         setzenLogKnopf(eingeloggt);
         setzenBerechtigungen(eingeloggt);
     }
