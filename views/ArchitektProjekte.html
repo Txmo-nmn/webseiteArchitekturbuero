@@ -221,6 +221,10 @@ icon{
     display: none;
 }
 
+#addData_Side{
+    display: none;
+}
+
 #progressbar {
     margin-top: 20px;
 }
@@ -247,9 +251,19 @@ icon{
 <!--    </div>-->
     <div id="grid">
         <div class="sidebar">
-            <img class="motivationImg" src="./assets/projekte/gig2.jpg">
-            <img class="motivationImg" src="./assets/projekte/gig3.jpg">
-            <img class="motivationImg" src="./assets/projekte/gig1.jpg">
+            <div id="data_Side" class="mask">
+                <p>
+                    Ob Glasfassade in Frankfurt oder Holzbau in München: Hier zeigen wir eine Auswahl der Gebäude,
+                    die wir als Architektenbüro FTSNME geplant und begleitet haben. Zu jedem Projekt finden Sie Ort,
+                    Laufzeit, Kosten, die betreuten Leistungsphasen und die verantwortliche Projektaufsicht.
+                </p>
+                <img class="motivationImg" src="./assets/projekte/gig3.jpg">
+            </div>
+            <div id="addData_Side" class="mask">
+                <img class="motivationImg" src="./assets/projekte/gig2.jpg">
+                <img class="motivationImg" src="./assets/projekte/gig1.jpg">
+            </div>
+
         </div>
 
         <div class="main">
@@ -259,7 +273,7 @@ icon{
                 <div id="datenListe"></div>
             </div>
 
-            <div id="loginBereich" class="mask">
+            <div id="login" class="mask">
 
                 <h2>Login</h2>
                 <form  action="javascript:changeMask('data'); einloggen()">
@@ -359,7 +373,7 @@ icon{
         var aenderIndex = -1;
         var dialog, progressbar, progressTimer;
         var loeschIndex = -1;
-        //var eingeloggt = false;
+        var eingeloggt = false;
 
         function Projekt(projektname, ort, start, ende, kosten, leistungsphasen, projektaufsicht, bild) {
             console.log("Projekt (Konstruktor) wird ausgeführt");
@@ -478,13 +492,19 @@ icon{
         function changeMask(id) {
             console.log("changeMask wird ausgeführt");
             var mask = document.getElementsByClassName("mask");
+            var side = document.getElementById(id + "_Side");
             for (let i = 0; i < mask.length; i++) {
                 mask[i].style.display = "none";
             }
             document.getElementById(id).style.display = "block";
+            if (side) {
+                side.style.display = "block";
+            } else {
+                document.getElementById("data_Side").style.display = "block";
+            }
         }
 
-        /*function einloggen() {
+        function einloggen() {
             console.log("einloggen wird ausgeführt");
             eingeloggt = true;
             aktualisierenDOM();
@@ -508,10 +528,10 @@ icon{
         function setzenLogKnopf(eingeloggt) {
             console.log("setzenLogKnopf wird ausgeführt");
             if (eingeloggt) {
-                $("#logKnopf").html("Logout");
+                $("#logKnopf").html("Entloggen");
                 $("#logKnopf").attr("onclick", "ausloggen()");
             } else {
-                $("#logKnopf").html("Login");
+                $("#logKnopf").html("Loggen");
                 $("#logKnopf").attr("onclick", "changeMask('login')");
             }
         }
@@ -521,11 +541,11 @@ icon{
             $(".verwalter").attr("verwalterVisible", false);
             $(".aushilfe").attr("aushilfeVisible", false);
             if (eingeloggt) {
-                for (myElement of $("input:checked")) {
+                for (myElement of $("#login input:checked")) {
                     $(`.${myElement.value}`).attr(`${myElement.value}Visible`, true);
                 }
             }
-        }*/
+        }
 
 
         function vorbereitenAendern(index) {
@@ -627,6 +647,7 @@ icon{
             $("#projektaufsicht").val("");
             $("#bild").val("");
             changeMask('addData');
+
         }
 
         function loeschenImArray(index) {
