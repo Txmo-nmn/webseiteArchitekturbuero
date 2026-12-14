@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!--****************************************************************
+*Copyright (c) by Maloy Kroll, Eléna Maroli, Simon Jegl, Noah Ringle, Florian Niestroj, Timo Neumann
+********************************************************************-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -190,13 +193,13 @@
 
     function einloggen() {
         wechselnMaske("loginBereich");
-        eingeloggt = true;
     }
 
     function login() {
         setzenLogKnopf(true);
         wechselnMaske("mainframe");
         $("#startBilder").show();
+        eingeloggt = true;
     }
 
     function ausloggen() {
