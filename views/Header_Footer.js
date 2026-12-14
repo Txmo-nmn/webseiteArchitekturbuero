@@ -1,8 +1,10 @@
-// ===== header.js =====
-// Header (Navigation + Login) und Footer für alle Seiten
-// Einbinden ganz unten im body, VOR dem eigenen Script der Seite:
-// <script type="text/javascript" src="Header_Footer.js"></script>
-// Voraussetzung: jQuery ist im head eingebunden.
+
+/****************************************************************
+ *Copyright (c) by Maloy Kroll, Eléna Maroli, Simon Jegl, Noah Ringle, Florian Niestroj, Timo Neumann
+ ****************************************************************/
+
+
+/*gemeinsamer Header & Footer Code entnommen aus JobUnterseiteAufgabe3.html von Maloy & Elena*/
 
 var headerString = `
 <nav class="navigation">

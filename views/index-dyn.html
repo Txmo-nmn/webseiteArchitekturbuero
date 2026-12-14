@@ -204,6 +204,9 @@
 
 <script type="text/javascript" src="Header_Footer.js"></script>
 <script>
+
+
+    //Login & Rollen Code entnommen aus JobUnterseiteAufgabe3.html von Maloy & Elena
     var eingeloggt = false
     function wechselnMaske(sichtbareMaske) {
         $(".maske").hide();
@@ -218,20 +221,26 @@
         }
     }
 
+    function aktualisierenDOM() {
+        console.log("aktualisierenDOM");
+        setzenLogKnopf(eingeloggt);
+        setzenBerechtigungen(eingeloggt);
+    }
+
     function einloggen() {
         wechselnMaske("loginBereich");
     }
 
     function login() {
-        setzenLogKnopf(true);
+        eingeloggt = true;
+        aktualisierenDOM();
         wechselnMaske("mainframe");
         $("#startBilder").show();
-        eingeloggt = true;
     }
 
     function ausloggen() {
-        setzenLogKnopf(false);
         eingeloggt = false;
+        aktualisierenDOM();
 
         $("#name").val("");
         $("#passwort").val("");
@@ -241,7 +250,25 @@
         $("#startBilder").show();
     }
 
+    function setzenBerechtigungen(eingeloggt) {
+        console.log("setzenBerechtigungen mit " + eingeloggt);
+        if (eingeloggt) {
+            // Welche Rollen hat der eingeloggte User?
+            var angekreuzteCheckbox = $("#einloggenAls input:checked");
+            for (checkbox of angekreuzteCheckbox) {
+                var rolle = checkbox.value;
+                console.log("angekreuzte Checkbox: " + rolle);
+                $("." + rolle).attr(rolle + "Visible", true);
+            }
+        } else {
+            //Zurücksetzen der Berechtigungen
+            $(".verwalter").attr("verwalterVisible", false);
+            $(".aushilfe").attr("aushilfeVisible", false);
+        }
+    }
+
     aktiveSeite("index-dyn.html");
+    aktualisierenDOM();
 
 </script>
 
