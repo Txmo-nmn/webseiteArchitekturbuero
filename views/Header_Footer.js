@@ -29,3 +29,7 @@ var footerString = `
 
 $("body").prepend(headerString);
 $("body").append(footerString);
+
+function aktiveSeite(seite) {
+    $(".navigation a[href='" + seite + "']").addClass("active");
+}

@@ -394,7 +394,7 @@
                     <div class="feldZeile">
                         <label class="feldLabel" for="bild">Bildpfad</label>
                         <div class="feldEingabe"><input id="bild" class="Inhalt" type="text"
-                                                        placeholder="z.B pics/Architekt.jpg"/></div>
+                                                        placeholder="z.B pics/architekt.jpg"/></div>
                     </div>
                 </div>
 
@@ -412,7 +412,7 @@
                 <li>Jobtitel kurz und eindeutig halten (z.B. „Bauzeichner“)</li>
                 <li>Beim Standort den Ort des Büros angeben</li>
                 <li>Bewerbungsfrist nicht vergessen!</li>
-                <li>Bildpfad z.B. ./assets/jobs/Architekt.jpg</li>
+                <li>Bildpfad z.B. ./assets/jobs/architekt.jpg</li>
             </ul>
             <p>Alle Felder ausfüllen, damit die Stelle vollständig angezeigt wird.</p>
         </div>
@@ -467,9 +467,9 @@
 
     //Erstellung eines statischen Array-Objekts mit 3 Datensätzen
     var datenArray = new Array();
-    datenArray[0] = new Job("Bauzeichner", "Günzburg", "Vollzeit", "Erfahren", "Pläne zeichnen", "27.10.27", "./assets/jobs/Bauzeichner.jpg");
-    datenArray[1] = new Job("Architekt", "Günzburg", "Teilzeit", "Berufseinsteiger", "Gebäude planen", "06.12.27", "./assets/jobs/Architekt.jpg");
-    datenArray[2] = new Job("Bautechnischer Konstrukteur", "Günzburg", "Ausbildung", "Einsteiger", "Bautechnisch konstruieren", "01.03.27", "./assets/jobs/Bautechnischer%20Konstrukteur.jpg");
+    datenArray[0] = new Job("Bauzeichner", "Günzburg", "Vollzeit", "Erfahren", "Pläne zeichnen", "27.10.27", "./assets/jobs/bauzeichner.jpg");
+    datenArray[1] = new Job("Architekt", "Günzburg", "Teilzeit", "Berufseinsteiger", "Gebäude planen", "06.12.27", "./assets/jobs/architekt.jpg");
+    datenArray[2] = new Job("Bautechnischer Konstrukteur", "Günzburg", "Ausbildung", "Einsteiger", "Bautechnisch konstruieren", "01.03.27", "./assets/jobs/bautechnischerkonstrukteur.jpg");
 
 
     //-------------------------------------------------------------------------
@@ -747,6 +747,7 @@
     //----------------------6. WEBSITE START-------------------------
     //Einträge aus dem Array anzeigen nicht eingeloggt
     lesenAusArray();
+    aktiveSeite("JobUnterseiteAufgabe3.html");
     $("#loginMaske input").prop("checked", false);
     aktualisierenDOM();
     wechselnMaske("datenMaske");
