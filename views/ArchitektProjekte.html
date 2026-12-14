@@ -186,6 +186,21 @@ icon{
 
 }
 
+.other_buttons{
+    width: 75px;
+    height: 26px;
+    background-color: white;
+    border: 1px solid #424242;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.other_buttons:hover{
+    background-color: #08b4f1;
+    /*color: #08b4f1;*/
+    border: 1px solid #08b4f1;
+}
+
 #addForm{
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -210,7 +225,6 @@ icon{
     display: none;
 }
 
-#loginBereich{ display: none; }
 
 
 #data{
@@ -300,7 +314,7 @@ icon{
                     </p>
 
                     <p>
-                    <input value="Login" type="submit"/>
+                    <input class="other_buttons" value="Login" type="submit"/>
                     </p>
                 </form>
             </div>
@@ -350,7 +364,7 @@ icon{
                     </div>
 
                     <div class="knopf">
-                        <input type="Submit" value="Save"/>
+                        <input class="other_buttons" type="Submit" value="Save"/>
                     </div>
                 </form>
             </div>

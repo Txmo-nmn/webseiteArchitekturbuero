@@ -63,18 +63,37 @@
 
         #startBilder {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
             margin-bottom: 50px;
         }
 
-        .startBild {
+        .startBild_links {
             display: block;
             width: 100%;
             height: auto;
+
+        }
+
+        .startBild_rechts {
+            display: block;
+            width: 100%;
+            height: auto;
+
+        }
+
+        .beschreibung {
+            max-width: 520px;
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: normal;
+            text-align: center;
+            letter-spacing: 2px;
         }
 
         #anspruch {
+            grid-column: 1 / 3;
             margin-top: 25px;
             padding-top: 45px;
             border-top: 1px solid #d8d5cf;
@@ -146,16 +165,25 @@
 
     <p class="einleitung">
         Wir entwickeln klare, verantwortungsvolle Architektur mit einem
-        feinen Gespür für Ort, Material und die Menschen, die sie nutzen.
+        feinen Gespür für Ort, Material und die Menschen, die sie nutzen.<br><br>
+        Wir gestalten...
     </p>
 </div>
 
 <div id="startBilder" class="maske">
-    <img class="startBild"
+    <img class="startBild_links"
          src="./assets/sonstige/haus-verlassen.jpg"
          alt="Bestehendes Gebäude">
 
-    <img class="startBild"
+    <p class="beschreibung">
+        ...Projekte für die Ewigkeit...
+    </p>
+
+    <p class="beschreibung">
+        ... und Projekte für jedes Budget.
+    </p>
+
+    <img class="startBild_rechts"
          src="./assets/sonstige/high-endHouse.png"
          alt="high-end Gebäude">
     <div id="anspruch">
