@@ -19,6 +19,7 @@ var headerString = `
 
 var footerString = `
 <footer class="item-footer">
+    <p>^</p>
     <div class="footer navigation">
         <ul>
             <li><a href="bin-noch-in-Arbeit.html">Impressum</a></li>
