@@ -20,243 +20,246 @@ Frei benutzbar von WebEng-Studierenden
     <link rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.structure.min.css">
     <link rel="stylesheet" href="Header_Footer.css">
 
-</head>
 
-<style>
-body{
-    font-family: Arial, Helvetica, sans-serif;
-}
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-#grid{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-    grid-template-rows: auto;
-    grid-template-areas:
+        #grid{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+            grid-template-rows: auto;
+            grid-template-areas:
     "sidebar main main main main .";
-    border: 1px solid #424242;
-    /*border-bottom: 1px solid #424242;*/
-    border-radius: 10px;
+            border: 1px solid #424242;
+            /*border-bottom: 1px solid #424242;*/
+            border-radius: 10px;
 
 
-}
+        }
 
 
-.header{
-    grid-area: header;
-    background: #424242;
-    color: white;
-    padding: 16px;
+        .header{
+            grid-area: header;
+            background: #424242;
+            color: white;
+            padding: 16px;
 
-}
+        }
 
-.sidebar{
-    grid-area: sidebar;
-    padding: 16px;
-    float: left;
-    border-right: 1px solid #424242;
+        .sidebar{
+            grid-area: sidebar;
+            padding: 16px;
+            float: left;
+            border-right: 1px solid #424242;
 
 
-}
+        }
 
-.main{
-    grid-area: main;
-    /*background: darkred;*/
-    text-align: left;
-    float: left;
-    padding: 20px;
-}
+        .main{
+            grid-area: main;
+            /*background: darkred;*/
+            text-align: left;
+            float: left;
+            padding: 20px;
+        }
 
-/*.footer{*/
-/*    grid-area: footer;*/
-/*    background: #424242;*/
-/*    color: white;*/
-/*    padding: 16px;*/
-/*}*/
+        /*.footer{*/
+        /*    grid-area: footer;*/
+        /*    background: #424242;*/
+        /*    color: white;*/
+        /*    padding: 16px;*/
+        /*}*/
 
-#datenListe{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-}
+        #datenListe{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
 
-.projekt {
-    margin: 0 10px 10px 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
+        .projekt {
+            margin: 0 10px 10px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-areas:
     "bild bild"
     "text text"
     "knoepfe knoepfe";
-}
-.projektBild    {
-    grid-area: bild;
-    /*border: 1px solid #424242;*/
-}
+        }
+        .projektBild    {
+            grid-area: bild;
+            /*border: 1px solid #424242;*/
+        }
 
-.projektBild img{
-    border-radius: 5px;
-    border: 1px solid #424242;
-
-
-}
-
-.projektText    {
-    grid-area: text;
-    padding-left: 15px;
-    border-left: 2px solid #08b4f1;
-}
-.projektKnoepfe {
-    grid-area: knoepfe;
+        .projektBild img{
+            border-radius: 5px;
+            border: 1px solid #424242;
 
 
-    /*border-left: 2px solid #424242;*/
+        }
 
-}
-
-.projektText label {
-    font-weight: bold;
-
-
-
-}
-
-.projektKnoepfe .verwalter[verwalterVisible=true],
-.projektKnoepfe .aushilfe[aushilfeVisible=true]{
-    display: inline-block;
-
-    margin-right: 10px;
-    width : 40px;
-    height: 40px;
-    background-color: white;
-    border: 1px solid #424242;
-    border-radius: 5px;
-
-}
-
-.projektKnoepfe .verwalter[verwalterVisible=true]:hover,
-.projektKnoepfe .aushilfe[aushilfeVisible=true]:hover{
-    background-color: #08b4f1;
-    border: 1px solid #08b4f1;
-
-}
-
-img{
-    max-width: 300px;
-}
-
-.motivationImg{
-    margin: 15px;
-}
+        .projektText    {
+            grid-area: text;
+            padding-left: 15px;
+            border-left: 2px solid #08b4f1;
+        }
+        .projektKnoepfe {
+            grid-area: knoepfe;
 
 
-icon{
-    width: 14px;
-    height: 16px;
-}
+            /*border-left: 2px solid #424242;*/
 
-/*a{*/
-/*    text-decoration: none;*/
-/*    color: white;*/
-/*    font-weight: bold;*/
-/*    margin-right: 50px;*/
-/*}*/
+        }
 
-
-.verwalter, .aushilfe{
-    display: none;
-}
-
-.verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true]{
-    display: block;
-}
-
-.buttonAdd{
-    width: 75px;
-    height: 26px;
-    font-size: larger;
-    margin-top:10px;
-    background-color: white;
-    border: 1px solid #424242;
-    border-radius: 5px;
-}
-
-.buttonAdd:hover{
-    background-color: #08b4f1;
-    /*color: #08b4f1;*/
-    border: 1px solid #08b4f1;
-
-}
-
-.other_buttons{
-    width: 75px;
-    height: 26px;
-    background-color: white;
-    border: 1px solid #424242;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-.other_buttons:hover{
-    background-color: #08b4f1;
-    /*color: #08b4f1;*/
-    border: 1px solid #08b4f1;
-}
-
-#addForm{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-gap: 25px;
-    text-align: right;
-    float: left;
-}
-#addForm label{
-    margin-right: 10px;
-}
-.knopf{
-    grid-column: 1 / 3;
-}
-
-.feld{
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-
-}
-
-#login{
-    display: none;
-}
+        .projektText label {
+            font-weight: bold;
 
 
 
-#data{
-    display: block;
-}
+        }
 
-#addData{
-    display: none;
-}
+        .projektKnoepfe .verwalter[verwalterVisible=true],
+        .projektKnoepfe .aushilfe[aushilfeVisible=true]{
+            display: inline-block;
 
-#addData_Side{
-    display: none;
-}
+            margin-right: 10px;
+            width : 40px;
+            height: 40px;
+            background-color: white;
+            border: 1px solid #424242;
+            border-radius: 5px;
 
-#progressbar {
-    margin-top: 20px;
-}
+        }
 
-.progress-label {
-    font-weight: bold;
-    text-shadow: 1px 1px 0 #fff;
-}
+        .projektKnoepfe .verwalter[verwalterVisible=true]:hover,
+        .projektKnoepfe .aushilfe[aushilfeVisible=true]:hover{
+            background-color: #08b4f1;
+            border: 1px solid #08b4f1;
 
-.ui-dialog-titlebar-close {
-    display: none;
-}
+        }
 
-.motivation{
-    font-size: 14px;
-}
+        img{
+            max-width: 300px;
+        }
 
-</style>
+        .motivationImg{
+            margin: 15px;
+        }
+
+
+        icon{
+            width: 14px;
+            height: 16px;
+        }
+
+        /*a{*/
+        /*    text-decoration: none;*/
+        /*    color: white;*/
+        /*    font-weight: bold;*/
+        /*    margin-right: 50px;*/
+        /*}*/
+
+
+        .verwalter, .aushilfe{
+            display: none;
+        }
+
+        .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true]{
+            display: block;
+        }
+
+        .buttonAdd{
+            width: 75px;
+            height: 26px;
+            font-size: larger;
+            margin-top:10px;
+            background-color: white;
+            border: 1px solid #424242;
+            border-radius: 5px;
+        }
+
+        .buttonAdd:hover{
+            background-color: #08b4f1;
+            /*color: #08b4f1;*/
+            border: 1px solid #08b4f1;
+
+        }
+
+        .other_buttons{
+            width: 75px;
+            height: 26px;
+            background-color: white;
+            border: 1px solid #424242;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .other_buttons:hover{
+            background-color: #08b4f1;
+            /*color: #08b4f1;*/
+            border: 1px solid #08b4f1;
+        }
+
+        #addForm{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-gap: 25px;
+            text-align: right;
+            float: left;
+        }
+        #addForm label{
+            margin-right: 10px;
+        }
+        .knopf{
+            grid-column: 1 / 3;
+        }
+
+        .feld{
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+
+        }
+
+        #login{
+            display: none;
+        }
+
+
+
+        #data{
+            display: block;
+        }
+
+        #addData{
+            display: none;
+        }
+
+        #addData_Side{
+            display: none;
+        }
+
+        #progressbar {
+            margin-top: 20px;
+        }
+
+        .progress-label {
+            font-weight: bold;
+            text-shadow: 1px 1px 0 #fff;
+        }
+
+        .ui-dialog-titlebar-close {
+            display: none;
+        }
+
+        .motivation{
+            font-size: 14px;
+        }
+
+    </style>
+
+</head>
+
+
 
 <body>
 <!--    <div class="header">-->
