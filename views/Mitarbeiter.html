@@ -63,8 +63,6 @@
         }
         h2, h1 {
             font-family: Helvetica, sans-serif;
-            padding-left: 15px;
-            padding-right: 15px;
             text-align: left;
         }
 
@@ -72,8 +70,6 @@
             /* Damit auch die Kinder vom Forms miteinbezogen werden */
             display: contents;
         }
-
-
 
         /* Datenmaske */
         /*--------------------------------------------------------------------------------------*/
@@ -90,7 +86,7 @@
         .worker {
             display: grid;
             grid-template-columns: 38% 23% 39%;
-            border: 2px solid black;
+            border: 1px solid black;
             border-radius: 10px;
             background-color: #dcdcdc;
             margin: 10px;
@@ -145,6 +141,20 @@
             float: left;
         }
         /*--------------------------------------------------------------------------------------*/
+
+        .loginBox{
+            display: grid;
+            grid-template-columns: auto;
+            grid-template-rows: auto;
+            border: 1px solid black;
+            border-radius: 10px;
+            background-color: #dcdcdc;
+            margin: 10px;
+            padding: 10px;
+            width: 487px;
+            height: 300px;
+        }
+
         /* Datenmaske Grid Klassen */
         .item-name {
             grid-area: name;
@@ -218,6 +228,7 @@
         .item-main1 {
             grid-area: main1;
             padding-bottom: 50px;
+            border-radius: 10px;
         }
         .item-footer {
             grid-area: footer;
@@ -353,6 +364,26 @@
             grid-area: buttonSpeichern;
         }
 
+        button, .button-Speichern {
+            background-color: #ffbebe;
+            width: 90px;
+            color: #000000;
+            border: 1px solid #8b0000;
+            border-radius: 5px;
+            padding: 8px 14px;
+            margin-top: 6px;
+            margin-right: 4px;
+            font-size: 13px;
+        }
+
+        #anlegeButton {
+            margin-right: 10px;
+            float: right;
+            margin-top: 10px;
+        }
+
+
+
 
     </style>
 </head>
@@ -389,6 +420,8 @@
 
     <!-- LOGINMASKE -->
     <form id="loginMaske" class="maske item-main" action="javascript:wechselnMaske('datenMaske'); einloggen()">
+        <div class="loginBox">
+
         <h2>Logge Dich ein!</h2>
 
 
@@ -418,6 +451,7 @@
                     </button>
                 </div>
             </div>
+        </div>
         </form>
 
 
