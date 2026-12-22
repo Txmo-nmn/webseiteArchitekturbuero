@@ -1,0 +1,26 @@
+{
+  "name": "buchladen-webapp",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "errorhandler": "^1.5.2",
+    "express-orm-mvc": "^1.1.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.0.2",
+    "morgan": "^1.10.1",
+    "mysql": "^2.18.1",
+    "orm": "8.0.1",
+    "mime": "2.6.0",
+    "path": "^0.12.7",
+    "pg": "^8.7.1",
+    "pg-hstore": "^2.3.4"
+  }
+}
