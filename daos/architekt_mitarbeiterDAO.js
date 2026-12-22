@@ -1,7 +1,7 @@
 /* *****************************************************************
-* Diese Datei gehört zum webeng-Musterprojekt                      *
-*  Copyright (c) SS 26 von Andrea Kohlhase                                 *
-* Kostenlos zu benutzen für WebEng-Studierende im SS 26    *
+* Diese Datei gehört zum imuk3-webeng-Musterprojekt                *
+*  Copyright (c) von Simion Jegl und Noah Ringle                   *
+* Kostenlos zu benutzen für WebEng-Studierende   				   *
 ******************************************************************** */
 
 module.exports = {    

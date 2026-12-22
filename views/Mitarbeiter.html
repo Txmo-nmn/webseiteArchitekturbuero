@@ -711,42 +711,7 @@
      ********************************************************************************************************************/
 
 
-//DIESE FUNKTION LEGT EIN NEUES DATENOBJEKT IM ARRAY AN (Create)
-    function anlegenImArray() {
-
-        //Auslesen der Input Felder und Abspeichern in Variablen
-        var name = $('#nameInput').val();
-        var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
-        var stil = $('#stilInput').val();
-        var spezialisierung = $('#spezialisierungInput').val();
-        var erfahrung = $('#erfahrungInput').val();
-        var telnummer = $('#telefonnummerInput').val();
-        var email = $('#emailInput').val();
-        var bild = $('#bildInput').val();
-
-        //Ausgabe in der Konsole mit den neu eingegebenen Werten
-        console.log(`Aufruf der Funktion anlegenImArray mit
-    ${name},
-    ${verfuegbarkeit},
-    ${stil},
-    ${spezialisierung},
-    ${erfahrung},
-    ${telnummer}
-    ${email},
-    ${bild}`);
-
-        if($('#eingabeForm').valid()) {
-            //Anlegen eines neuen Mitarbeiters
-            var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
-            //Besagter neuer Mitarbeiter wird an die letze Stelle im datenArray gesetzt
-            datenArray.push(neuerMitarbeiter);
-            console.table(datenArray);
-            //Aufruf der Funktion lesenAusArray um die datenmaske zu aktualisieren
-            lesenAusArray();
-            //wechseln zu datenmaske
-            wechselnMaske('datenMaske');
-        }
-    }
+//DIESE FUNKTION LEGT EIN NEUES DATENOBJEKT IN DER DB AN (Create)
     function anlegeninDB() {
         console.log("anlegeninDB");
         //Ausgabe in der Konsole mit den neu eingegebenen Werten
@@ -771,9 +736,7 @@
 
         if ($('#eingabeForm').valid()) {
 
-            var neuerMitarbeiter = new Mitarbeiter(
-                null,
-                name,
+            var neuerMitarbeiter = new Mitarbeiter(" ", name,
                 verfuegbarkeit,
                 stil,
                 spezialisierung,
@@ -783,7 +746,7 @@
                 bild
             );
 
-            $.post("/mitarbeiter", neuerMitarbeiter, function(data) {
+            $.post("/mitarbeiter/", neuerMitarbeiter, function(data) {
                 lesenAusDB();
                 wechselnMaske("datenMaske");
             });
@@ -792,43 +755,6 @@
 
 
     //DIESE FUNKTION AKTUALISIERT DIE DATENMASKE (Read)
-    function lesenAusArray() {
-        console.log("lesenAusArray");
-        $("#datenMaskeZeilen").empty();
-
-        for (var i = 0; i < datenArray.length; i++) {
-            var myHTML = `<div class="worker">
-                <div class="innergrid1">
-                    <div class="label-Name">Name:</div>
-                    <div class="label-Erfahrung">Erfahrung:</div>
-                    <div class="label-Stil">Stil:</div>
-                    <div class="label-Spezialisierung">Spezialisierung:</div>
-                    <div class="item-name">${datenArray[i].name}</div>
-                    <div class="item-spezialiesirung">${datenArray[i].spezialisierung}</div>
-                    <div class="item-erfahrung">${datenArray[i].erfahrung}</div>
-                    <div class="item-stil">${datenArray[i].stil}</div>
-                </div>
-                <div class="innergrid2">
-                    <div class="label-Verfuegbarkeit">Verfuegbarkeit:</div>
-                    <div class="label-Nummer">Nummer:</div>
-                    <div class="label-Email">E-Mail:</div>
-                    <div class="item-verfuegbarkeit">${datenArray[i].verfuegbarkeit}</div>
-                    <div class="item-nummer">${datenArray[i].telnummer}</div>
-                    <div class="item-email">${datenArray[i].email}</div>
-                </div>
-                <div class="item-bild">
-                    <img class="mitarbeiterBild" src=" ${datenArray[i].bild}">
-                    <div>
-                        <button class="verwalter aushilfe" onclick="loeschenImArray(${i})">Löschen</button>
-                        <button class="verwalter" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
-                    </div>
-                </div>
-            </div>`;
-            $('#datenMaskeZeilen').append(myHTML);
-            aktualisierenDOM();
-        }
-    }
-
     function lesenAusDB(){
         console.log("lesenAusDB");
         //Lesen in der Datenbank
@@ -876,24 +802,6 @@
 
 
     //Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu ändern (Update)
-    function aendernImArray(stelle) {
-        console.log(`Aufruf der Funktion aendernMitarbeiter an der ${stelle}`);
-
-        var name = $('#nameInput').val();
-        var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
-        var stil = $('#stilInput').val();
-        var spezialisierung = $('#spezialisierungInput').val();
-        var erfahrung = $('#erfahrungInput').val();
-        var telnummer = $('#telefonnummerInput').val();
-        var email = $('#emailInput').val();
-        var bild = $('#bildInput').val();
-        if ($('#eingabeForm').valid()) {
-            var neuerMitarbeiter = new Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild);
-            datenArray[stelle] = neuerMitarbeiter;
-            lesenAusArray();
-            wechselnMaske('datenMaske');
-        }
-    }
     function aenderninDB(index){
         console.log("aenderninDB mit " + index);
         /*  Auslesen der Benutzerdaten */
@@ -928,33 +836,6 @@
 
 
     //Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu löschen (Delete)
-    function loeschenImArray(index) {
-        console.log("sicherheitsNachfrageLöschen");
-        //Speichern des Aufgerufenen Mitarbeiter Namen
-        var name=datenArray[index].name;
-        //Definiere die Eigenschaften des Dialogs und öffne ihn
-        $( "#dialog-confirm" ).dialog({
-            resizable: false,
-            height: "auto",
-            width: 600,
-            modal: true,
-            title: "Wollen sie wirklich den Mitarbeiter " + name  +" löschen?",
-            buttons: {
-                "Löschen": function() {
-                    console.log(`Der Mitarbeiter ${datenArray[index].name} wurde gelöscht?`);
-                    datenArray.splice(index, 1);
-                    lesenAusArray();
-                    $( this ).dialog( "close" );
-                },
-
-                "Nicht löschen ": function() {
-                    $( this ).dialog( "close" );
-                }
-            }
-        }).dialog("open");
-
-    }
-
     function loescheninDB(index){
         console.log("loescheninDB mit " + index);
 
@@ -1267,7 +1148,7 @@
             minlength: 1,
             messages: {
                 required: "Bitte gib ein Passwort ein!",
-                minlength: "Mindestens 6 Zeichen!"
+                minlength: "Mindestens 1 Zeichen!"
             }
 
         });
@@ -1334,9 +1215,11 @@
         $("input[name='mailInput']").rules("add", {
             required: true,
             email: true,
+            minlength: 5,
             messages: {
                 required: "Bitte gebe eine Email ein!",
-                email: "Bitte gebe eine gültige Email-Adresse ein!"
+                email: "Bitte gebe eine gültige Email-Adresse ein!",
+                min: "Mindestens 5 Zeichen",
             }
         });
 
