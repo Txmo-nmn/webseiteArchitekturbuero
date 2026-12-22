@@ -448,16 +448,6 @@
             <h2>Logge Dich ein!</h2>
 
 
-            <div id="einloggenAls">
-                <h3>In welcher Rolle?</h3>
-
-                <label for="verwalter">Verwalter</label>
-                <input id="verwalter" class="rolle" type="checkbox" name="rollenWahl" value="verwalter"/>
-
-                <label for="aushilfe">Aushilfe</label>
-                <input id="aushilfe" class="rolle" type="checkbox" name="rollenWahl" value="aushilfe"/>
-            </div>
-
             <div>
                 <div><label>Name</label></div>
                 <div><input name="name" class="rund" type="text" placeholder="Gib Deinen Namen ein"/></div>
@@ -595,20 +585,13 @@
 <script>
     //Wichtig dass man auch eingeloggt ist wenn man keine Checkbox anklickt
     var istEingeloggt = false;
+    var userRollenArray = new Array();
     //DEFINIERUNG UND BEFÜLLUNG DES datenArray MIT 3 DATENOBJEKTEN
     var datenArray = new Array();
-
-    // datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", "mark.miller@architekt.de", "./assets/mitarbeiter/mark.jpeg");
-    // datenArray[1] = new Mitarbeiter("Michael Jäger", "Nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", "michael.jaeger@architekt.de", "./assets/mitarbeiter/michael.jpeg");
-    // datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", "01790383", "maria.magdalena@architekt.de", "./assets/mitarbeiter/Maraia.jpg");
-
-    console.table(datenArray);
-
 
     function start() {
         lesenAusDB();
         wechselnMaske("datenMaske");
-        $("#einloggenAls input").prop("checked", false);
         aktualisierenDOM();
         validierungsRegelnLogin();
         validierungsRegelnEingabe();
@@ -788,8 +771,8 @@
                 <div class="item-bild">
                     <img class="mitarbeiterBild" src="${datenArray[i].bild}">
                     <div>
-                        <button class="verwalter aushilfe" onclick="loescheninDB(${i})">Löschen</button>
-                        <button class="verwalter" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
+                        <button class="verwalter" onclick="loescheninDB(${i})">Löschen</button>
+                        <button class="verwalter aushilfe" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
                     </div>
                 </div>
             </div>`;
@@ -874,29 +857,19 @@
 
     function setzenBerechtigungen(eingeloggt) {
         console.log("NEU: setzenBerechtigungen mit " + eingeloggt);
-//Zurücksetzen der aktuellen Berechtigungen
+
+        // Alle Berechtigungen zurücksetzen
         $(".verwalter").attr("verwalterVisible", false);
         $(".aushilfe").attr("aushilfeVisible", false);
 
         if (eingeloggt) {
-            console.log("\t eingeloggt");
+            for (var i = 0; i < userRollenArray.length; i++) {
+                var rolle = userRollenArray[i];
 
+                console.log("Benutzerrolle: " + rolle);
 
-            //for-of-Schleife für alle angekreuzten Checkbox-Tags.
-            var angekreuzteCheckbox = $("#einloggenAls input:checked");
-            for (checkbox of angekreuzteCheckbox) {
-                var rolle = checkbox.value;
-                console.log("angekreuzte Checkbox: " + rolle);
                 $("." + rolle).attr(rolle + "Visible", true);
             }
-
-
-        } else {
-
-            //Zurücksetzen der Berechtigungen
-
-            $(".verwalter").attr("verwalterVisible", false);
-            $(".aushilfe").attr("aushilfeVisible", false);
         }
     }
 
@@ -923,22 +896,40 @@
     function ausloggen() {
         console.log("NEU: ausloggen");
 
-        istEingeloggt = false;
+        $.get("/logout", function(data) {
+            istEingeloggt = false;
+            userRollenArray = new Array();
 
-        $("#einloggenAls input").prop("checked", false);
-
-        aktualisierenDOM();
-        wechselnMaske("datenMaske");
+            aktualisierenDOM();
+            wechselnMaske("datenMaske");
+        });
     }
 
     function einloggen() {
         if ($('#loginMaske').valid()) {
             console.log("NEU: einloggen");
 
-            istEingeloggt = true;
+            var loginDaten = {
+                user: $("#loginMaske input[name='name']").val(),
+                password: $("#loginMaske input[name='password']").val()
+            };
 
-            aktualisierenDOM();
-            wechselnMaske("datenMaske");
+            $.post("/login", loginDaten, function(data) {
+                console.log("Login-Ergebnis: " + data);
+
+                if (data == true) {
+                    // Rollen vom Server abfragen
+                    $.get("/service_rollenAbfrage", function(rollen) {
+                        userRollenArray = rollen;
+                        istEingeloggt = true;
+
+                        aktualisierenDOM();
+                        wechselnMaske("datenMaske");
+                    });
+                } else {
+                    alert("Benutzername oder Passwort ist falsch!");
+                }
+            });
         }
     }
 
@@ -1161,45 +1152,6 @@
             errorElement: 'div'
         });
 
-        $("input[name='nameInput']").rules("add", {
-            required: true,
-
-            messages: {
-                required: "Bitte gebe einen Namen ein!",
-
-            }
-        });
-
-       /* $("input[name='stilInput']").rules("add", {
-            required: true,
-            messages: {
-                required: "Bitte gebe einen Stil ein!"
-            }
-        });
-
-        $("input[name='spezialisierungInput']").rules("add", {
-            required: true,
-            messages: {
-                required: "Bitte gebe eine Spezialisierung ein!"
-            }
-        });
-
-        $("input[name='erfahrungInput']").rules("add", {
-            required: true,
-            digits: true,
-            messages: {
-                required: "Bitte gebe eine Erfahrung ein!",
-                digits: "Nur Zahlen erlaubt!"
-            }
-        });
-
-        $("input[name='verfuegbarkeitInput']").rules("add", {
-            required: true,
-            messages: {
-                required: "Bitte wähle eine Verfügbarkeit aus!"
-            }
-
-        }); */
 
         $("input[name='nummerInput']").rules("add", {
             required: true,
@@ -1224,7 +1176,6 @@
         });
 
     }
-
 
 
     start();
