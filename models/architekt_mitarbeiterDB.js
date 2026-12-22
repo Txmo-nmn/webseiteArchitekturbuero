@@ -5,10 +5,14 @@
 ******************************************************************** */
 
 module.exports = function (orm, db) {
-    db.define('buecherDB_Prof', {
-		titel:   { type: 'text'},
-		autor:   { type: 'text'},
-		zustand: { type: 'text'},
-		preis:   { type: 'text'}
+    db.define('architekt_mitarbeiterDB', {
+		name:   { type: 'text'},
+		verfuegbarkeit:   { type: 'text'},
+		stil: { type: 'text'},
+		spezialisierung:   { type: 'text'},
+		erfahrung:   { type: 'text'},
+		telnummer:   { type: 'text'},
+		email: { type: 'text'},
+		bild:   { type: 'text'}
     });
 };

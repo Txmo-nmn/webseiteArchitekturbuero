@@ -13,6 +13,8 @@
     <script src="client-js/jquery-ui-1.14.2/jquery-ui.js"  type="text/javascript"></script>
     <!-- Einbindung von jqueryValidate Javascript -->
     <script src="client-js/jquery.validate.min.js"></script>
+    <!-- Einbindung von jqueryExtensions Javascript -->
+    <script type="text/javascript" src="client-js/jquery-extensions.js"></script>
     <!-- Einbindung von jqueryUi CSS -->
     <link rel="stylesheet" href="client-js/jquery-ui-1.14.2/jquery-ui.css"/>
 
@@ -25,20 +27,20 @@
     <style>
         /*LOGIN*/
         /* Grundeinstellung der berechtigungsabhängigen Tags ist unsichtbar */
-      .verwalter, .aushilfe {
+        .verwalter, .aushilfe {
             display: none;
         }
 
         /* Wenn bei berechtigungsabhängigen Tags das entsprechende Attribut wahr ist, dann wird es sichtbar */
-         .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
+        .verwalter[verwalterVisible=true], .aushilfe[aushilfeVisible=true] {
             display: block;
 
         }
 
         /*Damit ist der Dialog nicht  im Dokument dargestellt*/
-    #dialog-confirm{
-    display: none;
-                    }
+        #dialog-confirm{
+            display: none;
+        }
         .maske {
             background: #f1f1f1
         }
@@ -383,8 +385,8 @@
         }
 
         .loginBox h2, .loginBox h3 {
-             color: black;
-         }
+            color: black;
+        }
 
         /*--------------------------------------------------------------------------------------*/
         /* Knöpfe */
@@ -443,7 +445,7 @@
     <form id="loginMaske" class="maske item-main" action="javascript:wechselnMaske('datenMaske'); einloggen()">
         <div class="loginBox">
 
-        <h2>Logge Dich ein!</h2>
+            <h2>Logge Dich ein!</h2>
 
 
             <div id="einloggenAls">
@@ -473,7 +475,7 @@
                 </div>
             </div>
         </div>
-        </form>
+    </form>
 
 
     <!-- DATENMASKE MIT DEM MAINBEREICH -->
@@ -492,7 +494,7 @@
         <div class="sidebar-content">
             <h2>Hier steht motivierender Inhalt</h2>
             <p>Willkommen hier auf dieser Wundervollen Webseite von Noah und Simon. Hoffentlich haben Sie viel Spaß bei der Benutzung.</p>
-           <br>
+            <br>
             <p>Rechts können Sie die Mitarbeitenden unseres Architekturbüros ändern/anlegen</p>
             <img class="kleiner2" src="./assets/mitarbeiter/minion1.jpg">
             <img class="kleiner2" src="./assets/mitarbeiter/minions2.jpg">
@@ -507,7 +509,7 @@
     <div id="eingabeMaske" class="maske item-main1">
         <div class="gridEingabemaske">
             <h2 class="item-headline">Gebe neue Mitarbeiter ein!</h2>
-            <form id="eingabeForm" action="javascript:anlegenImArray();">
+            <form id="eingabeForm" action="javascript:anlegeninDB();">
 
                 <!-- ERSTES INNERGRID -->
                 <div class="innergrid3">
@@ -591,20 +593,20 @@
 <script type="text/javascript" src="Header_Footer.js"></script>
 
 <script>
-//Wichtig dass man auch eingeloggt ist wenn man keine Checkbox anklickt
+    //Wichtig dass man auch eingeloggt ist wenn man keine Checkbox anklickt
     var istEingeloggt = false;
     //DEFINIERUNG UND BEFÜLLUNG DES datenArray MIT 3 DATENOBJEKTEN
     var datenArray = new Array();
 
-    datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", "mark.miller@architekt.de", "./assets/mitarbeiter/mark.jpeg");
-    datenArray[1] = new Mitarbeiter("Michael Jäger", "Nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", "michael.jaeger@architekt.de", "./assets/mitarbeiter/michael.jpeg");
-    datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", "01790383", "maria.magdalena@architekt.de", "./assets/mitarbeiter/Maraia.jpg");
+    // datenArray[0] = new Mitarbeiter("Mark Miller", "Verfügbar", "Barrock", "Bad", "20", "0176373893", "mark.miller@architekt.de", "./assets/mitarbeiter/mark.jpeg");
+    // datenArray[1] = new Mitarbeiter("Michael Jäger", "Nicht Verfügbar", "Jugendstil", "Wohnzimmer", "2", "054673733", "michael.jaeger@architekt.de", "./assets/mitarbeiter/michael.jpeg");
+    // datenArray[2] = new Mitarbeiter("Maria Magdalena", "Verfügbar", "Neo", "Garten", "10", "01790383", "maria.magdalena@architekt.de", "./assets/mitarbeiter/Maraia.jpg");
 
     console.table(datenArray);
 
 
     function start() {
-        lesenAusArray();
+        lesenAusDB();
         wechselnMaske("datenMaske");
         $("#einloggenAls input").prop("checked", false);
         aktualisierenDOM();
@@ -626,7 +628,7 @@
 
         if (mode !== undefined) {
             if (mode === "anlegen") {
-                $("#eingabeForm").attr("action", "javascript:anlegenImArray()");
+                $("#eingabeForm").attr("action", "javascript:anlegeninDB()");
                 $("#eingabeMaske input[type='text']").val("");
                 // Radio-Buttons zurücksetzen
                 $('input[name="verfuegbarkeitInput"]')
@@ -663,7 +665,7 @@
                 $("#emailInput").val(email);
                 $("#bildInput").val(bild);
                 $("#bildInput").selectmenu("refresh");
-                $("#eingabeForm").attr("action", "javascript:aendernImArray(" + mode + ")");
+                $("#eingabeForm").attr("action", "javascript:aenderninDB(" + mode + ")");
                 $("#eingabeMaske h2").html(`Ändere den Mitarbeiter ${name}`);
             }
         }
@@ -680,9 +682,10 @@
 
 
 
-//KONSTRUKTOR FÜR DAS DATENOBJEKT MITARBEITER
-    function Mitarbeiter(name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild) {
+    //KONSTRUKTOR FÜR DAS DATENOBJEKT MITARBEITER
+    function Mitarbeiter(id,name, verfuegbarkeit, stil, spezialisierung, erfahrung, telnummer, email, bild) {
         console.log(`Aufruf des Konstruktors Mitarbeiter mit
+             ${id},
              ${name},
              ${verfuegbarkeit},
              ${stil},
@@ -691,7 +694,7 @@
              ${telnummer},
              ${email},
              ${bild},`);
-
+        this.id=id;
         this.name = name;
         this.verfuegbarkeit = verfuegbarkeit;
         this.stil = stil;
@@ -704,25 +707,25 @@
 
 
 
-/**********************************************4-CRUD Operationen*****************************************************
- ********************************************************************************************************************/
+    /**********************************************4-CRUD Operationen*****************************************************
+     ********************************************************************************************************************/
 
 
 //DIESE FUNKTION LEGT EIN NEUES DATENOBJEKT IM ARRAY AN (Create)
-function anlegenImArray() {
+    function anlegenImArray() {
 
-    //Auslesen der Input Felder und Abspeichern in Variablen
-    var name = $('#nameInput').val();
-    var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
-    var stil = $('#stilInput').val();
-    var spezialisierung = $('#spezialisierungInput').val();
-    var erfahrung = $('#erfahrungInput').val();
-    var telnummer = $('#telefonnummerInput').val();
-    var email = $('#emailInput').val();
-    var bild = $('#bildInput').val();
+        //Auslesen der Input Felder und Abspeichern in Variablen
+        var name = $('#nameInput').val();
+        var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
+        var stil = $('#stilInput').val();
+        var spezialisierung = $('#spezialisierungInput').val();
+        var erfahrung = $('#erfahrungInput').val();
+        var telnummer = $('#telefonnummerInput').val();
+        var email = $('#emailInput').val();
+        var bild = $('#bildInput').val();
 
-    //Ausgabe in der Konsole mit den neu eingegebenen Werten
-    console.log(`Aufruf der Funktion anlegenImArray mit
+        //Ausgabe in der Konsole mit den neu eingegebenen Werten
+        console.log(`Aufruf der Funktion anlegenImArray mit
     ${name},
     ${verfuegbarkeit},
     ${stil},
@@ -743,11 +746,52 @@ function anlegenImArray() {
             //wechseln zu datenmaske
             wechselnMaske('datenMaske');
         }
-}
+    }
+    function anlegeninDB() {
+        console.log("anlegeninDB");
+        //Ausgabe in der Konsole mit den neu eingegebenen Werten
+        console.log(`Aufruf der Funktion anlegenInDB mit
+    ${name},
+    ${verfuegbarkeit},
+    ${stil},
+    ${spezialisierung},
+    ${erfahrung},
+    ${telnummer}
+    ${email},
+    ${bild}`);
+
+        var name = $('#nameInput').val();
+        var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
+        var stil = $('#stilInput').val();
+        var spezialisierung = $('#spezialisierungInput').val();
+        var erfahrung = $('#erfahrungInput').val();
+        var telnummer = $('#telefonnummerInput').val();
+        var email = $('#emailInput').val();
+        var bild = $('#bildInput').val();
+
+        if ($('#eingabeForm').valid()) {
+
+            var neuerMitarbeiter = new Mitarbeiter(
+                null,
+                name,
+                verfuegbarkeit,
+                stil,
+                spezialisierung,
+                erfahrung,
+                telnummer,
+                email,
+                bild
+            );
+
+            $.post("/mitarbeiter", neuerMitarbeiter, function(data) {
+                lesenAusDB();
+                wechselnMaske("datenMaske");
+            });
+        }
+    }
 
 
-
-//DIESE FUNKTION AKTUALISIERT DIE DATENMASKE (Read)
+    //DIESE FUNKTION AKTUALISIERT DIE DATENMASKE (Read)
     function lesenAusArray() {
         console.log("lesenAusArray");
         $("#datenMaskeZeilen").empty();
@@ -785,10 +829,53 @@ function anlegenImArray() {
         }
     }
 
+    function lesenAusDB(){
+        console.log("lesenAusDB");
+        //Lesen in der Datenbank
+        $.get("/mitarbeiter",function(data){
+            datenArray=data;
+            //Initialisiere Daten-Maske
+            $("#datenMaskeZeilen").empty();
+            // Schleife über das Array
+            var myMitarbeiter="";
+            for(var i=0; i<datenArray.length;i++){
+                // Bilde einen HTML-String
+                myMitarbeiter=`<div class="worker">
+                <div class="innergrid1">
+                    <div class="label-Name">Name:</div>
+                    <div class="label-Erfahrung">Erfahrung:</div>
+                    <div class="label-Stil">Stil:</div>
+                    <div class="label-Spezialisierung">Spezialisierung:</div>
+                    <div class="item-name">${datenArray[i].name}</div>
+                    <div class="item-spezialiesirung">${datenArray[i].spezialisierung}</div>
+                    <div class="item-erfahrung">${datenArray[i].erfahrung}</div>
+                    <div class="item-stil">${datenArray[i].stil}</div>
+                </div>
+                <div class="innergrid2">
+                    <div class="label-Verfuegbarkeit">Verfuegbarkeit:</div>
+                    <div class="label-Nummer">Nummer:</div>
+                    <div class="label-Email">E-Mail:</div>
+                    <div class="item-verfuegbarkeit">${datenArray[i].verfuegbarkeit}</div>
+                    <div class="item-nummer">${datenArray[i].telnummer}</div>
+                    <div class="item-email">${datenArray[i].email}</div>
+                </div>
+                <div class="item-bild">
+                    <img class="mitarbeiterBild" src="${datenArray[i].bild}">
+                    <div>
+                        <button class="verwalter aushilfe" onclick="loescheninDB(${i})">Löschen</button>
+                        <button class="verwalter" onclick="wechselnMaske('eingabeMaske', ${i})">Ändern</button>
+                    </div>
+                </div>
+            </div>`;
+                $("#datenMaskeZeilen").append(myMitarbeiter);
+                aktualisierenDOM();
+            }
+        })
+
+    }
 
 
-
-//Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu ändern (Update)
+    //Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu ändern (Update)
     function aendernImArray(stelle) {
         console.log(`Aufruf der Funktion aendernMitarbeiter an der ${stelle}`);
 
@@ -807,6 +894,38 @@ function anlegenImArray() {
             wechselnMaske('datenMaske');
         }
     }
+    function aenderninDB(index){
+        console.log("aenderninDB mit " + index);
+        /*  Auslesen der Benutzerdaten */
+        var name = $('#nameInput').val();
+        var verfuegbarkeit = $('input[name="verfuegbarkeitInput"]:checked').val();
+        var stil = $('#stilInput').val();
+        var spezialisierung = $('#spezialisierungInput').val();
+        var erfahrung = $('#erfahrungInput').val();
+        var telnummer = $('#telefonnummerInput').val();
+        var email = $('#emailInput').val();
+        var bild = $('#bildInput').val();
+        var geaenderterMitarbeiter = new Mitarbeiter(
+            datenArray[index].id,
+            name,
+            verfuegbarkeit,
+            stil,
+            spezialisierung,
+            erfahrung,
+            telnummer,
+            email,
+            bild
+        );
+
+
+        if ($('#eingabeForm').valid()) {
+            $.put("/mitarbeiter/" + datenArray[index].id ,geaenderterMitarbeiter,function(data){
+                lesenAusDB();
+                wechselnMaske("datenMaske");
+            });}
+    }
+
+
 
     //Aufruf der Funktion mit dem Übergabewert um im datenArray die ausgewählte stelle zu löschen (Delete)
     function loeschenImArray(index) {
@@ -836,10 +955,41 @@ function anlegenImArray() {
 
     }
 
+    function loescheninDB(index){
+        console.log("loescheninDB mit " + index);
+
+        // Sicherheitsabfrage wie in der bisherigen Oberfläche
+        var name = datenArray[index].name;
+
+        $("#dialog-confirm").dialog({
+            resizable: false,
+            height: "auto",
+            width: 600,
+            modal: true,
+            title: "Wollen Sie wirklich den Mitarbeiter " + name + " löschen?",
+            buttons: {
+                "Löschen": function() {
+                    console.log("Der Mitarbeiter " + name + " wird gelöscht.");
+
+                    $.delete("/mitarbeiter/" + datenArray[index].id, function(data){
+                        lesenAusDB();
+                        wechselnMaske("datenMaske");
+                    });
+
+                    $(this).dialog("close");
+                },
+
+                "Nicht löschen": function() {
+                    $(this).dialog("close");
+                }
+            }
+        }).dialog("open");
+    }
+
 
 
     /**********************************************3-Rollenberechtigungen für Login**************************************
-    ********************************************************************************************************************/
+     ********************************************************************************************************************/
 
     function setzenBerechtigungen(eingeloggt) {
         console.log("NEU: setzenBerechtigungen mit " + eingeloggt);
@@ -851,7 +1001,7 @@ function anlegenImArray() {
             console.log("\t eingeloggt");
 
 
-           //for-of-Schleife für alle angekreuzten Checkbox-Tags.
+            //for-of-Schleife für alle angekreuzten Checkbox-Tags.
             var angekreuzteCheckbox = $("#einloggenAls input:checked");
             for (checkbox of angekreuzteCheckbox) {
                 var rolle = checkbox.value;
@@ -882,41 +1032,41 @@ function anlegenImArray() {
         }
     }
 
-function aktualisierenDOM() {
-    console.log("NEU: aktualisierenDOM");
+    function aktualisierenDOM() {
+        console.log("NEU: aktualisierenDOM");
 
-    setzenLogKnopf(istEingeloggt);
-    setzenBerechtigungen(istEingeloggt);
-}
+        setzenLogKnopf(istEingeloggt);
+        setzenBerechtigungen(istEingeloggt);
+    }
 
-function ausloggen() {
-    console.log("NEU: ausloggen");
+    function ausloggen() {
+        console.log("NEU: ausloggen");
 
-    istEingeloggt = false;
+        istEingeloggt = false;
 
-    $("#einloggenAls input").prop("checked", false);
-
-    aktualisierenDOM();
-    wechselnMaske("datenMaske");
-}
-
-function einloggen() {
-    if ($('#loginMaske').valid()) {
-        console.log("NEU: einloggen");
-
-        istEingeloggt = true;
+        $("#einloggenAls input").prop("checked", false);
 
         aktualisierenDOM();
         wechselnMaske("datenMaske");
     }
-}
+
+    function einloggen() {
+        if ($('#loginMaske').valid()) {
+            console.log("NEU: einloggen");
+
+            istEingeloggt = true;
+
+            aktualisierenDOM();
+            wechselnMaske("datenMaske");
+        }
+    }
 
 
 
     /**********************************************Autocomplete für die Input-Tags in der EingabeMaske**************************************
      ********************************************************************************************************************/
 
-    //Definieren des Array mit einigen Namen
+        //Definieren des Array mit einigen Namen
 
     var availableNames = [
 
@@ -974,7 +1124,7 @@ function einloggen() {
             "Zoe Hartwig",
             "Anhe Falk"
 
-    ];
+        ];
 
 
     //Selektieren des Name-input-Tag und anwenden der autocomplete-Funktion
@@ -1108,13 +1258,13 @@ function einloggen() {
             minlength: 4,
             messages: {
                 required: "Bitte gib einen Namen ein!",
-                minlength: "Mindestens 4 Buchstaben!"
+                minlength: "Mindestens 4 Buchstaben!",
             }
         });
 
         $("#loginMaske input[name='password']").rules("add", {
             required: true,
-            minlength: 6,
+            minlength: 1,
             messages: {
                 required: "Bitte gib ein Passwort ein!",
                 minlength: "Mindestens 6 Zeichen!"
@@ -1123,68 +1273,72 @@ function einloggen() {
         });
 
     }
-        function validierungsRegelnEingabe() {
-            console.log("setzeValidierungsRegelnEingabe");
+    function validierungsRegelnEingabe() {
+        console.log("setzeValidierungsRegelnEingabe");
 
-            $('#eingabeForm').validate({
-                errorElement: 'div'
-            });
+        $('#eingabeForm').validate({
+            errorElement: 'div'
+        });
 
-            $("input[name='nameInput']").rules("add", {
-                required: true,
-                messages: {
-                    required: "Bitte gebe einen Namen ein!"
-                }
-            });
+        $("input[name='nameInput']").rules("add", {
+            required: true,
 
-            $("input[name='stilInput']").rules("add", {
-                required: true,
-                messages: {
-                    required: "Bitte gebe einen Stil ein!"
-                }
-            });
+            messages: {
+                required: "Bitte gebe einen Namen ein!",
 
-            $("input[name='spezialisierungInput']").rules("add", {
-                required: true,
-                messages: {
-                    required: "Bitte gebe eine Spezialisierung ein!"
-                }
-            });
+            }
+        });
 
-            $("input[name='erfahrungInput']").rules("add", {
-                required: true,
-                digits: true,
-                messages: {
-                    required: "Bitte gebe eine Erfahrung ein!",
-                    digits: "Nur Zahlen erlaubt!"
-                }
-            });
+       /* $("input[name='stilInput']").rules("add", {
+            required: true,
+            messages: {
+                required: "Bitte gebe einen Stil ein!"
+            }
+        });
 
-            $("input[name='verfuegbarkeitInput']").rules("add", {
-                required: true,
-                messages: {
-                    required: "Bitte wähle eine Verfügbarkeit aus!"
-                }
+        $("input[name='spezialisierungInput']").rules("add", {
+            required: true,
+            messages: {
+                required: "Bitte gebe eine Spezialisierung ein!"
+            }
+        });
 
-            });
+        $("input[name='erfahrungInput']").rules("add", {
+            required: true,
+            digits: true,
+            messages: {
+                required: "Bitte gebe eine Erfahrung ein!",
+                digits: "Nur Zahlen erlaubt!"
+            }
+        });
 
-            $("input[name='nummerInput']").rules("add", {
-                required: true,
-                digits: true,
-                messages: {
-                    required: "Bitte gebe eine Telefonnummer ein!",
-                    digits: "Nur Zahlen erlaubt!"
-                }
-            });
+        $("input[name='verfuegbarkeitInput']").rules("add", {
+            required: true,
+            messages: {
+                required: "Bitte wähle eine Verfügbarkeit aus!"
+            }
 
-            $("input[name='mailInput']").rules("add", {
-                required: true,
-                email: true,
-                messages: {
-                    required: "Bitte gebe eine Email ein!",
-                    email: "Bitte gebe eine gültige Email-Adresse ein!"
-                }
-            });
+        }); */
+
+        $("input[name='nummerInput']").rules("add", {
+            required: true,
+            digits: true,
+            rangelength: [10,12],
+            messages: {
+                required: "Bitte gebe eine Telefonnummer ein!",
+                digits: "Nur Zahlen erlaubt!",
+            rangelength: "Telefonnummern sind 10 bis 12 Ziffern lang"
+            }
+        });
+
+        $("input[name='mailInput']").rules("add", {
+            required: true,
+            email: true,
+            messages: {
+                required: "Bitte gebe eine Email ein!",
+                email: "Bitte gebe eine gültige Email-Adresse ein!"
+            }
+        });
 
     }
 

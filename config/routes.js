@@ -45,6 +45,14 @@ module.exports = function(app, controllers) {
     app.put(   '/buch-kaufen/:id' , controllers.serviceBuecher.update);
     app.delete('/buch-kaufen/:id' , controllers.serviceBuecher.delete);
 
+    //Routing zum serviceMitarbeiter-Controller mit REST
+    app.get(   '/mitarbeiter.html', controllers.serviceUtils.durchreichen);
+    app.get(   '/mitarbeiter/:id' , controllers.serviceMitarbeiter.get);
+    app.get(   '/mitarbeiter'     , controllers.serviceMitarbeiter.getall);
+    app.post(  '/mitarbeiter'     , controllers.serviceMitarbeiter.create);
+    app.put(   '/mitarbeiter/:id' , controllers.serviceMitarbeiter.update);
+    app.delete('/mitarbeiter/:id' , controllers.serviceMitarbeiter.delete);
+
 	
 // Generiere Datenmaske aller Dateinamen in einem Ordner
 	app.get('/filesInFolder/:folder', controllers.serviceUtils.filesInFolder);
