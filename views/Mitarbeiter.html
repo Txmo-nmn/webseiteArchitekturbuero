@@ -583,8 +583,6 @@
 <script type="text/javascript" src="Header_Footer.js"></script>
 
 <script>
-    //Wichtig dass man auch eingeloggt ist wenn man keine Checkbox anklickt
-    var istEingeloggt = false;
     var userRollenArray = new Array();
     //DEFINIERUNG UND BEFÜLLUNG DES datenArray MIT 3 DATENOBJEKTEN
     var datenArray = new Array();
@@ -889,17 +887,16 @@
     function aktualisierenDOM() {
         console.log("NEU: aktualisierenDOM");
 
-        setzenLogKnopf(istEingeloggt);
-        setzenBerechtigungen(istEingeloggt);
+        $.get("/service_istEingelogged", function(data) {
+            var eingeloggt = (data == true);
+
+            setzenLogKnopf(eingeloggt);
+            setzenBerechtigungen(eingeloggt);
+        });
     }
-
     function ausloggen() {
-        console.log("NEU: ausloggen");
-
         $.get("/logout", function(data) {
-            istEingeloggt = false;
             userRollenArray = new Array();
-
             aktualisierenDOM();
             wechselnMaske("datenMaske");
         });
@@ -918,14 +915,12 @@
                 console.log("Login-Ergebnis: " + data);
 
                 if (data == true) {
-                    // Rollen vom Server abfragen
                     $.get("/service_rollenAbfrage", function(rollen) {
                         userRollenArray = rollen;
-                        istEingeloggt = true;
-
                         aktualisierenDOM();
                         wechselnMaske("datenMaske");
                     });
+
                 } else {
                     alert("Benutzername oder Passwort ist falsch!");
                 }
